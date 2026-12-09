@@ -199,6 +199,17 @@ def test_rest_api_watcher_and_smart_delete() -> None:
             r_img = sess.get(f"{base}/vault/{img_rel}", timeout=5)
             assert r_img.status_code == 200 and len(r_img.content) > 400
 
+            # 1b. Solution 1 & 4: /api/media/search bound-morpheme guardrail + progressive multi-candidate grid
+            r_guard = sess.get(f"{base}/api/media/search?q=&type=root&title=-ceive&limit=8", timeout=8).json()
+            assert r_guard["count"] == 0, f"Bound morpheme empty query must return 0 candidates, got {r_guard}"
+
+            r_grid = sess.get(
+                f"{base}/api/media/search?q=golden+wheat+field+harvest+sunlight&type=word&title=prosperity&limit=6",
+                timeout=12,
+            ).json()
+            assert r_grid["count"] >= 3 and len(r_grid["candidates"]) >= 3, f"Expected >= 3 grid candidates: {r_grid}"
+            assert all(c["score"] > 0 and c.get("url") for c in r_grid["candidates"])
+
             # 2. CREATE a new morpheme + new word sharing `root-sper` and exclusive `prefix-zztest`
             r_p = sess.post(
                 f"{base}/api/nodes",

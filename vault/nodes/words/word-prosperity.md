@@ -14,11 +14,11 @@ roots: ["[[root-sper|-sper-]]"]
 suffixes: ["[[suffix-ity|-ity]]"]
 particles: []
 core_words: []
-related: ["[[word-prosper]]", "[[word-despair]]"]
+related: ["[[word-prosper|prosper]]", "[[word-despair|despair]]"]
 image: "assets/images/word-prosperity.jpg"
 image_caption: "Cánh đồng mùa gặt chín vàng trù phú dưới nắng ấm — biểu trưng cho trạng thái mọi việc thuận lợi, sung túc đúng như ước nguyện."
 tags: ["etymology", "latin", "seed-11", "economics"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T16:43:46+07:00"
 ---
 
 # prosperity

@@ -301,6 +301,15 @@ export const api = {
     });
   },
 
+  searchOpenMedia(query, nodeType = 'word', title = '', limit = 8) {
+    const params = new URLSearchParams();
+    params.set('q', String(query || '').trim());
+    params.set('type', String(nodeType || 'word').trim());
+    params.set('title', String(title || '').trim());
+    params.set('limit', String(limit));
+    return requestJson(`/api/media/search?${params.toString()}`);
+  },
+
   deleteNode(nodeId, cleanupOrphans = false) {
     const encoded = encodeURIComponent(nodeId);
     const flag = cleanupOrphans ? 'true' : 'false';

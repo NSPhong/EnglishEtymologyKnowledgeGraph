@@ -1081,21 +1081,168 @@ async function handleSaveRawMarkdown() {
 }
 
 // ============================================================================
-// Modal 2: Quick Image / Open-Media Replacer (🖼️ Đổi ảnh)
+// Modal 2: Quick Image / Open-Media Replacer (🖼️ Đổi ảnh — Lưới chọn 8 ảnh)
 // ============================================================================
+
+function buildDefaultMediaQuery(node) {
+  if (!node) return '';
+  const boundTypes = new Set(['prefix', 'root', 'suffix', 'particle']);
+  const rawTitle = String(node.title || '').trim();
+  const isBound = boundTypes.has(node.type) || rawTitle.startsWith('-') || rawTitle.endsWith('-');
+  if (isBound) {
+    // Never default to bound morpheme spelling like '-ceive' -> 'ceive'
+    return '';
+  }
+  return rawTitle;
+}
 
 function openQuickMediaModal() {
   if (!state.currentNode) return;
   state.pendingQuickMediaDataUrl = '';
+  state.mediaCandidates = [];
+  state.selectedCandidateUrl = '';
+
   const preview = document.getElementById('quick-media-preview');
   attachSafeImage(preview, state.currentNode);
 
   document.getElementById('qm-file').value = '';
   document.getElementById('qm-url').value = '';
-  document.getElementById('qm-search-query').value = '';
+  const defaultQ = buildDefaultMediaQuery(state.currentNode);
+  document.getElementById('qm-search-query').value = defaultQ;
   document.getElementById('qm-caption').value = state.currentNode.image_caption || '';
 
+  const metaEl = document.getElementById('qm-selected-meta');
+  if (metaEl) {
+    metaEl.textContent =
+      'Đang hiển thị ảnh hiện tại trong Vault. Nhập 2–3 từ khóa tiếng Anh bên dưới và bấm "Tìm 8 ảnh gợi ý" để chọn trực quan!';
+  }
+
+  const statusEl = document.getElementById('qm-search-status');
+  if (statusEl) {
+    statusEl.textContent =
+      defaultQ
+        ? `Gợi ý: Bạn có thể đổi "${defaultQ}" sang 2–3 từ khóa vật thể cụ thể (VD: golden wheat harvest) để ảnh trực quan hơn.`
+        : 'Đây là Node hình vị (Prefix/Root/Suffix) — hãy nhập 2–3 từ tiếng Anh mô tả hình ảnh ẩn dụ cụ thể (VD: hands catching light, stone steps).';
+  }
+
+  const gridEl = document.getElementById('qm-candidates-grid');
+  if (gridEl) {
+    gridEl.innerHTML = '';
+    gridEl.classList.add('hidden');
+  }
+
   openModalById('media-modal');
+}
+
+async function runQuickMediaCandidateSearch() {
+  if (!state.currentNode) return;
+  const queryInput = document.getElementById('qm-search-query');
+  const statusEl = document.getElementById('qm-search-status');
+  const gridEl = document.getElementById('qm-candidates-grid');
+  const btn = document.getElementById('btn-search-media-grid');
+
+  const rawQuery = (queryInput?.value || '').trim();
+  if (!rawQuery) {
+    showToast('Vui lòng nhập 2–3 từ khóa hình ảnh tiếng Anh cụ thể trước khi tìm.', 'warning');
+    queryInput?.focus();
+    return;
+  }
+
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = `⏳ Đang tìm & chấm điểm metadata cho "${rawQuery}" trên Openverse & Wikimedia...`;
+  if (gridEl) {
+    gridEl.innerHTML = '';
+    gridEl.classList.add('hidden');
+  }
+
+  try {
+    const res = await api.searchOpenMedia(
+      rawQuery,
+      state.currentNode.type || 'word',
+      state.currentNode.title || '',
+      8
+    );
+    const candidates = res.candidates || [];
+    state.mediaCandidates = candidates;
+
+    if (!candidates.length) {
+      if (statusEl) {
+        statusEl.textContent =
+          '⚠️ Không tìm thấy ảnh nguồn mở đạt chuẩn (hệ thống đã tự lọc bỏ cờ/biểu đồ lạc đề). Hãy thử 2 từ khóa vật thể đơn giản hơn!';
+      }
+      return;
+    }
+
+    const triedText = (res.queries_tried || []).join(' → ');
+    if (statusEl) {
+      statusEl.textContent = `✅ Tìm thấy ${candidates.length} ảnh phù hợp (Từ khóa tối ưu: ${triedText}). Click vào ảnh bất kỳ để chọn:`;
+    }
+
+    renderMediaCandidatesGrid(candidates);
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `❌ Lỗi tìm kiếm ảnh: ${err.message}`;
+    showToast(`Lỗi tìm lưới ảnh: ${err.message}`, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function renderMediaCandidatesGrid(candidates) {
+  const gridEl = document.getElementById('qm-candidates-grid');
+  if (!gridEl) return;
+
+  gridEl.innerHTML = '';
+  gridEl.classList.remove('hidden');
+
+  candidates.forEach((cand, idx) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'media-candidate-card';
+    card.setAttribute('role', 'option');
+    card.title = `${cand.title || ''} (${cand.source} • ${cand.license || ''} • Điểm khớp: ${cand.score})`;
+
+    const previewSrc = cand.thumb_url || cand.url;
+    const dims = cand.width && cand.height ? ` • ${cand.width}×${cand.height}` : '';
+
+    card.innerHTML = `
+      <div class="media-cand-thumb-wrap">
+        <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(cand.title || `Ảnh ${idx + 1}`)}" loading="lazy" />
+        <span class="media-cand-source">${escapeHtml(cand.source || 'open')}</span>
+        <span class="media-cand-check">✓ Đã chọn</span>
+      </div>
+      <div class="media-cand-caption">${escapeHtml(cand.title || cand.matched_query || `Ảnh gợi ý #${idx + 1}`)}${escapeHtml(dims)}</div>
+    `;
+
+    card.addEventListener('click', () => {
+      gridEl.querySelectorAll('.media-candidate-card').forEach((el) => el.classList.remove('selected'));
+      card.classList.add('selected');
+
+      state.selectedCandidateUrl = cand.url;
+      state.pendingQuickMediaDataUrl = '';
+      const fileEl = document.getElementById('qm-file');
+      if (fileEl) fileEl.value = '';
+
+      const urlInput = document.getElementById('qm-url');
+      if (urlInput) urlInput.value = cand.url;
+
+      const heroPreview = document.getElementById('quick-media-preview');
+      if (heroPreview) {
+        heroPreview.onerror = () => {
+          if (cand.thumb_url && heroPreview.src !== cand.thumb_url) {
+            heroPreview.src = cand.thumb_url;
+          }
+        };
+        heroPreview.src = previewSrc;
+      }
+
+      const metaEl = document.getElementById('qm-selected-meta');
+      if (metaEl) {
+        metaEl.textContent = `✓ Đã chọn: "${cand.title || 'Ảnh nguồn mở'}" (${cand.source} • ${cand.license || 'Open License'}). Bấm "Lưu Ảnh Đã Chọn" để tải về Vault!`;
+      }
+    });
+
+    gridEl.appendChild(card);
+  });
 }
 
 async function handleSaveQuickMedia(evt) {
@@ -1106,21 +1253,28 @@ async function handleSaveQuickMedia(evt) {
   const openQuery = document.getElementById('qm-search-query').value.trim();
   const caption = document.getElementById('qm-caption').value.trim();
 
+  // Priority: 1) Uploaded local file dataUrl -> 2) Explicitly selected grid card URL / pasted URL -> 3) Auto-fetch top scored openQuery
+  const mediaPayload = {
+    image_caption: caption,
+  };
+  if (state.pendingQuickMediaDataUrl) {
+    mediaPayload.image_data_url = state.pendingQuickMediaDataUrl;
+  } else if (imageUrl) {
+    mediaPayload.image_url = imageUrl;
+  } else if (openQuery) {
+    mediaPayload.open_search_query = openQuery;
+  }
+
   const btn = document.getElementById('btn-save-quick-media');
   btn.disabled = true;
   try {
-    await api.updateNodeMedia(state.currentNode.id, {
-      ...(state.pendingQuickMediaDataUrl ? { image_data_url: state.pendingQuickMediaDataUrl } : {}),
-      ...(imageUrl ? { image_url: imageUrl } : {}),
-      ...(openQuery ? { open_search_query: openQuery } : {}),
-      image_caption: caption,
-    });
+    await api.updateNodeMedia(state.currentNode.id, mediaPayload);
 
     if (graphEngine) {
       graphEngine.invalidateNodeImage(state.currentNode.id);
     }
     closeModalById('media-modal');
-    showToast('Đã cập nhật hình ảnh Neo Thị Giác!', 'success');
+    showToast('Đã tải & lưu hình ảnh Neo Thị Giác mới vào Vault!', 'success');
     await navigateToNode(state.currentNode.id, { preserveGraphPositions: true });
   } catch (err) {
     showToast(`Không thể cập nhật ảnh: ${err.message}`, 'error');
@@ -1824,10 +1978,29 @@ function bindDomEvents() {
     try {
       const dataUrl = await readFileAsDataUrl(file);
       state.pendingQuickMediaDataUrl = dataUrl;
+      state.selectedCandidateUrl = '';
+      const urlInput = document.getElementById('qm-url');
+      if (urlInput) urlInput.value = '';
+      document
+        .querySelectorAll('#qm-candidates-grid .media-candidate-card')
+        .forEach((el) => el.classList.remove('selected'));
       const preview = document.getElementById('quick-media-preview');
       if (preview) preview.src = dataUrl;
+      const metaEl = document.getElementById('qm-selected-meta');
+      if (metaEl) metaEl.textContent = `✓ Đã chọn file từ máy tính: ${file.name}`;
     } catch (err) {
       showToast(err.message, 'error');
+    }
+  });
+
+  document
+    .getElementById('btn-search-media-grid')
+    ?.addEventListener('click', runQuickMediaCandidateSearch);
+
+  document.getElementById('qm-search-query')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      runQuickMediaCandidateSearch();
     }
   });
 

@@ -32,6 +32,7 @@ DEFAULT_HEADERS = {
 }
 
 ABSTRACT_MORPHEME_TYPES = {"prefix", "suffix", "particle"}
+BOUND_MORPHEME_TYPES = {"prefix", "root", "suffix", "particle"}
 
 UNDESIRED_IMAGE_PATTERNS = (
     "commons-logo",
@@ -52,9 +53,83 @@ UNDESIRED_IMAGE_PATTERNS = (
     "oojs_ui",
     "symbol_support",
     "symbol_oppose",
-    "padlock",
+    "padlock-silver",
+    "padlock-gold",
+    "padlock-red",
+    "semi-protection",
     "red_x",
     "green_check",
+    "flag_of_",
+    "flag-of-",
+    "coat_of_arms",
+    "blason_",
+    "wappen_",
+    "escudo_",
+    "bandera_",
+    "bandeira_",
+    "galiza",
+    "locator_map",
+    "location_map",
+    "pie_chart",
+    "bar_chart",
+    "signature_of",
+    "autograph",
+    "page1-",
+)
+
+QUERY_STOPWORDS = frozenset(
+    {
+        "a",
+        "an",
+        "the",
+        "of",
+        "in",
+        "on",
+        "at",
+        "to",
+        "for",
+        "with",
+        "and",
+        "or",
+        "from",
+        "by",
+        "into",
+        "over",
+        "under",
+        "beside",
+        "near",
+        "close",
+        "up",
+        "view",
+        "photo",
+        "picture",
+        "image",
+        "illustration",
+    }
+)
+
+NON_PHOTO_METADATA_HINTS = (
+    "flag of",
+    "coat of arms",
+    "political party",
+    "locator map",
+    "municipality",
+    "pie chart",
+    "bar chart",
+    "spreadsheet",
+    "fresco",
+    "allegory",
+    "engraving",
+    "lithograph",
+    "poster",
+    "advertisement",
+    "book cover",
+    "title page",
+    "newspaper",
+    "postage stamp",
+    "emblem",
+    "autograph",
+    "scanned page",
 )
 
 
@@ -761,11 +836,132 @@ def _is_undesired_image_name(name_or_url: str) -> bool:
     return any(pat in low for pat in UNDESIRED_IMAGE_PATTERNS)
 
 
-def _search_wikimedia_candidates(query: str) -> list[dict[str, str]]:
-    """Query Wikimedia Commons API for compact 640px thumbnails."""
-    candidates: list[dict[str, str]] = []
+def _strip_html_tags(raw: str) -> str:
+    if not raw:
+        return ""
+    cleaned = re.sub(r"<[^>]+>", " ", str(raw))
+    cleaned = html.unescape(cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _extract_content_tokens(query: str) -> list[str]:
+    tokens = re.findall(r"[a-z0-9]+", (query or "").lower())
+    content = [t for t in tokens if len(t) >= 2 and t not in QUERY_STOPWORDS]
+    return content if content else [t for t in tokens if len(t) >= 2]
+
+
+def _build_progressive_queries(raw_query: str) -> list[str]:
+    """Shorten overly long 4-7 word queries into high-recall 3-word & 2-word visual cores."""
+    clean_q = re.sub(r"\s+", " ", re.sub(r"[^\w\s-]", " ", (raw_query or "").strip())).strip()
+    if not clean_q:
+        return []
+
+    content = _extract_content_tokens(clean_q)
+    # Deduplicate tokens while keeping order
+    unique_tokens: list[str] = []
+    for tok in content:
+        if tok not in unique_tokens:
+            unique_tokens.append(tok)
+
+    variants: list[str] = []
+
+    def _add(q_str: str) -> None:
+        s = q_str.strip()
+        if s and s.lower() not in {v.lower() for v in variants}:
+            variants.append(s)
+
+    if len(unique_tokens) <= 3:
+        _add(clean_q)
+        if len(unique_tokens) == 3:
+            _add(f"{unique_tokens[0]} {unique_tokens[1]}")
+            _add(f"{unique_tokens[1]} {unique_tokens[2]}")
+        elif len(unique_tokens) == 2:
+            _add(f"{unique_tokens[0]} {unique_tokens[1]}")
+    else:
+        # Long 4+ token queries fail Wikimedia's strict AND matching if tried verbatim first.
+        # Lead with 3-word concrete visual cores, then 2-word core pairs, then full query.
+        _add(" ".join(unique_tokens[:3]))
+        if len(unique_tokens) >= 4:
+            _add(f"{unique_tokens[0]} {unique_tokens[1]} {unique_tokens[3]}")
+            _add(f"{unique_tokens[1]} {unique_tokens[2]} {unique_tokens[3]}")
+        _add(f"{unique_tokens[0]} {unique_tokens[1]}")
+        _add(f"{unique_tokens[1]} {unique_tokens[2]}")
+        _add(f"{unique_tokens[0]} {unique_tokens[2]}")
+        _add(" ".join(unique_tokens[:4]))
+
+    return variants
+
+
+def _score_image_candidate(cand: dict[str, Any], target_tokens: list[str]) -> float:
+    """Score a candidate by metadata keyword match, dimensions, aspect ratio, and photo quality."""
+    title_text = str(cand.get("title") or "").lower()
+    # Strip Wikimedia 'File:' prefix and extension noise
+    title_clean = re.sub(r"^file:", "", title_text)
+    title_clean = re.sub(r"\.[a-z0-9]{2,4}$", "", title_clean)
+    title_clean = re.sub(r"[_\-]+", " ", title_clean)
+
+    desc_text = str(cand.get("description") or "").lower()
+    cats_text = str(cand.get("categories") or "").lower()
+    combined_meta = f"{title_clean} {desc_text} {cats_text}"
+
+    if _is_undesired_image_name(title_text) or _is_undesired_image_name(str(cand.get("url") or "")):
+        return -100.0
+
+    # Dimension & extreme banner aspect-ratio checks
+    w = int(cand.get("width") or 0)
+    h = int(cand.get("height") or 0)
+    if w and h:
+        if w < 220 or h < 160:
+            return -50.0
+        ratio = w / max(h, 1)
+        if ratio > 3.4 or ratio < 0.3:
+            return -40.0
+
+    score = 0.0
+    matched_count = 0
+    if target_tokens:
+        for tok in target_tokens:
+            # Prefix/stem tolerant match (e.g. 'harvest' matches 'harvesting', 'hand' matches 'hands')
+            stem = tok[:-1] if (len(tok) >= 5 and tok.endswith("s")) else tok
+            pat = rf"\b{re.escape(stem)}[a-z]*\b"
+            in_title = bool(re.search(pat, title_clean))
+            in_meta = bool(re.search(pat, desc_text)) or bool(re.search(pat, cats_text))
+            if in_title or in_meta:
+                matched_count += 1
+                if in_title:
+                    score += 3.2
+                if in_meta:
+                    score += 1.6
+
+        if matched_count == 0:
+            return -20.0
+        score += (matched_count / len(target_tokens)) * 3.0
+    else:
+        score += 1.0
+
+    # Penalize flags, allegories, charts, coats of arms, stamps unless explicitly requested
+    query_join = " ".join(target_tokens)
+    for hint in NON_PHOTO_METADATA_HINTS:
+        if hint in combined_meta and hint not in query_join:
+            score -= 4.0
+
+    # Resolution & photographic format bonus
+    if w >= 500 and h >= 340:
+        score += 1.2
+    if w and h and 0.72 <= (w / max(h, 1)) <= 1.85:
+        score += 0.8
+    url_low = str(cand.get("url") or "").lower()
+    if any(ext in url_low for ext in (".jpg", ".jpeg", ".webp")):
+        score += 0.7
+
+    return round(score, 2)
+
+
+def _search_wikimedia_candidates(query: str, per_query_limit: int = 8) -> list[dict[str, Any]]:
+    """Query Wikimedia Commons API for compact 640px thumbnails with rich metadata."""
+    candidates: list[dict[str, Any]] = []
     api_url = "https://commons.wikimedia.org/w/api.php"
-    search_variants = [f"{query} filetype:bitmap|drawing", query]
+    search_variants = [f"{query} filetype:bitmap", f"{query} filetype:bitmap|drawing"]
 
     for gsr in search_variants:
         if candidates:
@@ -778,9 +974,9 @@ def _search_wikimedia_candidates(query: str) -> list[dict[str, str]]:
                     "generator": "search",
                     "gsrnamespace": 6,
                     "gsrsearch": gsr,
-                    "gsrlimit": 6,
+                    "gsrlimit": per_query_limit,
                     "prop": "imageinfo",
-                    "iiprop": "url|mime|extmetadata",
+                    "iiprop": "url|mime|size|extmetadata",
                     "iiurlwidth": 640,
                     "format": "json",
                 },
@@ -806,33 +1002,46 @@ def _search_wikimedia_candidates(query: str) -> list[dict[str, str]]:
             mime = str(info.get("mime") or "").lower()
             if not mime.startswith("image/") or "tiff" in mime:
                 continue
-            img_url = str(info.get("thumburl") or info.get("url") or "")
-            if not img_url or _is_undesired_image_name(img_url):
+            thumb_url = str(info.get("thumburl") or info.get("url") or "")
+            orig_url = str(info.get("url") or thumb_url)
+            if not thumb_url or _is_undesired_image_name(thumb_url):
                 continue
-            extmeta = info.get("extmetadata") or {}
-            license_short = (
-                (extmeta.get("LicenseShortName") or {}).get("value")
-                if isinstance(extmeta, dict)
-                else ""
-            ) or "Wikimedia Commons"
+
+            width = int(info.get("thumbwidth") or info.get("width") or 0)
+            height = int(info.get("thumbheight") or info.get("height") or 0)
+            extmeta = info.get("extmetadata") if isinstance(info.get("extmetadata"), dict) else {}
+            license_short = _strip_html_tags((extmeta.get("LicenseShortName") or {}).get("value") or "") or "Wikimedia"
+            desc_val = _strip_html_tags((extmeta.get("ImageDescription") or {}).get("value") or "")
+            obj_name = _strip_html_tags((extmeta.get("ObjectName") or {}).get("value") or "")
+            categories = _strip_html_tags((extmeta.get("Categories") or {}).get("value") or "")
+            clean_display_title = obj_name or re.sub(r"\.[a-zA-Z0-9]{2,4}$", "", re.sub(r"^File:", "", page_title)).replace("_", " ")
+
             candidates.append(
                 {
-                    "url": img_url,
+                    "url": thumb_url,
+                    "thumb_url": thumb_url,
+                    "original_url": orig_url,
                     "source": "wikimedia",
-                    "title": page_title,
-                    "license": str(license_short),
+                    "title": clean_display_title[:140],
+                    "raw_title": page_title,
+                    "description": desc_val[:220],
+                    "categories": categories[:250],
+                    "license": license_short,
+                    "width": width,
+                    "height": height,
+                    "matched_query": query,
                 }
             )
     return candidates
 
 
-def _search_openverse_candidates(query: str) -> list[dict[str, str]]:
-    """Query Openverse API for open-license images."""
-    candidates: list[dict[str, str]] = []
+def _search_openverse_candidates(query: str, per_query_limit: int = 8) -> list[dict[str, Any]]:
+    """Query Openverse API for open-license images with metadata & dimensions."""
+    candidates: list[dict[str, Any]] = []
     try:
         data = _http_get_json(
             "https://api.openverse.org/v1/images/",
-            params={"q": query, "page_size": 5},
+            params={"q": query, "page_size": per_query_limit},
         )
     except Exception:
         data = None
@@ -845,19 +1054,121 @@ def _search_openverse_candidates(query: str) -> list[dict[str, str]]:
             continue
         thumb = str(item.get("thumbnail") or "")
         orig = str(item.get("url") or "")
-        title = str(item.get("title") or "")
-        lic = str(item.get("license") or "openverse")
-        for chosen in (orig, thumb):
-            if chosen and not _is_undesired_image_name(chosen):
-                candidates.append(
-                    {
-                        "url": chosen,
-                        "source": "openverse",
-                        "title": title,
-                        "license": lic,
-                    }
-                )
+        chosen_url = orig or thumb
+        preview_url = thumb or orig
+        if not chosen_url or _is_undesired_image_name(chosen_url):
+            continue
+        title = _strip_html_tags(str(item.get("title") or ""))
+        lic = str(item.get("license") or "openverse").upper()
+        width = int(item.get("width") or 0)
+        height = int(item.get("height") or 0)
+        raw_tags = item.get("tags") or []
+        tag_names = " ".join(
+            str(t.get("name") or "") for t in raw_tags if isinstance(t, dict) and t.get("name")
+        )
+
+        candidates.append(
+            {
+                "url": chosen_url,
+                "thumb_url": preview_url,
+                "original_url": orig or chosen_url,
+                "source": "openverse",
+                "title": (title or query)[:140],
+                "raw_title": title,
+                "description": tag_names[:220],
+                "categories": tag_names[:220],
+                "license": lic,
+                "width": width,
+                "height": height,
+                "matched_query": query,
+            }
+        )
     return candidates
+
+
+def search_open_image_candidates(
+    query: str,
+    node_type: str = "word",
+    title: str = "",
+    limit: int = 8,
+) -> dict[str, Any]:
+    """Search, filter, and rank open-license image candidates (used by both auto-fetch & Web UI Picker).
+
+    Enforces Solution 1 guardrails:
+    1. Progressive keyword shortening (3-word -> 2-word visual cores) so 5-6 word queries don't return 0 hits.
+    2. Strict prohibition against bound-morpheme raw-title fallback (`-ceive` never searches `'ceive'`).
+    3. Metadata relevance scoring & non-photo noise rejection (flags, charts, allegories, tiny icons).
+    """
+    norm_type = (node_type or "word").strip().lower()
+    raw_title = (title or "").strip()
+    is_bound_morpheme = (
+        norm_type in BOUND_MORPHEME_TYPES
+        or raw_title.startswith("-")
+        or raw_title.endswith("-")
+    )
+
+    explicit_query = (query or "").strip()
+    clean_title = re.sub(r"^[-–]+|[-–]+$", "", raw_title).strip()
+
+    if explicit_query:
+        base_query = explicit_query
+    elif not is_bound_morpheme and clean_title:
+        base_query = clean_title
+    else:
+        return {
+            "query": explicit_query,
+            "queries_tried": [],
+            "count": 0,
+            "candidates": [],
+        }
+
+    progressive_queries = _build_progressive_queries(base_query)
+    target_tokens = _extract_content_tokens(base_query)
+
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    scored_pool: list[dict[str, Any]] = []
+    queries_tried: list[str] = []
+
+    for sub_q in progressive_queries:
+        queries_tried.append(sub_q)
+        batch: list[dict[str, Any]] = []
+        batch.extend(_search_openverse_candidates(sub_q, per_query_limit=max(6, limit)))
+        batch.extend(_search_wikimedia_candidates(sub_q, per_query_limit=max(8, limit)))
+
+        for cand in batch:
+            norm_u = str(cand.get("url") or "").split("?")[0].lower()
+            norm_t = re.sub(r"\s+", " ", str(cand.get("raw_title") or cand.get("title") or "").lower()).strip()
+            if not norm_u or norm_u in seen_urls:
+                continue
+            if norm_t and len(norm_t) > 5 and norm_t in seen_titles:
+                continue
+
+            sc = _score_image_candidate(cand, target_tokens)
+            if sc <= 0.0:
+                continue
+
+            seen_urls.add(norm_u)
+            if norm_t:
+                seen_titles.add(norm_t)
+            enriched = dict(cand)
+            enriched["score"] = sc
+            scored_pool.append(enriched)
+
+        # Once we have enough strong candidates (>= limit), stop sending extra sub-queries
+        strong = [c for c in scored_pool if c["score"] >= 3.5]
+        if len(strong) >= limit:
+            break
+
+    scored_pool.sort(key=lambda c: c["score"], reverse=True)
+    top_candidates = scored_pool[: max(1, limit)]
+
+    return {
+        "query": base_query,
+        "queries_tried": queries_tried,
+        "count": len(top_candidates),
+        "candidates": top_candidates,
+    }
 
 
 def fetch_open_image(
@@ -875,9 +1186,10 @@ def fetch_open_image(
     - For `prefix`, `suffix`, `particle` (when `prefer_photo=False`), generates a rich
       tailored spatial-metaphor SVG diagram immediately.
     - For `root`, `word`, `phrasal_verb`, `collocation`, `idiom` (or `prefer_photo=True`),
-      searches Openverse & Wikimedia Commons, downloads the best match to
-      `vault/assets/images/<node_id>.<ext>`, verifies size > 500 bytes, and falls back
-      to signaling `needs_ai_image_fallback=True` if no match is available.
+      uses `search_open_image_candidates` (progressive keyword shortening, metadata scoring,
+      and zero bound-morpheme raw-title fallback), downloads the highest-scoring verified image
+      to `vault/assets/images/<node_id>.<ext>`, and signals `needs_ai_image_fallback=True`
+      honestly if no relevant candidate exists.
     """
     vault_path = Path(vault_dir)
     images_dir = vault_path / "assets" / "images"
@@ -902,48 +1214,49 @@ def fetch_open_image(
             "license": "CC0-Self-Generated-SVG",
         }
 
-    effective_query = (search_query or "").strip() or re.sub(r"^[-–]+|[-–]+$", "", (title or "").strip())
-    if not effective_query:
-        effective_query = safe_id
-
-    # Query Openverse and Wikimedia Commons
-    candidates: list[dict[str, str]] = []
-    candidates.extend(_search_openverse_candidates(effective_query))
-    candidates.extend(_search_wikimedia_candidates(effective_query))
-
-    # If search_query had multiple words and nothing matched, try title alone as backup
-    clean_title = re.sub(r"^[-–]+|[-–]+$", "", (title or "").strip())
-    if not candidates and clean_title and clean_title.lower() != effective_query.lower():
-        candidates.extend(_search_wikimedia_candidates(clean_title))
-        candidates.extend(_search_openverse_candidates(clean_title))
+    search_res = search_open_image_candidates(
+        query=search_query,
+        node_type=norm_type,
+        title=title,
+        limit=8,
+    )
+    candidates = search_res["candidates"]
 
     for cand in candidates:
-        raw_bytes, ctype = _http_download_bytes(cand["url"])
-        if not raw_bytes:
-            continue
-        ext = _detect_image_extension(raw_bytes, ctype, cand["url"])
-        if not ext:
-            continue
+        # Try primary URL, then thumb_url backup if original URL times out/403s
+        urls_to_try = [cand["url"]]
+        if cand.get("thumb_url") and cand["thumb_url"] not in urls_to_try:
+            urls_to_try.append(cand["thumb_url"])
 
-        # Remove any stale placeholder SVG if we just downloaded a real raster image
-        if ext != ".svg":
-            stale_svg = images_dir / f"{safe_id}.svg"
-            if stale_svg.exists():
-                try:
-                    stale_svg.unlink()
-                except OSError:
-                    pass
+        for dl_url in urls_to_try:
+            raw_bytes, ctype = _http_download_bytes(dl_url)
+            if not raw_bytes:
+                continue
+            ext = _detect_image_extension(raw_bytes, ctype, dl_url)
+            if not ext:
+                continue
 
-        out_file = images_dir / f"{safe_id}{ext}"
-        out_file.write_bytes(raw_bytes)
-        if out_file.stat().st_size > 500:
-            return {
-                "success": True,
-                "image_path": f"assets/images/{safe_id}{ext}",
-                "source": cand["source"],
-                "needs_ai_image_fallback": False,
-                "license": cand.get("license", ""),
-            }
+            # Remove any stale previous image file with a different extension for this node_id
+            for old_file in images_dir.glob(f"{safe_id}.*"):
+                if old_file.suffix.lower() != ext.lower():
+                    try:
+                        old_file.unlink()
+                    except OSError:
+                        pass
+
+            out_file = images_dir / f"{safe_id}{ext}"
+            out_file.write_bytes(raw_bytes)
+            if out_file.stat().st_size > 500:
+                return {
+                    "success": True,
+                    "image_path": f"assets/images/{safe_id}{ext}",
+                    "source": cand["source"],
+                    "matched_title": cand.get("title", ""),
+                    "matched_query": cand.get("matched_query", ""),
+                    "score": cand.get("score", 0.0),
+                    "needs_ai_image_fallback": False,
+                    "license": cand.get("license", ""),
+                }
 
     placeholder_path = ""
     if create_placeholder:

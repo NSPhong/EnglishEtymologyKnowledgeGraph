@@ -496,46 +496,68 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: QUICK IMAGE / OPEN-MEDIA REPLACER (🖼️ Đổi ảnh)
+       MODAL 2: QUICK IMAGE / OPEN-MEDIA REPLACER (🖼️ Đổi ảnh — Lưới chọn 8 ảnh)
        ===================================================================== -->
   <div id="media-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
-    <div class="modal-panel modal-md">
+    <div class="modal-panel modal-lg">
       <header class="modal-header">
         <div>
           <h2 id="media-modal-title">🖼️ Cập nhật Hình ảnh Neo Thị Giác</h2>
-          <p id="media-modal-subtitle" class="modal-subtitle">Ảnh được lưu cục bộ vào <code>vault/assets/images/</code> để chạy 100% offline</p>
+          <p id="media-modal-subtitle" class="modal-subtitle">Tìm &amp; click chọn trực tiếp từ lưới 8 ảnh nguồn mở (0 tốn Token) hoặc tải ảnh từ máy — lưu cục bộ vào <code>vault/assets/images/</code></p>
         </div>
         <button type="button" class="btn-close-modal" data-close-modal="media-modal" aria-label="Đóng">✕</button>
       </header>
 
       <form id="quick-media-form" class="modal-body editor-form">
-        <div class="quick-media-preview-wrap">
-          <img id="quick-media-preview" src="" alt="Preview" />
+        <div class="quick-media-top-row">
+          <div class="quick-media-preview-wrap">
+            <img id="quick-media-preview" src="" alt="Preview" />
+          </div>
+          <div class="quick-media-current-info">
+            <div class="qm-info-badge">Xem trước ảnh sẽ lưu vào Node</div>
+            <div id="qm-selected-meta" class="qm-selected-meta">Đang hiển thị ảnh hiện tại trong Vault. Hãy tìm bên dưới và click chọn 1 tấm ảnh ưng ý nhất!</div>
+            <label class="form-field" style="margin-top: 6px">
+              <span>Chú thích Neo Thị Giác (Image Caption)</span>
+              <textarea id="qm-caption" rows="3" placeholder="Giải thích ngắn gọn vì sao hình ảnh này giúp nhớ sâu nghĩa của từ..."></textarea>
+            </label>
+          </div>
         </div>
 
-        <label class="form-field">
-          <span>1. Tải ảnh từ máy tính (JPG, PNG, WEBP, SVG)</span>
-          <input type="file" id="qm-file" accept="image/*" />
-        </label>
+        <div class="qm-picker-box">
+          <div class="qm-picker-header">
+            <span>1. Tìm &amp; Chọn từ Lưới 8 Ảnh Open-License (Wikimedia Commons / Openverse)</span>
+          </div>
+          <div class="qm-search-bar-row">
+            <input
+              type="text"
+              id="qm-search-query"
+              placeholder="Nhập 2–3 từ khóa vật thể tiếng Anh cụ thể (VD: golden wheat harvest, hands catching light)..."
+            />
+            <button type="button" id="btn-search-media-grid" class="btn btn-secondary">
+              🔍 Tìm 8 ảnh gợi ý
+            </button>
+          </div>
+          <div id="qm-search-status" class="section-hint">
+            Gợi ý: Nên dùng 2–3 từ tiếng Anh mô tả vật thể/hành động cụ thể (hệ thống tự rút gọn từ khóa &amp; lọc bỏ cờ/biểu đồ lạc đề).
+          </div>
+          <div id="qm-candidates-grid" class="media-candidates-grid hidden" role="listbox" aria-label="Lưới ảnh gợi ý"></div>
+        </div>
 
-        <label class="form-field">
-          <span>2. Hoặc dán URL ảnh từ Internet</span>
-          <input type="url" id="qm-url" placeholder="https://upload.wikimedia.org/..." />
-        </label>
+        <div class="form-grid-2">
+          <label class="form-field">
+            <span>2. Hoặc tải ảnh có sẵn từ máy tính (JPG, PNG, WEBP, SVG)</span>
+            <input type="file" id="qm-file" accept="image/*" />
+          </label>
 
-        <label class="form-field">
-          <span>3. Hoặc tự động tìm ảnh Open-License (Wikimedia Commons / Openverse)</span>
-          <input type="text" id="qm-search-query" placeholder="Nhập từ khóa hình ảnh tiếng Anh (VD: lush golden wheat harvest)..." />
-        </label>
-
-        <label class="form-field">
-          <span>Chú thích Neo Thị Giác (Image Caption)</span>
-          <textarea id="qm-caption" rows="2" placeholder="Giải thích ngắn gọn vì sao hình ảnh này giúp nhớ sâu nghĩa của từ..."></textarea>
-        </label>
+          <label class="form-field">
+            <span>3. Hoặc dán trực tiếp URL ảnh (tự điền khi click chọn ảnh ở lưới trên)</span>
+            <input type="url" id="qm-url" placeholder="https://upload.wikimedia.org/..." />
+          </label>
+        </div>
 
         <footer class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal="media-modal">Đóng</button>
-          <button type="submit" id="btn-save-quick-media" class="btn btn-primary">🖼️ Lưu Ảnh Mới</button>
+          <button type="submit" id="btn-save-quick-media" class="btn btn-primary">🖼️ Lưu Ảnh Đã Chọn</button>
         </footer>
       </form>
     </div>

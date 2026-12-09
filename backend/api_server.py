@@ -124,6 +124,15 @@ def _infer_image_ext(content_type: str, url_or_name: str = "") -> str:
     return "jpg"
 
 
+def _cleanup_previous_node_images(dest_dir: Path, node_id: str, keep_filename: str) -> None:
+    for old_file in dest_dir.glob(f"{node_id}.*"):
+        if old_file.name.lower() != keep_filename.lower():
+            try:
+                old_file.unlink()
+            except OSError:
+                pass
+
+
 def _save_data_url_image(data_url: str, dest_dir: Path, node_id: str) -> str:
     match = re.match(r"^data:([^;,]+)?(?:;charset=[^;,]+)?;base64,(.+)$", data_url.strip(), re.DOTALL)
     if not match:
@@ -137,6 +146,7 @@ def _save_data_url_image(data_url: str, dest_dir: Path, node_id: str) -> str:
     dest_dir.mkdir(parents=True, exist_ok=True)
     filename = f"{node_id}.{ext}"
     (dest_dir / filename).write_bytes(raw_bytes)
+    _cleanup_previous_node_images(dest_dir, node_id, filename)
     return f"assets/images/{filename}"
 
 
@@ -155,6 +165,7 @@ def _download_remote_image(image_url: str, dest_dir: Path, node_id: str) -> str:
     dest_dir.mkdir(parents=True, exist_ok=True)
     filename = f"{node_id}.{ext}"
     (dest_dir / filename).write_bytes(resp.content)
+    _cleanup_previous_node_images(dest_dir, node_id, filename)
     return f"assets/images/{filename}"
 
 
@@ -425,6 +436,24 @@ class EtymologyRequestHandler(BaseHTTPRequestHandler):
                 except ValueError:
                     limit = 25
                 self._send_json(manager.search_nodes(query=q, node_type=ntype, limit=limit))
+                return
+
+            if path == "/api/media/search":
+                q = (qs.get("q") or [""])[0].strip()
+                ntype = (qs.get("type") or ["word"])[0].strip()
+                title = (qs.get("title") or [""])[0].strip()
+                try:
+                    limit = min(12, max(1, int((qs.get("limit") or ["8"])[0])))
+                except ValueError:
+                    limit = 8
+                mf = importlib.import_module("mcp_server.media_fetcher")
+                res = mf.search_open_image_candidates(
+                    query=q,
+                    node_type=ntype,
+                    title=title,
+                    limit=limit,
+                )
+                self._send_json(res)
                 return
 
             if path.startswith("/api/nodes/"):
