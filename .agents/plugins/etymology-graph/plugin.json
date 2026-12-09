@@ -1,0 +1,12 @@
+{
+  "name": "etymology-graph",
+  "displayName": "Etymology Knowledge Graph",
+  "version": "1.0.0",
+  "description": "Graph-native English Etymology & Vocabulary Vault with Multi-Agent CRUD, Open/AI Mnemonic Media, and SQLite FTS5 sync.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Phân tích từ nguyên và thêm các từ đang chờ trong pending_words.json vào Etymology Graph",
+    "Tra cứu gốc từ và thêm từ 'resilient' kèm hình ảnh gợi nhớ & âm thanh UK/US vào Vault",
+    "Kiểm tra các node tiền tố/gốc từ mồ côi (orphan morphemes) và đồng bộ lại Graph Database"
+  ]
+}

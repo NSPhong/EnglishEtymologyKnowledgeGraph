@@ -1,0 +1,10 @@
+# Rebuildable local SQLite FTS5 cache & Understand-Anything temp folder
+.cache/
+vault/.ua/
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env

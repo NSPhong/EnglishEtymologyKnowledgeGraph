@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "etymology-graph": {
+      "command": "python",
+      "args": [
+        "e:/Phong - Software test/App Tra từ tiếng Anh và cho vào Graph Database/mcp_server/server.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "ETYMOLOGY_VAULT_DIR": "e:/Phong - Software test/App Tra từ tiếng Anh và cho vào Graph Database/vault"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "q-1796792406-obstacle",
+    "term": "obstacle",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-obstacle (obstacle) vào Vault & Graph DB",
+    "node_id": "word-obstacle",
+    "created_at": "2026-12-09T12:00:06+07:00",
+    "updated_at": "2026-12-09T15:01:35+07:00"
+  },
+  {
+    "id": "q-1796802961-component",
+    "term": "component",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-component (component) vào Vault & Graph DB",
+    "node_id": "word-component",
+    "created_at": "2026-12-09T14:56:01+07:00",
+    "updated_at": "2026-12-09T15:01:35+07:00"
+  }
+]

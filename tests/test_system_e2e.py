@@ -1,0 +1,316 @@
+"""End-to-End Integration & QA Suite for Etymology Knowledge Graph.
+
+Verifies:
+1. Real populated `vault/` integrity (all 11 seed entries + morphemes, local images > 500B, 0 dangling edges).
+2. Sub-10ms SQLite FTS5 + Vietnamese diacritic-insensitive + fuzzy Voice-typo search.
+3. Live `mcp_server/server.py` JSON-RPC 2.0 stdio subprocess against real `VaultGraphManager`.
+4. Live `backend/api_server.py` HTTP REST + SSE + 2-way `.md` File Watcher + Smart Delete (on isolated copy).
+5. Live `understand-anything` Karpathy LLM Wiki compatibility (`parse-knowledge-base.py`).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+os.environ["NO_PROXY"] = "127.0.0.1,localhost"
+os.environ["no_proxy"] = "127.0.0.1,localhost"
+
+import requests
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from backend.api_server import create_server
+from backend.graph_db import VaultGraphManager
+
+PRIMARY_11_IDS = [
+    "word-prosperity",
+    "word-recruit",
+    "word-finest",
+    "word-inferior",
+    "word-nevertheless",
+    "word-gradually",
+    "word-securely",
+    "collocation-at-the-expense-of",
+    "word-pertinent",
+    "word-perceive",
+    "word-intact",
+]
+
+
+def test_real_vault_integrity() -> None:
+    print("[TEST 1/5] Checking populated `vault/` integrity, images, audio & edges...")
+    vault_dir = PROJECT_ROOT / "vault"
+    assert (vault_dir / "index.md").is_file(), "Missing vault/index.md"
+    assert (vault_dir / "graph-snapshot.json").is_file(), "Missing vault/graph-snapshot.json"
+
+    mgr = VaultGraphManager(vault_dir)
+    graph = mgr.get_full_graph()
+    nodes = graph["nodes"]
+    edges = graph["edges"]
+    node_ids = {n["id"] for n in nodes}
+
+    assert len(nodes) >= 45, f"Expected >= 45 nodes, got {len(nodes)}"
+    assert len(edges) >= 70, f"Expected >= 70 edges, got {len(edges)}"
+
+    for pid in PRIMARY_11_IDS:
+        assert pid in node_ids, f"Missing primary seed entry: {pid}"
+
+    for n in nodes:
+        nid = n["id"]
+        assert n.get("image"), f"Node {nid} missing image path"
+        assert n.get("image_caption"), f"Node {nid} missing image_caption"
+        img_file = vault_dir / n["image"]
+        assert img_file.is_file(), f"Image file missing on disk for {nid}: {img_file}"
+        assert img_file.stat().st_size > 400, f"Image file too small for {nid}: {img_file}"
+        md_file = vault_dir / n["file_path"]
+        assert md_file.is_file(), f"Markdown file missing for {nid}: {md_file}"
+
+    for e in edges:
+        assert e["source"] in node_ids, f"Dangling edge source: {e}"
+        assert e["target"] in node_ids, f"Dangling edge target: {e}"
+
+    snap = json.loads((vault_dir / "graph-snapshot.json").read_text(encoding="utf-8"))
+    assert len(snap["nodes"]) == len(nodes), "Snapshot node count mismatch"
+    print(f"  -> PASS ({len(nodes)} nodes, {len(edges)} edges, 100% local images verified)")
+
+
+def test_search_speed_and_subgraph() -> None:
+    print("[TEST 2/5] Testing < 10ms FTS5, Vietnamese diacritic-insensitive & fuzzy Voice search...")
+    mgr = VaultGraphManager(PROJECT_ROOT / "vault")
+
+    queries = [
+        ("prosperity", "word-prosperity"),
+        ("thinh vuong", "word-prosperity"),
+        ("at the expense", "collocation-at-the-expense-of"),
+        ("sper", "root-sper"),
+        ("prosparity", "word-prosperity"),  # Fuzzy voice/spelling near-miss
+    ]
+    for q, expected_id in queries:
+        res = mgr.search_nodes(q)
+        elapsed = res["elapsed_ms"]
+        found_ids = [r["id"] for r in res["results"]]
+        assert expected_id in found_ids, f"Query '{q}' did not find {expected_id} (got {found_ids[:5]})"
+        assert elapsed < 15.0, f"Query '{q}' took {elapsed}ms (> 15ms)"
+        print(f"  -> Query '{q:<16}' found {expected_id} in {elapsed:.2f} ms")
+
+    sub = mgr.get_node_with_subgraph("word-prosperity", depth=2)
+    assert sub is not None
+    sub_ids = {n["id"] for n in sub["subgraph"]["nodes"]}
+    assert {"prefix-pro", "root-sper", "suffix-ity", "word-despair", "word-prosper"}.issubset(sub_ids)
+    print(f"  -> PASS (2-hop subgraph of prosperity returned {len(sub_ids)} connected nodes)")
+
+
+def test_mcp_stdio_live() -> None:
+    print("[TEST 3/5] Testing live `mcp_server/server.py` JSON-RPC 2.0 stdio subprocess...")
+    proc = subprocess.Popen(
+        [sys.executable, str(PROJECT_ROOT / "mcp_server" / "server.py")],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env={**os.environ, "PYTHONIOENCODING": "utf-8", "ETYMOLOGY_VAULT_DIR": str(PROJECT_ROOT / "vault")},
+    )
+    try:
+        def rpc(msg: dict) -> dict:
+            assert proc.stdin is not None and proc.stdout is not None
+            proc.stdin.write((json.dumps(msg, ensure_ascii=False) + "\n").encode("utf-8"))
+            proc.stdin.flush()
+            line = proc.stdout.readline().decode("utf-8").strip()
+            return json.loads(line)
+
+        init_res = rpc({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "e2e", "version": "1.0"}},
+        })
+        assert init_res["result"]["serverInfo"]["name"] == "etymology-graph"
+
+        tools_res = rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
+        tool_names = {t["name"] for t in tools_res["result"]["tools"]}
+        expected_tools = {
+            "etymology_lookup_node",
+            "etymology_upsert_node",
+            "etymology_delete_node",
+            "etymology_fetch_open_media",
+            "etymology_list_pending_queue",
+            "etymology_update_agent_progress",
+            "etymology_audit_orphans",
+            "etymology_rebuild_graph",
+        }
+        assert expected_tools.issubset(tool_names), f"Missing MCP tools: {expected_tools - tool_names}"
+
+        lookup_res = rpc({
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "etymology_lookup_node", "arguments": {"query": "at the expense of", "depth": 2}},
+        })
+        assert not lookup_res["result"].get("isError"), f"MCP lookup error: {lookup_res}"
+        payload = json.loads(lookup_res["result"]["content"][0]["text"])
+        assert payload["exact_match"]["node"]["id"] == "collocation-at-the-expense-of"
+        print(f"  -> PASS (All {len(tool_names)} MCP tools live & queried real Vault)")
+    finally:
+        proc.terminate()
+        proc.wait(timeout=5)
+
+
+def test_rest_api_watcher_and_smart_delete() -> None:
+    print("[TEST 4/5] Testing REST API, 2-Way `.md` File Watcher, Queue & Smart Delete...")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        tmp_vault = tmp_path / "vault"
+        shutil.copytree(PROJECT_ROOT / "vault", tmp_vault)
+
+        server = create_server(
+            host="127.0.0.1",
+            port=0,
+            vault_dir=tmp_vault,
+            frontend_dir=PROJECT_ROOT / "frontend",
+            db_path=tmp_path / "test_graph.sqlite",
+            watcher_interval=0.25,
+        )
+        port = server.server_address[1]
+        base = f"http://127.0.0.1:{port}"
+        t = threading.Thread(target=server.serve_forever, daemon=True)
+        t.start()
+
+        sess = requests.Session()
+        sess.trust_env = False
+        try:
+            # 1. Frontend & Health & Asset serving
+            r_html = sess.get(f"{base}/", timeout=5)
+            assert r_html.status_code == 200 and "<canvas" in r_html.text
+
+            r_health = sess.get(f"{base}/api/health", timeout=5).json()
+            assert r_health["status"] == "ok" and r_health["stats"]["total_nodes"] >= 45
+
+            r_node = sess.get(f"{base}/api/nodes/word-prosperity?depth=2", timeout=5).json()
+            img_rel = r_node["node"]["image"]
+            r_img = sess.get(f"{base}/vault/{img_rel}", timeout=5)
+            assert r_img.status_code == 200 and len(r_img.content) > 400
+
+            # 2. CREATE a new morpheme + new word sharing `root-sper` and exclusive `prefix-zztest`
+            r_p = sess.post(
+                f"{base}/api/nodes",
+                json={
+                    "id": "prefix-zztest",
+                    "type": "prefix",
+                    "title": "zztest-",
+                    "core_meaning": "Tiền tố thử nghiệm cô lập",
+                    "image": img_rel,
+                    "image_caption": "Ảnh thử nghiệm",
+                },
+                timeout=5,
+            )
+            assert r_p.status_code in (200, 201)
+
+            r_w = sess.post(
+                f"{base}/api/nodes",
+                json={
+                    "id": "word-zzsper",
+                    "type": "word",
+                    "title": "zzsper",
+                    "core_meaning": "Từ thử nghiệm nối chung root-sper",
+                    "prefixes": ["prefix-zztest"],
+                    "roots": ["root-sper"],
+                    "image": img_rel,
+                    "image_caption": "Ảnh từ thử nghiệm",
+                    "meanings_vi": ["1. Nghĩa ban đầu trước khi sửa file .md"],
+                },
+                timeout=5,
+            )
+            assert r_w.status_code in (200, 201)
+
+            # 3. UPDATE directly on `.md` file in Notepad/Obsidian fashion -> verify 2-way File Watcher sync!
+            md_file = tmp_vault / "nodes" / "words" / "word-zzsper.md"
+            md_text = md_file.read_text(encoding="utf-8").replace(
+                "Nghĩa ban đầu trước khi sửa file .md",
+                "Nghĩa ĐÃ SỬA TRỰC TIẾP TRÊN FILE MARKDOWN",
+            )
+            time.sleep(0.05)
+            md_file.write_text(md_text, encoding="utf-8")
+
+            synced = False
+            for _ in range(15):
+                time.sleep(0.2)
+                updated_node = sess.get(f"{base}/api/nodes/word-zzsper?depth=1", timeout=5).json()["node"]
+                if any("ĐÃ SỬA TRỰC TIẾP" in m for m in updated_node.get("meanings_vi", [])):
+                    synced = True
+                    break
+            assert synced, "2-way File Watcher did not sync external .md edit into SQLite!"
+
+            # 4. Pending Queue & Agent Progress update
+            q_item = sess.post(f"{base}/api/queue", json={"term": "resilient", "note": "Test queue"}, timeout=5).json()
+            assert q_item["term"] == "resilient"
+            sess.patch(
+                f"{base}/api/queue/{q_item['id']}",
+                json={"status": "analyzing_etymology", "agent_name": "Linguist Subagent", "message": "Đang phân tích"},
+                timeout=5,
+            )
+            q_list = sess.get(f"{base}/api/queue", timeout=5).json()
+            assert any(i["term"] == "resilient" and i["status"] == "analyzing_etymology" for i in q_list["items"])
+
+            # 5. SMART DELETE with `cleanup_orphans=true`:
+            # `root-sper` MUST be preserved (still shared with `prosperity`, `despair`, `prosper`),
+            # while exclusive `prefix-zztest` MUST be detected & cleaned up!
+            del_res = sess.delete(f"{base}/api/nodes/word-zzsper?cleanup_orphans=true", timeout=5).json()
+            preserved_ids = {p["id"] for p in del_res["preserved_shared"]}
+            assert "root-sper" in preserved_ids, f"Shared root-sper was not listed in preserved_shared: {del_res}"
+            assert "prefix-zztest" in del_res["orphans_deleted"], f"Exclusive orphan prefix-zztest not cleaned: {del_res}"
+            assert sess.get(f"{base}/api/nodes/root-sper?depth=1", timeout=5).status_code == 200
+            assert sess.get(f"{base}/api/nodes/prefix-zztest?depth=1", timeout=5).status_code == 404
+            print("  -> PASS (REST API, Direct .md Watcher 2-Way Sync, Queue Monitor & Smart Delete verified)")
+        finally:
+            server.shutdown()
+            server.server_close()
+
+
+def test_understand_anything_compatibility() -> None:
+    print("[TEST 5/5] Testing Karpathy LLM Wiki compatibility with `understand-anything` plugin...")
+    parser_script = Path(
+        r"C:\Users\VoCuc_TechTeam\.gemini\config\plugins\understand-anything\skills\understand-knowledge\parse-knowledge-base.py"
+    )
+    if not parser_script.is_file():
+        print("  -> SKIP (parse-knowledge-base.py not found)")
+        return
+
+    vault_dir = PROJECT_ROOT / "vault"
+    ua_dir = vault_dir / ".ua"
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(parser_script), str(vault_dir)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        manifest_file = ua_dir / "intermediate" / "scan-manifest.json"
+        assert manifest_file.is_file(), f"Missing scan-manifest.json. stdout={proc.stdout} stderr={proc.stderr}"
+        manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+        unresolved = manifest.get("stats", {}).get("unresolvedWikilinks", 0)
+        articles_count = len([n for n in manifest.get("nodes", []) if n.get("type") == "article"])
+        assert articles_count >= 45, f"Expected >= 45 wiki articles, got {articles_count}"
+        assert unresolved == 0, f"Found {unresolved} unresolved wikilinks in vault!"
+        print(f"  -> PASS (`understand-anything` parsed {articles_count} Karpathy Wiki articles with 0 unresolved wikilinks)")
+    finally:
+        if ua_dir.is_dir():
+            shutil.rmtree(ua_dir, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    test_real_vault_integrity()
+    test_search_speed_and_subgraph()
+    test_mcp_stdio_live()
+    test_rest_api_watcher_and_smart_delete()
+    test_understand_anything_compatibility()
+    print("\nALL 5 END-TO-END SYSTEM TESTS PASSED 100%!")

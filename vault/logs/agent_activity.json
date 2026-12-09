@@ -1,0 +1,42 @@
+[
+  {
+    "id": "act-1796791513911-1",
+    "timestamp": "2026-12-09T11:45:13+07:00",
+    "agent_name": "Seed Migration Agent",
+    "term": "Thiết Lập Gia Sư Etymology.md (11 cụm mục từ gốc + hệ hình vị)",
+    "status": "completed",
+    "message": "Đã khởi tạo hoàn tất 64 Nodes & 144 Edges kèm hình ảnh và audio UK/US."
+  },
+  {
+    "id": "act-1796792406578-2",
+    "timestamp": "2026-12-09T12:00:06+07:00",
+    "agent_name": "Queue Manager",
+    "term": "obstacle",
+    "status": "queued",
+    "message": "Đã thêm 'obstacle' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796802961128-3",
+    "timestamp": "2026-12-09T14:56:01+07:00",
+    "agent_name": "Queue Manager",
+    "term": "component",
+    "status": "queued",
+    "message": "Đã thêm 'component' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796803295026-4",
+    "timestamp": "2026-12-09T15:01:35+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "obstacle",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-obstacle (obstacle) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796803295056-5",
+    "timestamp": "2026-12-09T15:01:35+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "component",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-component (component) vào Vault & Graph DB"
+  }
+]
