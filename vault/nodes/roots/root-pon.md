@@ -14,11 +14,11 @@ roots: []
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-component]]"]
+related: []
 image: "assets/images/root-pon.jpg"
 image_caption: "Bàn tay đặt từng mảnh ghép vào đúng vị trí khớp nối — biểu trưng trực quan cho gốc từ Latin ponere (-pon-: đặt, để)."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T15:01:19+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -pon-
@@ -38,4 +38,4 @@ updated_at: "2026-12-09T15:01:19+07:00"
 1. Gốc từ Latin chỉ hành động đặt, để, sắp xếp vào một vị trí hoặc cấu trúc.
 
 ## Câu Ví Dụ (Example Sentences)
-- Each resistor is a vital **component** placed carefully on the circuit board.
+- Every single **component** was placed carefully into its proper **position**.

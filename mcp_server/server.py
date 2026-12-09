@@ -239,7 +239,11 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "related": {
                     "type": "array",
                     "items": {"type": "string"},
-                    "description": "Related word/phrase node IDs sharing the same roots or semantic contrast.",
+                    "description": (
+                        "Default []. ONLY include existing Vault lexical node IDs that share at least one "
+                        "identical `root` or `core_word` with this node. NEVER link words merely sharing a "
+                        "prefix/suffix or loose thematic association; non-cognate links are automatically stripped."
+                    ),
                 },
                 "image": {
                     "type": "string",
@@ -266,7 +270,11 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "examples": {
                     "type": "array",
                     "items": {"type": "string"},
-                    "description": "2-3 natural English example sentences with the target term **bolded**.",
+                    "description": (
+                        "2-3 natural, domain-neutral everyday/academic English sentences (Oxford/Cambridge style) "
+                        "with the target term **bolded**. Do NOT inject PLC, sensor, electronics, servo, or R&D "
+                        "jargon unless the term itself is strictly technical or explicitly requested in queue note."
+                    ),
                 },
                 "tags": {
                     "type": "array",
@@ -632,6 +640,7 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
         "vault_absolute_ai_image_path": str((vault_dir / "assets" / "images" / f"{node_id}.png").resolve()),
         "audio_uk": saved_node.get("audio_uk", node_data["audio_uk"]),
         "audio_us": saved_node.get("audio_us", node_data["audio_us"]),
+        "stripped_invalid_related": saved_node.get("stripped_invalid_related", []),
         "queue_completed": queue_completed,
         "node": saved_node,
     }

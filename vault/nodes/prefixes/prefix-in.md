@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-in.svg"
 image_caption: "Khiên chắn phủ định kết hợp tâm điểm hướng nội — thể hiện hai nhánh nghĩa lịch sử của tiền tố Latin in-."
 tags: ["prefix", "latin", "negation", "spatial"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # in-
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Tiền tố đa năng bậc nhất tiếng Anh với hai nhánh nghĩa rõ rệt tùy từ loại đi kèm.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. Không, chưa hề (intact, infinite).
-2. 2. Vào bên trong, tăng thêm vào (increase).
+1. Không, chưa hề (intact, infinite).
+2. Vào bên trong, tăng thêm vào (increase).
 
 ## Câu Ví Dụ (Example Sentences)
 - The seal remained **intact** even as internal pressure began to **increase**.

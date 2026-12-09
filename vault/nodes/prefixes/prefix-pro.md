@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-pro.svg"
 image_caption: "Mũi tên vươn thẳng về phía trước theo quỹ đạo thuận chiều — biểu trưng cho sự tiến triển hanh thông của tiền tố pro-."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # pro-

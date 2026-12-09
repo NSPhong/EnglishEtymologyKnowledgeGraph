@@ -14,11 +14,11 @@ roots: ["[[root-cresc|-cresc-]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-recruit|recruit]]", "[[word-decrease]]"]
+related: ["[[word-recruit|recruit]]", "[[word-decrease|decrease]]"]
 image: "assets/images/word-increase.png"
 image_caption: "Biểu đồ tăng trưởng vươn cao liên tục — nhánh cùng gốc -cresc- (lớn lên) với recruit."
 tags: ["etymology", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # increase
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Gia tăng về số lượng, kích thước, công suất hoặc cường độ.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Tăng lên, mở rộng.
-2. 2. (Noun): Sự gia tăng, mức tăng.
+1. (Verb): Tăng lên, mở rộng.
+2. (Noun): Sự gia tăng, mức tăng.
 
 ## Câu Ví Dụ (Example Sentences)
 - The company had to **increase** its production capacity to meet the surging global demand.

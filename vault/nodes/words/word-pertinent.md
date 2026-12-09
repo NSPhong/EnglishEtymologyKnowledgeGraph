@@ -14,11 +14,11 @@ roots: ["[[root-tin|-tin-]]"]
 suffixes: ["[[suffix-ent|-ent]]"]
 particles: []
 core_words: []
-related: ["[[word-retain]]", "[[word-maintain]]", "[[word-perceive]]"]
+related: ["[[word-retain|retain]]", "[[word-maintain|maintain]]"]
 image: "assets/images/word-pertinent.webp"
 image_caption: "Mũi tên xuyên thẳng và ghim chính xác vào hồng tâm chủ đề — minh họa nét nghĩa 'vươn chạm đúng trọng tâm' (per- + tenere) của pertinent."
 tags: ["etymology", "latin", "seed-11", "precision"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # pertinent
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Mô tả câu hỏi, dữ liệu hoặc thông số kỹ thuật có liên quan trực tiếp, xác đáng và hữu ích cho vấn đề đang bàn (pertinent to).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adjective): Thích đáng, xác đáng, có liên quan trực tiếp đến chủ đề hoặc vấn đề đang được xem xét (thường đi với to).
+1. (Adjective): Thích đáng, xác đáng, có liên quan trực tiếp đến chủ đề hoặc vấn đề đang được xem xét (thường đi với to).
 
 ## Câu Ví Dụ (Example Sentences)
 - Please keep your questions **pertinent** to the agenda so we can finish the technical review on time.

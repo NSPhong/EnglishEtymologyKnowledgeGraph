@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-sper.jpg"
 image_caption: "Ánh bình minh bừng sáng nơi chân trời — hình ảnh ẩn dụ kinh điển cho niềm hy vọng của gốc từ Latin -sper-."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -sper-

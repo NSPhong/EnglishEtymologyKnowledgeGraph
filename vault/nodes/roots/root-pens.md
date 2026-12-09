@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-pens.jpg"
 image_caption: "Chiếc cân đĩa đồng cổ đại dùng cân kim loại để thanh toán — cội nguồn lịch sử của gốc từ -pens- (chi phí, đền bù)."
 tags: ["root", "latin", "commerce"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -pens-

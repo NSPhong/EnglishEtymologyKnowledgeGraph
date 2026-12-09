@@ -14,11 +14,11 @@ roots: ["[[root-cresc|-cresc-]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-increase]]", "[[word-decrease]]"]
+related: ["[[word-increase|increase]]", "[[word-decrease|decrease]]"]
 image: "assets/images/word-recruit.jpg"
 image_caption: "Cái bắt tay chào đón thành viên mới gia nhập đội ngũ — hiện thân hiện đại của việc 'bổ sung cho tổ chức lớn mạnh thêm' (re- + cresc-)."
 tags: ["etymology", "latin", "french", "seed-11", "hr"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # recruit
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Mở rộng thành hành động tuyển mộ nhân tài mới cho bất kỳ công ty, tổ chức nào (Verb) hoặc người mới được tuyển (Noun).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Tuyển dụng, chiêu mộ (tìm kiếm và thu nạp thêm người vào tổ chức, công ty, quân đội).
-2. 2. (Noun): Lính mới, nhân viên mới, thành viên mới gia nhập.
+1. (Verb): Tuyển dụng, chiêu mộ (tìm kiếm và thu nạp thêm người vào tổ chức, công ty, quân đội).
+2. (Noun): Lính mới, nhân viên mới, thành viên mới gia nhập.
 
 ## Câu Ví Dụ (Example Sentences)
 - Major corporations frequently visit universities to **recruit** top-tier talent for their management programs.

@@ -18,7 +18,7 @@ related: ["[[word-finest|finest]]", "[[word-refine|refine]]"]
 image: "assets/images/word-infinite.jpg"
 image_caption: "Dải Ngân Hà trải dài bất tận không có cột mốc biên giới — hình ảnh nguyên bản của in- (không) + finis (ranh giới)."
 tags: ["etymology", "latin", "math"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # infinite
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Vô hạn, lớn không thể đếm xuể.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adjective): Vô hạn, vô tận, không có giới hạn.
+1. (Adjective): Vô hạn, vô tận, không có giới hạn.
 
 ## Câu Ví Dụ (Example Sentences)
 - Advances in artificial intelligence seem to offer almost **infinite** possibilities for automation.

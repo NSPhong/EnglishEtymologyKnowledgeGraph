@@ -59,6 +59,20 @@ ACTIVE_QUEUE_STATUSES: frozenset[str] = frozenset(
     }
 )
 
+STRUCTURAL_RELATIONS: frozenset[str] = frozenset(
+    {
+        "HAS_PREFIX",
+        "HAS_ROOT",
+        "HAS_SUFFIX",
+        "USES_PARTICLE",
+        "COMPOSED_OF_WORD",
+    }
+)
+
+SEARCH_STOPWORDS: frozenset[str] = frozenset(
+    {"a", "an", "the", "of", "at", "to", "in", "on", "for", "with", "and", "or", "by"}
+)
+
 
 def _phonetic_key(text: str) -> str:
     """Lightweight English phonetic normalization key for Voice Search near-misses."""
@@ -342,23 +356,84 @@ class VaultGraphManager:
             add_edge(pt, "USES_PARTICLE", True)
         for cw in node.get("core_words") or []:
             add_edge(cw, "COMPOSED_OF_WORD", True)
-        for rel in node.get("related") or []:
-            if rel not in structural_targets:
-                add_edge(rel, "RELATED_TO", False)
 
-        # Extract any extra [[wikilinks]] in body fields
-        text_chunks = [
-            node.get("formula") or "",
-            "\n".join(node.get("semantic_steps") or []),
-            "\n".join(node.get("meanings_vi") or []),
-            "\n".join(node.get("examples") or []),
-            node.get("raw_markdown") or "",
-        ]
-        for wid in extract_wikilink_ids("\n".join(text_chunks)):
-            if wid not in structural_targets:
-                add_edge(wid, "RELATED_TO", False)
+        # Morpheme nodes (`prefix`, `root`, `suffix`, `particle`) are connected inbound via
+        # structural `HAS_*` / `USES_PARTICLE` edges; only lexical nodes emit validated `RELATED_TO` edges.
+        if node.get("type") not in MORPHEME_TYPES:
+            for rel in node.get("related") or []:
+                if rel not in structural_targets:
+                    add_edge(rel, "RELATED_TO", False)
 
         return edges
+
+    def _sanitize_related_links_unlocked(
+        self,
+        node: dict[str, Any],
+        node_lookup: dict[str, dict[str, Any]] | None = None,
+    ) -> tuple[list[str], list[str]]:
+        """Validate `node['related']` to prevent cross-cluster graph contamination.
+
+        Rules:
+        1. Bound morpheme nodes (`prefix`, `root`, `suffix`, `particle`) keep `related = []`
+           because words/phrases already link to them via structural edges (`HAS_ROOT`, etc.).
+        2. Lexical nodes (`word`, `phrasal_verb`, `collocation`, `idiom`) may ONLY keep a
+           `related` link to another existing lexical node if they share at least ONE common
+           `root` or `core_word` (or one is directly in the other's `core_words`).
+           Words merely sharing a common prefix/suffix (or unrelated guesses) are stripped.
+        Returns `(kept_related_ids, stripped_related_ids)`.
+        """
+        raw_related = list(node.get("related") or [])
+        if not raw_related:
+            return [], []
+
+        if node.get("type") in MORPHEME_TYPES:
+            return [], raw_related
+
+        if node_lookup is None:
+            rows = self._conn.execute("SELECT id, data_json FROM nodes").fetchall()
+            lookup = {r["id"]: json.loads(r["data_json"]) for r in rows}
+        else:
+            lookup = node_lookup
+
+        src_id = node["id"]
+        src_roots = set(node.get("roots") or [])
+        src_cores = set(node.get("core_words") or [])
+        structural_ids = (
+            set(node.get("prefixes") or [])
+            | src_roots
+            | set(node.get("suffixes") or [])
+            | set(node.get("particles") or [])
+            | src_cores
+        )
+
+        kept: list[str] = []
+        stripped: list[str] = []
+
+        for target_id in raw_related:
+            if not target_id or target_id == src_id or target_id in structural_ids:
+                stripped.append(target_id)
+                continue
+            target = lookup.get(target_id)
+            if not target or target.get("type") in MORPHEME_TYPES:
+                stripped.append(target_id)
+                continue
+
+            tgt_roots = set(target.get("roots") or [])
+            tgt_cores = set(target.get("core_words") or [])
+
+            shares_etymological_core = bool(
+                (src_roots and (src_roots & tgt_roots))
+                or (src_cores and (src_cores & tgt_cores))
+                or (target_id in src_cores)
+                or (src_id in tgt_cores)
+            )
+            if shares_etymological_core:
+                if target_id not in kept:
+                    kept.append(target_id)
+            else:
+                stripped.append(target_id)
+
+        return kept, stripped
 
     def _store_node_in_db(self, cur: sqlite3.Cursor, node: dict[str, Any]) -> None:
         nid = node["id"]
@@ -675,16 +750,26 @@ class VaultGraphManager:
 
             scores: dict[str, float] = {}
 
-            # 1. Exact / Prefix / Substring match on title, id, and core_meaning
+            # 1. Exact / Prefix / Substring match on title, id, and (when query >= 3 chars) core_meaning
             like_sub = f"%{q_low}%"
-            direct_rows = self._conn.execute(
-                """
-                SELECT id, type, title_lower, core_meaning
-                FROM nodes
-                WHERE title_lower LIKE ? OR id LIKE ? OR LOWER(core_meaning) LIKE ?
-                """,
-                (like_sub, like_sub, f"%{q_raw.lower()}%"),
-            ).fetchall()
+            if len(q_low) >= 3:
+                direct_rows = self._conn.execute(
+                    """
+                    SELECT id, type, title_lower, core_meaning
+                    FROM nodes
+                    WHERE title_lower LIKE ? OR id LIKE ? OR LOWER(core_meaning) LIKE ?
+                    """,
+                    (like_sub, f"%-{q_low}%", f"%{q_raw.lower()}%"),
+                ).fetchall()
+            else:
+                direct_rows = self._conn.execute(
+                    """
+                    SELECT id, type, title_lower, core_meaning
+                    FROM nodes
+                    WHERE title_lower LIKE ? OR id = ?
+                    """,
+                    (like_sub, q_low),
+                ).fetchall()
 
             for r in direct_rows:
                 if not _matches_type(r["type"]):
@@ -699,6 +784,10 @@ class VaultGraphManager:
                 elif q_low in tl:
                     score = 78.0
                 else:
+                    # Substring match in core_meaning: require word-boundary match so 'in' doesn't match 'linh kiện'
+                    cm_low = (r["core_meaning"] or "").lower()
+                    if not re.search(rf"\b{re.escape(q_raw.lower())}", cm_low, flags=re.UNICODE):
+                        continue
                     score = 68.0
                 scores[nid] = max(scores.get(nid, 0.0), score)
 
@@ -721,8 +810,11 @@ class VaultGraphManager:
                 except sqlite3.OperationalError:
                     fts_rows = []
 
-                if len(fts_rows) < 3 and len(tokens) > 1:
-                    fts_or = " OR ".join(f'"{tok}"*' for tok in tokens)
+                content_tokens = [
+                    t for t in tokens if len(t) >= 3 and t.lower() not in SEARCH_STOPWORDS
+                ]
+                if len(fts_rows) == 0 and len(content_tokens) > 1:
+                    fts_or = " OR ".join(f'"{tok}"*' for tok in content_tokens)
                     try:
                         more_rows = self._conn.execute(
                             """
@@ -733,9 +825,9 @@ class VaultGraphManager:
                             ORDER BY rk
                             LIMIT ?
                             """,
-                            (fts_or, limit * 2),
+                            (fts_or, limit),
                         ).fetchall()
-                        fts_rows = list(fts_rows) + list(more_rows)
+                        fts_rows = list(more_rows)
                     except sqlite3.OperationalError:
                         pass
 
@@ -747,11 +839,13 @@ class VaultGraphManager:
                     fts_score = 82.0 - idx * 0.8 + min(15.0, max(0.0, -float(r["rk"] or 0.0)))
                     scores[nid] = max(scores.get(nid, 0.0), fts_score)
 
-            # 3. Phonetic + difflib fuzzy fallback (great for Voice Search STT typos!)
-            if len(scores) < min(5, limit):
+            # 3. Phonetic + difflib fuzzy fallback ONLY when exact + FTS5 returned 0 matches
+            # (Prevents appending unrelated fuzzy lookalikes to valid search results or missing words)
+            q_clean = q_stripped_morpheme or q_low
+            if len(scores) == 0 and len(q_clean) >= 3:
                 all_rows = self._conn.execute("SELECT id, type, title_lower FROM nodes").fetchall()
                 title_to_ids: dict[str, list[str]] = {}
-                phonetic_q = _phonetic_key(q_low)
+                phonetic_q = _phonetic_key(q_clean)
 
                 for r in all_rows:
                     if not _matches_type(r["type"]):
@@ -759,17 +853,23 @@ class VaultGraphManager:
                     nid = r["id"]
                     tl = r["title_lower"].strip("-")
                     title_to_ids.setdefault(tl, []).append(nid)
-                    if phonetic_q and len(phonetic_q) >= 3 and _phonetic_key(tl) == phonetic_q:
+                    if (
+                        phonetic_q
+                        and len(phonetic_q) >= 4
+                        and abs(len(tl) - len(q_clean)) <= 3
+                        and tl[:1] == q_clean[:1]
+                        and _phonetic_key(tl) == phonetic_q
+                    ):
                         scores[nid] = max(scores.get(nid, 0.0), 55.0)
 
                 close_titles = difflib.get_close_matches(
-                    q_stripped_morpheme or q_low,
+                    q_clean,
                     list(title_to_ids.keys()),
-                    n=min(limit, 8),
-                    cutoff=0.6,
+                    n=min(limit, 5),
+                    cutoff=0.74,
                 )
                 for rank_idx, matched_title in enumerate(close_titles):
-                    ratio = difflib.SequenceMatcher(None, q_stripped_morpheme or q_low, matched_title).ratio()
+                    ratio = difflib.SequenceMatcher(None, q_clean, matched_title).ratio()
                     fuzzy_score = 40.0 + ratio * 20.0 - rank_idx * 0.5
                     for nid in title_to_ids[matched_title]:
                         scores[nid] = max(scores.get(nid, 0.0), fuzzy_score)
@@ -880,14 +980,21 @@ class VaultGraphManager:
             degrees = self._compute_degrees_unlocked()
             all_valid_edges = self._valid_edges_unlocked(existing_ids)
 
-            # Build undirected adjacency list for bidirectional BFS traversal
-            adj: dict[str, list[str]] = {nid: [] for nid in existing_ids}
+            # Build typed undirected adjacency list `(neighbor_id, relation)`
+            # Anti-amplification 2-Hop Traversal Rule:
+            #   - Hop 0 -> Hop 1: traverse ALL valid incident edges (structural + validated RELATED_TO).
+            #   - Hop 1 -> Hop 2+: ONLY expand through structural component hubs (`prefix`, `root`,
+            #     `suffix`, `particle`, or `center_raw`'s `core_words`) and ONLY along structural
+            #     relations (`HAS_PREFIX`, `HAS_ROOT`, `HAS_SUFFIX`, `USES_PARTICLE`, `COMPOSED_OF_WORD`).
+            #     Never hop transitively across `Word A <--RELATED_TO--> Word B` into Word B's unrelated affixes!
+            adj: dict[str, list[tuple[str, str]]] = {nid: [] for nid in existing_ids}
             for e in all_valid_edges:
-                s, t = e["source"], e["target"]
-                adj[s].append(t)
-                adj[t].append(s)
+                s, t, rel = e["source"], e["target"], e["relation"]
+                adj[s].append((t, rel))
+                adj[t].append((s, rel))
 
             center_id = center_raw["id"]
+            center_core_words = set(center_raw.get("core_words") or [])
             visited_hops: dict[str, int] = {center_id: 0}
             queue: deque[str] = deque([center_id])
 
@@ -896,7 +1003,16 @@ class VaultGraphManager:
                 curr_hop = visited_hops[curr]
                 if curr_hop >= hop_limit:
                     continue
-                for nxt in adj.get(curr, ()):
+
+                if curr_hop >= 1:
+                    curr_type = node_map.get(curr, {}).get("type", "")
+                    is_component_hub = (curr_type in MORPHEME_TYPES) or (curr in center_core_words)
+                    if not is_component_hub:
+                        continue
+
+                for nxt, rel in adj.get(curr, ()):
+                    if curr_hop >= 1 and rel not in STRUCTURAL_RELATIONS:
+                        continue
                     if nxt not in visited_hops:
                         visited_hops[nxt] = curr_hop + 1
                         queue.append(nxt)
@@ -909,7 +1025,15 @@ class VaultGraphManager:
                 subgraph_nodes.append(n_obj)
 
             subgraph_edges = [
-                e for e in all_valid_edges if e["source"] in visited_hops and e["target"] in visited_hops
+                e
+                for e in all_valid_edges
+                if e["source"] in visited_hops
+                and e["target"] in visited_hops
+                and (
+                    e["source"] == center_id
+                    or e["target"] == center_id
+                    or e["relation"] in STRUCTURAL_RELATIONS
+                )
             ]
 
             def resolve_component_list(ids: list[str], fallback_type: str) -> list[dict[str, Any]]:
@@ -973,6 +1097,8 @@ class VaultGraphManager:
                 existing = self._resolve_node_row_unlocked(cand_id)
 
             normalized = normalize_node_dict(node_data, existing=existing)
+            kept_related, stripped_related = self._sanitize_related_links_unlocked(normalized)
+            normalized["related"] = kept_related
             normalized["updated_at"] = now_iso()
 
             # If existing node moved folders (e.g. type changed), remove old file
@@ -997,6 +1123,8 @@ class VaultGraphManager:
 
         out = _public_node(normalized, include_raw=True)
         out["degree"] = degrees.get(out["id"], 0)
+        if stripped_related:
+            out["stripped_invalid_related"] = stripped_related
         self._emit_event("node_updated", {"node_id": out["id"], "title": out["title"], "type": out["type"]})
         return out
 

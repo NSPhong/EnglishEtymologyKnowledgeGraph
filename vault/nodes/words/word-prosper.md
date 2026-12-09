@@ -14,11 +14,11 @@ roots: ["[[root-sper|-sper-]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-prosperity|prosperity]]", "[[word-despair]]"]
+related: ["[[word-prosperity|prosperity]]", "[[word-despair|despair]]"]
 image: "assets/images/word-prosper.jpg"
 image_caption: "Cây cổ thụ vươn tán xanh tốt giữa vườn nắng — biểu tượng của sự sinh sôi phát đạt đúng như kỳ vọng (prosper)."
 tags: ["etymology", "latin", "economics"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # prosper
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Làm ăn phát đạt, ngày càng giàu mạnh và thành công.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Thịnh vượng, phát đạt, ăn nên làm ra.
+1. (Verb): Thịnh vượng, phát đạt, ăn nên làm ra.
 
 ## Câu Ví Dụ (Example Sentences)
 - Many local businesses began to **prosper** after the new highway connected the town to the capital.

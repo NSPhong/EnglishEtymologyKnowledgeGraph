@@ -18,7 +18,7 @@ related: ["[[word-intact|intact]]", "[[word-contact|contact]]"]
 image: "assets/images/word-tangible.jpg"
 image_caption: "Bàn tay cầm nắm khối vật chất hiện hữu rõ rệt — minh họa nghĩa 'có thể chạm thấy thực tế' của tangible."
 tags: ["etymology", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # tangible
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Kết quả, lợi ích, bằng chứng cụ thể, rõ ràng và đo đếm thực tế được.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adjective): Hữu hình, có thể chạm tay vào được.
-2. 2. (Adjective): Rõ ràng, cụ thể, đo đếm thực tế được (lợi ích, bằng chứng).
+1. (Adjective): Hữu hình, có thể chạm tay vào được.
+2. (Adjective): Rõ ràng, cụ thể, đo đếm thực tế được (lợi ích, bằng chứng).
 
 ## Câu Ví Dụ (Example Sentences)
 - Switching to automated predictive maintenance delivered **tangible** cost savings within the first six months.

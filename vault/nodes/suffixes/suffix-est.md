@@ -18,7 +18,7 @@ related: []
 image: "assets/images/suffix-est.svg"
 image_caption: "Bục vinh quang cao nhất nổi bật lên trên các bậc còn lại — minh họa cấp so sánh nhất -est."
 tags: ["suffix", "old-english", "grammar"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -est

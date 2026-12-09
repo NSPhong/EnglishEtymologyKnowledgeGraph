@@ -18,7 +18,7 @@ related: ["[[word-gradually|gradually]]", "[[word-upgrade|upgrade]]"]
 image: "assets/images/word-degrade.jpg"
 image_caption: "Bề mặt kim loại bị ăn mòn tụt giảm phẩm chất theo thời gian — hình ảnh kỹ thuật rõ nét của degrade (de- + grad-)."
 tags: ["etymology", "latin", "engineering"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # degrade
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Làm suy giảm hiệu năng, phân hủy vật liệu hoặc hạ thấp phẩm giá.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Làm suy giảm chất lượng, suy thoái (vật liệu, tín hiệu).
-2. 2. (Verb): Hạ cấp, làm mất phẩm giá.
+1. (Verb): Làm suy giảm chất lượng, suy thoái (vật liệu, tín hiệu).
+2. (Verb): Hạ cấp, làm mất phẩm giá.
 
 ## Câu Ví Dụ (Example Sentences)
 - Prolonged exposure to high temperatures can severely **degrade** the magnetic properties of the encoder.

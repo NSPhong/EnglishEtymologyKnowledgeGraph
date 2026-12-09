@@ -14,11 +14,11 @@ roots: ["[[root-grad|grad-]]"]
 suffixes: []
 particles: ["[[particle-up|up]]"]
 core_words: ["[[word-upgrade|upgrade]]"]
-related: ["[[word-gradually|gradually]]", "[[word-increase|increase]]"]
+related: ["[[word-gradually|gradually]]"]
 image: "assets/images/phrasal_verb-step-up.jpg"
 image_caption: "Bước chân mạnh mẽ tiến lên bậc thềm cao hơn — kết nối sinh động giữa phrasal verb 'step up' với nhóm từ bậc thang grad- / upgrade."
 tags: ["etymology", "phrasal-verb", "action"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # step up
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Đẩy mạnh sản xuất/kiểm soát (step up production) hoặc đứng ra gánh vác trọng trách khi tổ chức cần.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Phrasal Verb - Transitive): Tăng cường, đẩy mạnh (tốc độ, an ninh, sản lượng).
-2. 2. (Phrasal Verb - Intransitive): Bước lên nhận trách nhiệm trong thời điểm khó khăn.
+1. (Phrasal Verb - Transitive): Tăng cường, đẩy mạnh (tốc độ, an ninh, sản lượng).
+2. (Phrasal Verb - Intransitive): Bước lên nhận trách nhiệm trong thời điểm khó khăn.
 
 ## Câu Ví Dụ (Example Sentences)
 - The plant decided to **step up** quality inspections after detecting micro-cracks in incoming castings.

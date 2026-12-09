@@ -14,11 +14,11 @@ roots: []
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-obstacle]]"]
+related: []
 image: "assets/images/root-sta.jpg"
 image_caption: "Cột đá cổ đại đứng sừng sững vững chãi qua thời gian — neo thị giác cho gốc từ Latin stare (-sta-: đứng)."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T15:01:19+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -sta-
@@ -38,4 +38,4 @@ updated_at: "2026-12-09T15:01:19+07:00"
 1. Gốc từ Latin chỉ hành động đứng, đứng chắn hoặc trạng thái vững vàng, ổn định.
 
 ## Câu Ví Dụ (Example Sentences)
-- No **obstacle** could stop the team from keeping the production line **stable**.
+- Good habits help keep your daily energy **stable** despite unexpected **obstacles**.

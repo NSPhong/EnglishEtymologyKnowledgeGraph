@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-ex.svg"
 image_caption: "Mũi tên bứt phá từ bên trong khung chứa ra ngoài không gian mở — ẩn dụ trực diện cho tiền tố ex-."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # ex-

@@ -18,7 +18,7 @@ related: ["[[word-secure|secure]]", "[[word-securely|securely]]"]
 image: "assets/images/word-security.jpg"
 image_caption: "Lá chắn bảo mật bảo vệ mạng dữ liệu công nghiệp — giao điểm giữa gốc -cur- và hậu tố trạng thái -ity."
 tags: ["etymology", "latin", "security"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # security
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): An ninh quốc phòng, an ninh mạng công nghiệp hoặc tài sản thế chấp.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Noun): Sự an toàn, an ninh, chế độ bảo mật.
+1. (Noun): Sự an toàn, an ninh, chế độ bảo mật.
 
 ## Câu Ví Dụ (Example Sentences)
 - The facility upgraded its network **security** to protect sensitive industrial data from unauthorized access.

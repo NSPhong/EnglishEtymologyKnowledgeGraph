@@ -14,11 +14,11 @@ roots: ["[[root-pens|-pens-]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[collocation-at-the-expense-of|at the expense of]]", "[[word-compensate]]"]
+related: ["[[collocation-at-the-expense-of|at the expense of]]", "[[word-compensate|compensate]]"]
 image: "assets/images/word-expense.png"
 image_caption: "Khoản ngân sách và tiền tệ phải chi xuất ra cho dự án đầu tư (ex- + -pens-)."
 tags: ["etymology", "latin", "finance"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # expense
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Chi phí vận hành, phí tổn đầu tư (và là từ hạt nhân tạo nên collocation at the expense of).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Noun): Chi phí, phí tổn, sự tiêu tốn tiền bạc hoặc nguồn lực.
+1. (Noun): Chi phí, phí tổn, sự tiêu tốn tiền bạc hoặc nguồn lực.
 
 ## Câu Ví Dụ (Example Sentences)
 - Upgrading the entire assembly line to automated robotics will require a massive initial **expense**.

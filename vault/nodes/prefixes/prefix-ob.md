@@ -14,11 +14,11 @@ roots: []
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-obstacle]]"]
+related: []
 image: "assets/images/prefix-ob.svg"
 image_caption: "Tấm chắn dựng ngang đối diện luồng di chuyển — ẩn dụ không gian cho tiền tố ob- (chặn trước, đối nghịch)."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T15:01:19+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # ob-
@@ -38,5 +38,5 @@ updated_at: "2026-12-09T15:01:19+07:00"
 1. Tiền tố Latin chỉ hướng đối diện, chắn ngang phía trước hoặc phản đối.
 
 ## Câu Ví Dụ (Example Sentences)
-- The fallen tree became a major **obstacle** blocking the mountain road.
-- We must **oppose** any change that weakens safety interlocks.
+- Fallen rocks became a sudden **obstacle** blocking the mountain trail.
+- Thick fog did not **obstruct** our view of the harbor lights for long.

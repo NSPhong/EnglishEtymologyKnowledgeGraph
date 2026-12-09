@@ -18,7 +18,7 @@ related: ["[[word-securely|securely]]", "[[word-secure|secure]]"]
 image: "assets/images/word-accurate.jpg"
 image_caption: "Thước cặp cơ khí đo chính xác từng phần trăm milimét — kết tinh của sự 'chăm chút tỉ mỉ' (ad- + cura)."
 tags: ["etymology", "latin", "engineering"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # accurate
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Chính xác cao, phản ánh đúng giá trị thực trong đo lường và điều khiển.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adjective): Chính xác, đúng đắn, chuẩn xác không sai số.
+1. (Adjective): Chính xác, đúng đắn, chuẩn xác không sai số.
 
 ## Câu Ví Dụ (Example Sentences)
 - High-resolution encoders are essential for **accurate** position feedback in closed-loop servo systems.

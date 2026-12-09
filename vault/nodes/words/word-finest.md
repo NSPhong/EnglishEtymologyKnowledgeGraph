@@ -14,11 +14,11 @@ roots: ["[[root-fin|fin-]]"]
 suffixes: ["[[suffix-est|-est]]"]
 particles: []
 core_words: []
-related: ["[[word-refine]]", "[[word-infinite]]"]
+related: ["[[word-refine|refine]]", "[[word-infinite|infinite]]"]
 image: "assets/images/word-finest.jpg"
 image_caption: "Viên kim cương được mài giũa hoàn mỹ đến độ tinh xảo tột bậc — khắc họa trọn vẹn ý nghĩa 'hoàn thiện ở đỉnh cao nhất' của finest."
 tags: ["etymology", "latin", "seed-11", "quality"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # finest
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Chỉ sản phẩm thượng hạng, xuất sắc nhất (Adj) hoặc nhóm cá nhân tinh hoa nhất khi đi cùng 'the' (the nation's finest).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adjective): Tốt nhất, xuất sắc nhất, thượng hạng, tinh xảo nhất (so sánh nhất của fine).
-2. 2. (Noun - the finest): Những người hoặc vật ưu tú nhất, tinh hoa nhất trong một lĩnh vực.
+1. (Adjective): Tốt nhất, xuất sắc nhất, thượng hạng, tinh xảo nhất (so sánh nhất của fine).
+2. (Noun - the finest): Những người hoặc vật ưu tú nhất, tinh hoa nhất trong một lĩnh vực.
 
 ## Câu Ví Dụ (Example Sentences)
 - This museum houses some of the **finest** examples of 19th-century landscape painting in the world.

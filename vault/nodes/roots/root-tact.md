@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-tact.jpg"
 image_caption: "Đầu ngón tay chạm nhẹ tạo gợn sóng tiếp xúc — neo thị giác sắc nét cho gốc từ Latin tactus (-tact: chạm vào)."
 tags: ["root", "latin", "sensory"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -tact

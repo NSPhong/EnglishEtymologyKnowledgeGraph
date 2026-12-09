@@ -14,11 +14,11 @@ roots: ["[[root-tact|-tact]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-contact]]", "[[word-tangible]]", "[[idiom-out-of-touch]]"]
+related: ["[[word-contact|contact]]", "[[word-tangible|tangible]]", "[[idiom-out-of-touch|out of touch]]"]
 image: "assets/images/word-intact.jpg"
 image_caption: "Quả cầu pha lê trong suốt hoàn hảo không một vết nứt — khắc họa trạng thái 'chưa hề bị xâm phạm, nguyên vẹn 100%' của intact."
 tags: ["etymology", "latin", "seed-11", "integrity"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # intact
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Mô tả bo mạch, cấu trúc vật lý còn nguyên vẹn sau va đập, hoặc uy tín/nguồn lực vẫn giữ trọn vẹn sau khủng hoảng.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adjective): Nguyên vẹn, toàn vẹn, không bị hư hại hay sứt mẻ sau va chạm, vận chuyển hoặc thời gian.
-2. 2. (Adjective): Giữ nguyên giá trị, không suy suyển (dùng cho danh tiếng, dữ liệu, quỹ dự trữ).
+1. (Adjective): Nguyên vẹn, toàn vẹn, không bị hư hại hay sứt mẻ sau va chạm, vận chuyển hoặc thời gian.
+2. (Adjective): Giữ nguyên giá trị, không suy suyển (dùng cho danh tiếng, dữ liệu, quỹ dự trữ).
 
 ## Câu Ví Dụ (Example Sentences)
 - Remarkably, the internal circuit board remained completely **intact** even though the outer metal housing was crushed during shipping.

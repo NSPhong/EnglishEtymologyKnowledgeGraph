@@ -18,7 +18,7 @@ related: []
 image: "assets/images/particle-off.svg"
 image_caption: "Khối liên kết tách rời dứt khoát và giải phóng hoàn toàn — ẩn dụ không gian của tiểu từ off."
 tags: ["particle", "phrasal-verb", "spatial"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # off

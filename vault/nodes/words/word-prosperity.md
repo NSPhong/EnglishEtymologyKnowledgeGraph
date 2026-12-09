@@ -18,7 +18,7 @@ related: ["[[word-prosper|prosper]]", "[[word-despair|despair]]"]
 image: "assets/images/word-prosperity.jpg"
 image_caption: "Cánh đồng mùa gặt chín vàng trù phú dưới nắng ấm — biểu trưng cho trạng thái mọi việc thuận lợi, sung túc đúng như ước nguyện."
 tags: ["etymology", "latin", "seed-11", "economics"]
-updated_at: "2026-12-09T16:43:46+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # prosperity
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T16:43:46+07:00"
 - Bước 3 (Nghĩa hiện đại): Chỉ sự thịnh vượng, phồn vinh, giàu mạnh về kinh tế của quốc gia hoặc sự sung túc trong đời sống.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Noun): Sự thịnh vượng, sự phồn vinh (trạng thái phát triển mạnh mẽ và giàu có về kinh tế của một quốc gia, khu vực hoặc doanh nghiệp).
-2. 2. (Noun): Sự sung túc, sự phát đạt, thành công trong cuộc sống của một cá nhân hay gia đình.
+1. (Noun): Sự thịnh vượng, sự phồn vinh (trạng thái phát triển mạnh mẽ và giàu có về kinh tế của một quốc gia, khu vực hoặc doanh nghiệp).
+2. (Noun): Sự sung túc, sự phát đạt, thành công trong cuộc sống của một cá nhân hay gia đình.
 
 ## Câu Ví Dụ (Example Sentences)
 - Long-term economic **prosperity** depends heavily on continuous investment in education and technological innovation.

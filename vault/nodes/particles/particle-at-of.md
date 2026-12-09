@@ -18,7 +18,7 @@ related: []
 image: "assets/images/particle-at-of.svg"
 image_caption: "Điểm tựa đòn bẩy đánh đổi giữa hai đầu được định vị bởi khung giới từ at ... of."
 tags: ["particle", "preposition", "collocation-frame"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # at ... of

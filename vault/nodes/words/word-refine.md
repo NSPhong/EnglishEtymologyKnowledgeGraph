@@ -14,11 +14,11 @@ roots: ["[[root-fin|fin-]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-finest|finest]]", "[[word-infinite]]"]
+related: ["[[word-finest|finest]]", "[[word-infinite|infinite]]"]
 image: "assets/images/word-refine.jpg"
 image_caption: "Kim loại quý được nung luyện loại bỏ mọi tạp chất — minh họa sống động cho quá trình tinh luyện (refine)."
 tags: ["etymology", "latin", "engineering"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # refine
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Tinh chỉnh thuật toán điều khiển, quy trình hoặc kỹ năng ngày càng sắc bén.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Tinh chế, lọc sạch (dầu, kim loại).
-2. 2. (Verb): Cải tiến, trau chuốt, tinh chỉnh (thuật toán, phương pháp).
+1. (Verb): Tinh chế, lọc sạch (dầu, kim loại).
+2. (Verb): Cải tiến, trau chuốt, tinh chỉnh (thuật toán, phương pháp).
 
 ## Câu Ví Dụ (Example Sentences)
 - Engineers spent months trying to **refine** the control algorithm to eliminate steady-state error.

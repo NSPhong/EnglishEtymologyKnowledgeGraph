@@ -18,7 +18,7 @@ related: []
 image: "assets/images/suffix-ior.svg"
 image_caption: "Hai thanh mức độ đặt cạnh nhau để đối chiếu cao-thấp — biểu trưng cho hậu tố so sánh Latin -ior."
 tags: ["suffix", "latin", "comparative"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -ior

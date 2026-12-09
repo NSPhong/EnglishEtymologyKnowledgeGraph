@@ -18,7 +18,7 @@ related: []
 image: "assets/images/suffix-ual.svg"
 image_caption: "Vầng hào quang tính chất bao quanh hạt nhân danh từ — minh họa hậu tố tạo tính từ -ual."
 tags: ["suffix", "latin", "adjective-forming"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -ual

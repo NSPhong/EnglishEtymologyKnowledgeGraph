@@ -14,11 +14,11 @@ roots: []
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-obstacle]]"]
+related: []
 image: "assets/images/suffix-cle.svg"
 image_caption: "Biểu tượng khung vật thể/công cụ — đại diện cho hậu tố danh từ hóa phương tiện hoặc vật thể -cle / -acle."
 tags: ["suffix", "latin", "noun-forming"]
-updated_at: "2026-12-09T15:01:19+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -cle

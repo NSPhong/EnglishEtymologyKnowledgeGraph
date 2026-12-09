@@ -14,11 +14,11 @@ roots: ["[[root-grad|grad-]]"]
 suffixes: ["[[suffix-ual|-ual]]", "[[suffix-ly|-ly]]"]
 particles: []
 core_words: []
-related: ["[[word-upgrade]]", "[[word-degrade]]", "[[phrasal_verb-step-up]]"]
+related: ["[[word-upgrade|upgrade]]", "[[word-degrade|degrade]]", "[[phrasal_verb-step-up|step up]]"]
 image: "assets/images/word-gradually.jpg"
 image_caption: "Lớp sương mù buổi sớm tan dần từng chút khi mặt trời lên — minh họa nhịp độ chuyển biến êm ái, từng nấc một của gradually."
 tags: ["etymology", "latin", "seed-11", "process"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # gradually
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Chỉ sự thay đổi từ từ, đều đặn theo thời gian (rất hay dùng cho ramp-up tốc độ động cơ, nhiệt độ, sương tan).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adverb): Dần dần, từ từ, tuần tự từng bước một (diễn ra chậm rãi và đều đặn qua một khoảng thời gian, không đột ngột).
+1. (Adverb): Dần dần, từ từ, tuần tự từng bước một (diễn ra chậm rãi và đều đặn qua một khoảng thời gian, không đột ngột).
 
 ## Câu Ví Dụ (Example Sentences)
 - As the sun rose over the horizon, the thick morning fog **gradually** lifted from the valley.

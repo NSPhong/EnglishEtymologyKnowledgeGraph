@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-infer.jpg"
 image_caption: "Bậc đá dẫn xuống tầng ngầm bên dưới mặt đất — khắc họa nghĩa không gian gốc 'ở bên dưới' của infer-."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # infer-

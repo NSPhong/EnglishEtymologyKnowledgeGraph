@@ -18,7 +18,7 @@ related: []
 image: "assets/images/word-nevertheless.png"
 image_caption: "Ngọn hải đăng vẫn sừng sững tỏa sáng bất chấp sóng bão — hình ảnh trực quan cho tinh thần 'không vì thế mà suy giảm' của nevertheless."
 tags: ["etymology", "old-english", "seed-11", "connector"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # nevertheless
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Hợp nhất thành trạng từ liên kết trang trọng nối hai mệnh đề tương phản: 'tuy nhiên, dẫu vậy, bất chấp điều đó'.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adverb): Tuy nhiên, tuy thế, dẫu vậy, mặc dù vậy (nhấn mạnh hành động/kết quả ở vế sau vẫn đứng vững bất chấp trở ngại ở vế trước).
+1. (Adverb): Tuy nhiên, tuy thế, dẫu vậy, mặc dù vậy (nhấn mạnh hành động/kết quả ở vế sau vẫn đứng vững bất chấp trở ngại ở vế trước).
 
 ## Câu Ví Dụ (Example Sentences)
 - The prototype failed several initial stress tests; **nevertheless**, the team remained confident in the core design.

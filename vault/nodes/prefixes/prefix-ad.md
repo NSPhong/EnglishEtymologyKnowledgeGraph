@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-ad.svg"
 image_caption: "Mũi tên định hướng hội tụ chính xác vào tâm bia — minh họa tiền tố ad- / ac-."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # ad-

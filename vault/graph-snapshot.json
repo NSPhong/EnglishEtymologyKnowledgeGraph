@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T16:44:45+07:00",
+  "generated_at": "2026-12-09T19:54:59+07:00",
   "stats": {
     "total_nodes": 70,
-    "total_edges": 158,
+    "total_edges": 147,
     "by_type": {
       "word": 31,
       "prefix": 11,
@@ -56,7 +56,7 @@
         "cognition"
       ],
       "file_path": "nodes/roots/root-ceive.md",
-      "updated_at": "2026-12-09T16:44:45+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -77,9 +77,7 @@
       "suffixes": [],
       "particles": [],
       "core_words": [],
-      "related": [
-        "word-obstacle"
-      ],
+      "related": [],
       "image": "assets/images/suffix-cle.svg",
       "image_caption": "Biểu tượng khung vật thể/công cụ — đại diện cho hậu tố danh từ hóa phương tiện hoặc vật thể -cle / -acle.",
       "formula": "Stem + **-cle / -acle** *(vật thể / công cụ)*",
@@ -100,7 +98,7 @@
         "noun-forming"
       ],
       "file_path": "nodes/suffixes/suffix-cle.md",
-      "updated_at": "2026-12-09T15:01:19+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -141,7 +139,7 @@
         "latin"
       ],
       "file_path": "nodes/roots/root-cresc.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -182,7 +180,7 @@
         "latin"
       ],
       "file_path": "nodes/roots/root-cur.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -224,7 +222,7 @@
         "adjective-forming"
       ],
       "file_path": "nodes/suffixes/suffix-ent.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -266,7 +264,7 @@
         "grammar"
       ],
       "file_path": "nodes/suffixes/suffix-est.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -308,7 +306,7 @@
         "comparative"
       ],
       "file_path": "nodes/suffixes/suffix-ior.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -350,7 +348,7 @@
         "noun-forming"
       ],
       "file_path": "nodes/suffixes/suffix-ity.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -381,8 +379,8 @@
         "Bước 3 (Nghĩa hiện đại): Đánh dấu sự không suy giảm mức độ (nevertheless) hoặc sự vắng bóng hoàn toàn."
       ],
       "meanings_vi": [
-        "1. Ít hơn, kém hơn (trong nevertheless, nonetheless).",
-        "2. Hậu tố tính từ: không có, thiếu."
+        "Ít hơn, kém hơn (trong nevertheless, nonetheless).",
+        "Hậu tố tính từ: không có, thiếu."
       ],
       "examples": [
         "The load increased; **nevertheless**, speed remained steady."
@@ -392,7 +390,7 @@
         "old-english"
       ],
       "file_path": "nodes/suffixes/suffix-less.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -434,7 +432,7 @@
         "adverb-forming"
       ],
       "file_path": "nodes/suffixes/suffix-ly.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -476,7 +474,7 @@
         "commerce"
       ],
       "file_path": "nodes/roots/root-pens.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -497,9 +495,7 @@
       "suffixes": [],
       "particles": [],
       "core_words": [],
-      "related": [
-        "word-component"
-      ],
+      "related": [],
       "image": "assets/images/root-pon.jpg",
       "image_caption": "Bàn tay đặt từng mảnh ghép vào đúng vị trí khớp nối — biểu trưng trực quan cho gốc từ Latin ponere (-pon-: đặt, để).",
       "formula": "**-pon- / -pos-** *(đặt, xếp vào vị trí)*",
@@ -512,14 +508,14 @@
         "Gốc từ Latin chỉ hành động đặt, để, sắp xếp vào một vị trí hoặc cấu trúc."
       ],
       "examples": [
-        "Each resistor is a vital **component** placed carefully on the circuit board."
+        "Every single **component** was placed carefully into its proper **position**."
       ],
       "tags": [
         "root",
         "latin"
       ],
       "file_path": "nodes/roots/root-pon.md",
-      "updated_at": "2026-12-09T15:01:19+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -560,7 +556,7 @@
         "latin"
       ],
       "file_path": "nodes/roots/root-sper.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -581,9 +577,7 @@
       "suffixes": [],
       "particles": [],
       "core_words": [],
-      "related": [
-        "word-obstacle"
-      ],
+      "related": [],
       "image": "assets/images/root-sta.jpg",
       "image_caption": "Cột đá cổ đại đứng sừng sững vững chãi qua thời gian — neo thị giác cho gốc từ Latin stare (-sta-: đứng).",
       "formula": "**-sta- / -st- / -stat-** *(đứng yên, trụ vững)*",
@@ -596,14 +590,14 @@
         "Gốc từ Latin chỉ hành động đứng, đứng chắn hoặc trạng thái vững vàng, ổn định."
       ],
       "examples": [
-        "No **obstacle** could stop the team from keeping the production line **stable**."
+        "Good habits help keep your daily energy **stable** despite unexpected **obstacles**."
       ],
       "tags": [
         "root",
         "latin"
       ],
       "file_path": "nodes/roots/root-sta.md",
-      "updated_at": "2026-12-09T15:01:19+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -645,7 +639,7 @@
         "sensory"
       ],
       "file_path": "nodes/roots/root-tact.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -686,7 +680,7 @@
         "old-english"
       ],
       "file_path": "nodes/roots/root-the.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -727,7 +721,7 @@
         "latin"
       ],
       "file_path": "nodes/roots/root-tin.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -769,7 +763,7 @@
         "adjective-forming"
       ],
       "file_path": "nodes/suffixes/suffix-ual.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -807,7 +801,7 @@
         "Bước 3 (Nghĩa hiện đại): Chính xác cao, phản ánh đúng giá trị thực trong đo lường và điều khiển."
       ],
       "meanings_vi": [
-        "1. (Adjective): Chính xác, đúng đắn, chuẩn xác không sai số."
+        "(Adjective): Chính xác, đúng đắn, chuẩn xác không sai số."
       ],
       "examples": [
         "High-resolution encoders are essential for **accurate** position feedback in closed-loop servo systems."
@@ -818,7 +812,7 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-accurate.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -860,7 +854,7 @@
         "spatial"
       ],
       "file_path": "nodes/prefixes/prefix-ad.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -902,7 +896,7 @@
         "collocation-frame"
       ],
       "file_path": "nodes/particles/particle-at-of.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -944,8 +938,8 @@
         "Bước 3 (Nghĩa hiện đại): Cụm từ cố định cực hay để diễn đạt sự đánh đổi (trade-off): đạt được lợi ích A nhưng làm tổn hại, suy giảm hoặc hy sinh B."
       ],
       "meanings_vi": [
-        "1. (Collocation - Nghĩa ẩn dụ đánh đổi): Phải trả giá bằng, gây tổn hại đến, làm phương hại đến (đạt được điều này nhưng làm suy giảm hoặc hy sinh điều khác).",
-        "2. (Collocation - Nghĩa đen tài chính): Do ai đó chi trả, bằng tiền kinh phí của ai (vd: at the company's expense)."
+        "(Collocation - Nghĩa ẩn dụ đánh đổi): Phải trả giá bằng, gây tổn hại đến, làm phương hại đến (đạt được điều này nhưng làm suy giảm hoặc hy sinh điều khác).",
+        "(Collocation - Nghĩa đen tài chính): Do ai đó chi trả, bằng tiền kinh phí của ai (vd: at the company's expense)."
       ],
       "examples": [
         "Pushing the servo motor beyond its rated speed can boost short-term output, but only **at the expense of** long-term mechanical reliability.",
@@ -958,7 +952,7 @@
         "tradeoff"
       ],
       "file_path": "nodes/phrases/collocation-at-the-expense-of.md",
-      "updated_at": "2026-12-09T11:49:30+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 6
     },
     {
@@ -996,8 +990,8 @@
         "Bước 3 (Nghĩa hiện đại): Trong điều khiển tự động, chỉ việc bù mô-men, bù nhiệt độ, bù trọng lực; trong đời sống là đền bù."
       ],
       "meanings_vi": [
-        "1. (Verb): Bù trừ, bù đắp (sai số, trọng lực, tổn hao kỹ thuật).",
-        "2. (Verb): Đền bù, bồi thường tài chính."
+        "(Verb): Bù trừ, bù đắp (sai số, trọng lực, tổn hao kỹ thuật).",
+        "(Verb): Đền bù, bồi thường tài chính."
       ],
       "examples": [
         "The control algorithm automatically adjusts the motor torque to **compensate** for the effects of gravity on the robotic arm."
@@ -1008,14 +1002,14 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-compensate.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
-      "degree": 7
+      "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 5
     },
     {
       "id": "word-component",
       "type": "word",
       "title": "component",
-      "core_meaning": "Thành phần, bộ phận cấu thành, linh kiện (điện tử/cơ khí)",
+      "core_meaning": "Thành phần, yếu tố cấu thành, bộ phận hợp thành tổng thể",
       "origin": "Latin componens / componere (com- 'together' + ponere 'to put, place')",
       "ipa_uk": "/kəmˈpəʊ.nənt/",
       "ipa_us": "/kəmˈpoʊ.nənt/",
@@ -1036,11 +1030,7 @@
       ],
       "particles": [],
       "core_words": [],
-      "related": [
-        "word-contact",
-        "word-compensate",
-        "word-pertinent"
-      ],
+      "related": [],
       "image": "assets/images/word-component.jpg",
       "image_caption": "Các linh kiện điện tử được sắp đặt cùng nhau trên bảng mạch — khắc họa trọn vẹn nghĩa gốc 'những thứ được đặt chung lại tạo nên tổng thể' (com- + ponere).",
       "formula": "[[prefix-con|com-]] *(cùng nhau)* + [[root-pon|-pon-]] *(đặt, xếp)* + [[suffix-ent|-ent]] *(thứ/chất đang giữ tính chất)* → **component**",
@@ -1050,22 +1040,22 @@
         "Bước 3 (Nghĩa hiện đại): Dùng rất phổ biến cho linh kiện điện tử, chi tiết cơ khí, module phần mềm hoặc yếu tố cấu thành một khái niệm."
       ],
       "meanings_vi": [
-        "1. (Noun - countable): Thành phần, bộ phận cấu tạo, linh kiện (một phần riêng lẻ ghép lại tạo thành hệ thống, máy móc hoặc mạch điện).",
-        "2. (Adjective): Cấu thành, hợp thành (đứng trước danh từ, vd: component parts)."
+        "(Noun - countable): Thành phần, bộ phận cấu tạo, yếu tố hợp thành (một phần riêng lẻ ghép cùng các phần khác tạo nên hệ thống, món ăn, kế hoạch hay thiết bị).",
+        "(Adjective): Cấu thành, hợp thành (chỉ đứng trước danh từ, vd: component parts)."
       ],
       "examples": [
-        "Every electronic **component** on the PLC board must be tested before final assembly.",
-        "Trust is an essential **component** of any successful long-term engineering partnership."
+        "Fresh herbs and balanced spices are a vital **component** of traditional Vietnamese cuisine.",
+        "Mutual trust is an essential **component** of any lasting friendship or partnership.",
+        "The museum exhibit separates a mechanical watch into its **component** parts so visitors can see how they fit together."
       ],
       "tags": [
         "etymology",
         "latin",
-        "engineering",
-        "queue-batch"
+        "general"
       ],
       "file_path": "nodes/words/word-component.md",
-      "updated_at": "2026-12-09T15:01:35+07:00",
-      "degree": 6
+      "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 3
     },
     {
       "id": "prefix-con",
@@ -1106,7 +1096,7 @@
         "convergence"
       ],
       "file_path": "nodes/prefixes/prefix-con.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -1146,8 +1136,8 @@
         "Bước 3 (Nghĩa hiện đại): Tiếp điểm rơ-le, sự tiếp xúc trực tiếp hoặc thông tin liên hệ."
       ],
       "meanings_vi": [
-        "1. (Noun): Sự tiếp xúc vật lý; tiếp điểm điện; sự liên lạc.",
-        "2. (Verb): Liên hệ, liên lạc với ai."
+        "(Noun): Sự tiếp xúc vật lý; tiếp điểm điện; sự liên lạc.",
+        "(Verb): Liên hệ, liên lạc với ai."
       ],
       "examples": [
         "Poor electrical **contact** inside the relay terminal caused intermittent signal drops."
@@ -1158,8 +1148,8 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-contact.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
-      "degree": 6
+      "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 5
     },
     {
       "id": "prefix-de",
@@ -1200,7 +1190,7 @@
         "spatial"
       ],
       "file_path": "nodes/prefixes/prefix-de.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -1239,8 +1229,8 @@
         "Bước 3 (Nghĩa hiện đại): Làm giảm bớt tỷ lệ lỗi, nhiệt độ, chi phí hoặc số lượng."
       ],
       "meanings_vi": [
-        "1. (Verb): Giảm xuống, làm giảm bớt.",
-        "2. (Noun): Sự suy giảm, mức giảm."
+        "(Verb): Giảm xuống, làm giảm bớt.",
+        "(Noun): Sự suy giảm, mức giảm."
       ],
       "examples": [
         "Regular maintenance will help **decrease** the likelihood of unexpected machinery breakdowns."
@@ -1250,7 +1240,7 @@
         "latin"
       ],
       "file_path": "nodes/words/word-decrease.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -1288,8 +1278,8 @@
         "Bước 3 (Nghĩa hiện đại): Làm suy giảm hiệu năng, phân hủy vật liệu hoặc hạ thấp phẩm giá."
       ],
       "meanings_vi": [
-        "1. (Verb): Làm suy giảm chất lượng, suy thoái (vật liệu, tín hiệu).",
-        "2. (Verb): Hạ cấp, làm mất phẩm giá."
+        "(Verb): Làm suy giảm chất lượng, suy thoái (vật liệu, tín hiệu).",
+        "(Verb): Hạ cấp, làm mất phẩm giá."
       ],
       "examples": [
         "Prolonged exposure to high temperatures can severely **degrade** the magnetic properties of the encoder."
@@ -1300,7 +1290,7 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-degrade.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -1339,8 +1329,8 @@
         "Bước 3 (Nghĩa hiện đại): Trạng thái tuyệt vọng tột cùng hoặc đánh mất niềm tin vào lối thoát."
       ],
       "meanings_vi": [
-        "1. (Noun): Sự tuyệt vọng, nỗi thất vọng cùng cực.",
-        "2. (Verb): Tuyệt vọng, mất hết hy vọng."
+        "(Noun): Sự tuyệt vọng, nỗi thất vọng cùng cực.",
+        "(Verb): Tuyệt vọng, mất hết hy vọng."
       ],
       "examples": [
         "Even after three failed prototypes, the engineering team refused to give in to **despair**."
@@ -1351,7 +1341,7 @@
         "contrast"
       ],
       "file_path": "nodes/words/word-despair.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -1393,7 +1383,7 @@
         "spatial"
       ],
       "file_path": "nodes/prefixes/prefix-ex.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -1431,7 +1421,7 @@
         "Bước 3 (Nghĩa hiện đại): Chi phí vận hành, phí tổn đầu tư (và là từ hạt nhân tạo nên collocation at the expense of)."
       ],
       "meanings_vi": [
-        "1. (Noun): Chi phí, phí tổn, sự tiêu tốn tiền bạc hoặc nguồn lực."
+        "(Noun): Chi phí, phí tổn, sự tiêu tốn tiền bạc hoặc nguồn lực."
       ],
       "examples": [
         "Upgrading the entire assembly line to automated robotics will require a massive initial **expense**."
@@ -1442,7 +1432,7 @@
         "finance"
       ],
       "file_path": "nodes/words/word-expense.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
     },
     {
@@ -1483,7 +1473,7 @@
         "latin"
       ],
       "file_path": "nodes/roots/root-fin.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -1522,8 +1512,8 @@
         "Bước 3 (Nghĩa hiện đại): Chỉ sản phẩm thượng hạng, xuất sắc nhất (Adj) hoặc nhóm cá nhân tinh hoa nhất khi đi cùng 'the' (the nation's finest)."
       ],
       "meanings_vi": [
-        "1. (Adjective): Tốt nhất, xuất sắc nhất, thượng hạng, tinh xảo nhất (so sánh nhất của fine).",
-        "2. (Noun - the finest): Những người hoặc vật ưu tú nhất, tinh hoa nhất trong một lĩnh vực."
+        "(Adjective): Tốt nhất, xuất sắc nhất, thượng hạng, tinh xảo nhất (so sánh nhất của fine).",
+        "(Noun - the finest): Những người hoặc vật ưu tú nhất, tinh hoa nhất trong một lĩnh vực."
       ],
       "examples": [
         "This museum houses some of the **finest** examples of 19th-century landscape painting in the world.",
@@ -1536,7 +1526,7 @@
         "quality"
       ],
       "file_path": "nodes/words/word-finest.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -1577,7 +1567,7 @@
         "latin"
       ],
       "file_path": "nodes/roots/root-grad.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -1617,7 +1607,7 @@
         "Bước 3 (Nghĩa hiện đại): Chỉ sự thay đổi từ từ, đều đặn theo thời gian (rất hay dùng cho ramp-up tốc độ động cơ, nhiệt độ, sương tan)."
       ],
       "meanings_vi": [
-        "1. (Adverb): Dần dần, từ từ, tuần tự từng bước một (diễn ra chậm rãi và đều đặn qua một khoảng thời gian, không đột ngột)."
+        "(Adverb): Dần dần, từ từ, tuần tự từng bước một (diễn ra chậm rãi và đều đặn qua một khoảng thời gian, không đột ngột)."
       ],
       "examples": [
         "As the sun rose over the horizon, the thick morning fog **gradually** lifted from the valley.",
@@ -1630,7 +1620,7 @@
         "process"
       ],
       "file_path": "nodes/words/word-gradually.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 6
     },
     {
@@ -1661,8 +1651,8 @@
         "Bước 3 (Nghĩa hiện đại): Tiền tố đa năng bậc nhất tiếng Anh với hai nhánh nghĩa rõ rệt tùy từ loại đi kèm."
       ],
       "meanings_vi": [
-        "1. Không, chưa hề (intact, infinite).",
-        "2. Vào bên trong, tăng thêm vào (increase)."
+        "Không, chưa hề (intact, infinite).",
+        "Vào bên trong, tăng thêm vào (increase)."
       ],
       "examples": [
         "The seal remained **intact** even as internal pressure began to **increase**."
@@ -1674,7 +1664,7 @@
         "spatial"
       ],
       "file_path": "nodes/prefixes/prefix-in.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -1713,8 +1703,8 @@
         "Bước 3 (Nghĩa hiện đại): Gia tăng về số lượng, kích thước, công suất hoặc cường độ."
       ],
       "meanings_vi": [
-        "1. (Verb): Tăng lên, mở rộng.",
-        "2. (Noun): Sự gia tăng, mức tăng."
+        "(Verb): Tăng lên, mở rộng.",
+        "(Noun): Sự gia tăng, mức tăng."
       ],
       "examples": [
         "The company had to **increase** its production capacity to meet the surging global demand."
@@ -1724,8 +1714,8 @@
         "latin"
       ],
       "file_path": "nodes/words/word-increase.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
-      "degree": 5
+      "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 4
     },
     {
       "id": "root-infer",
@@ -1765,7 +1755,7 @@
         "latin"
       ],
       "file_path": "nodes/roots/root-infer.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -1803,9 +1793,9 @@
         "Bước 3 (Nghĩa hiện đại): Chỉ chất lượng/tiêu chuẩn thua kém hơn (luôn đi với giới từ to: inferior to) hoặc người thuộc cấp dưới."
       ],
       "meanings_vi": [
-        "1. (Adjective): Thấp kém hơn, tệ hơn về chất lượng, độ bền hoặc tiêu chuẩn (inferior to).",
-        "2. (Adjective): Cấp dưới, thấp hơn về chức vụ hoặc địa vị trong tổ chức.",
-        "3. (Noun): Người cấp dưới, người dưới quyền."
+        "(Adjective): Thấp kém hơn, tệ hơn về chất lượng, độ bền hoặc tiêu chuẩn (inferior to).",
+        "(Adjective): Cấp dưới, thấp hơn về chức vụ hoặc địa vị trong tổ chức.",
+        "(Noun): Người cấp dưới, người dưới quyền."
       ],
       "examples": [
         "Although the knock-off component was much cheaper, its build quality proved vastly **inferior** to the original part.",
@@ -1818,7 +1808,7 @@
         "comparison"
       ],
       "file_path": "nodes/words/word-inferior.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -1856,8 +1846,8 @@
         "Bước 3 (Nghĩa hiện đại): Sự thua kém hoặc mặc cảm tự ti."
       ],
       "meanings_vi": [
-        "1. (Noun): Sự thấp kém, sự thua sút.",
-        "2. (Noun): Mặc cảm tự ti."
+        "(Noun): Sự thấp kém, sự thua sút.",
+        "(Noun): Mặc cảm tự ti."
       ],
       "examples": [
         "A persistent feeling of **inferiority** can prevent talented individuals from speaking up during meetings."
@@ -1867,7 +1857,7 @@
         "latin"
       ],
       "file_path": "nodes/words/word-inferiority.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -1905,7 +1895,7 @@
         "Bước 3 (Nghĩa hiện đại): Vô hạn, lớn không thể đếm xuể."
       ],
       "meanings_vi": [
-        "1. (Adjective): Vô hạn, vô tận, không có giới hạn."
+        "(Adjective): Vô hạn, vô tận, không có giới hạn."
       ],
       "examples": [
         "Advances in artificial intelligence seem to offer almost **infinite** possibilities for automation."
@@ -1916,7 +1906,7 @@
         "math"
       ],
       "file_path": "nodes/words/word-infinite.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -1955,8 +1945,8 @@
         "Bước 3 (Nghĩa hiện đại): Mô tả bo mạch, cấu trúc vật lý còn nguyên vẹn sau va đập, hoặc uy tín/nguồn lực vẫn giữ trọn vẹn sau khủng hoảng."
       ],
       "meanings_vi": [
-        "1. (Adjective): Nguyên vẹn, toàn vẹn, không bị hư hại hay sứt mẻ sau va chạm, vận chuyển hoặc thời gian.",
-        "2. (Adjective): Giữ nguyên giá trị, không suy suyển (dùng cho danh tiếng, dữ liệu, quỹ dự trữ)."
+        "(Adjective): Nguyên vẹn, toàn vẹn, không bị hư hại hay sứt mẻ sau va chạm, vận chuyển hoặc thời gian.",
+        "(Adjective): Giữ nguyên giá trị, không suy suyển (dùng cho danh tiếng, dữ liệu, quỹ dự trữ)."
       ],
       "examples": [
         "Remarkably, the internal circuit board remained completely **intact** even though the outer metal housing was crushed during shipping.",
@@ -1969,7 +1959,7 @@
         "integrity"
       ],
       "file_path": "nodes/words/word-intact.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
     },
     {
@@ -2005,8 +1995,8 @@
         "Bước 3 (Nghĩa hiện đại): Bảo trì máy móc thiết bị định kỳ hoặc duy trì tốc độ/áp suất ổn định."
       ],
       "meanings_vi": [
-        "1. (Verb): Bảo trì, bảo dưỡng thiết bị.",
-        "2. (Verb): Duy trì một mức độ hoặc trạng thái ổn định."
+        "(Verb): Bảo trì, bảo dưỡng thiết bị.",
+        "(Verb): Duy trì một mức độ hoặc trạng thái ổn định."
       ],
       "examples": [
         "Technicians must regularly **maintain** the conveyor belt sensors to prevent measurement drift."
@@ -2017,7 +2007,7 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-maintain.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -2059,7 +2049,7 @@
         "negation"
       ],
       "file_path": "nodes/prefixes/prefix-never.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -2096,7 +2086,7 @@
         "Bước 3 (Nghĩa hiện đại): Hợp nhất thành trạng từ liên kết trang trọng nối hai mệnh đề tương phản: 'tuy nhiên, dẫu vậy, bất chấp điều đó'."
       ],
       "meanings_vi": [
-        "1. (Adverb): Tuy nhiên, tuy thế, dẫu vậy, mặc dù vậy (nhấn mạnh hành động/kết quả ở vế sau vẫn đứng vững bất chấp trở ngại ở vế trước)."
+        "(Adverb): Tuy nhiên, tuy thế, dẫu vậy, mặc dù vậy (nhấn mạnh hành động/kết quả ở vế sau vẫn đứng vững bất chấp trở ngại ở vế trước)."
       ],
       "examples": [
         "The prototype failed several initial stress tests; **nevertheless**, the team remained confident in the core design.",
@@ -2109,7 +2099,7 @@
         "connector"
       ],
       "file_path": "nodes/words/word-nevertheless.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -2130,9 +2120,7 @@
       "suffixes": [],
       "particles": [],
       "core_words": [],
-      "related": [
-        "word-obstacle"
-      ],
+      "related": [],
       "image": "assets/images/prefix-ob.svg",
       "image_caption": "Tấm chắn dựng ngang đối diện luồng di chuyển — ẩn dụ không gian cho tiền tố ob- (chặn trước, đối nghịch).",
       "formula": "**ob-** *(đối diện, chắn ngang trước mặt)*",
@@ -2145,8 +2133,8 @@
         "Tiền tố Latin chỉ hướng đối diện, chắn ngang phía trước hoặc phản đối."
       ],
       "examples": [
-        "The fallen tree became a major **obstacle** blocking the mountain road.",
-        "We must **oppose** any change that weakens safety interlocks."
+        "Fallen rocks became a sudden **obstacle** blocking the mountain trail.",
+        "Thick fog did not **obstruct** our view of the harbor lights for long."
       ],
       "tags": [
         "prefix",
@@ -2154,7 +2142,7 @@
         "spatial"
       ],
       "file_path": "nodes/prefixes/prefix-ob.md",
-      "updated_at": "2026-12-09T15:01:19+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 1
     },
     {
@@ -2181,9 +2169,7 @@
       ],
       "particles": [],
       "core_words": [],
-      "related": [
-        "word-compensate"
-      ],
+      "related": [],
       "image": "assets/images/word-obstacle.jpg",
       "image_caption": "Rào chắn trên đường chạy vượt chướng ngại vật — hình ảnh trực diện cho nghĩa gốc 'vật đứng chắn ngay trước mặt' (ob- + stare + -culum).",
       "formula": "[[prefix-ob|ob-]] *(chắn trước mặt)* + [[root-sta|-sta-]] *(đứng)* + [[suffix-cle|-acle]] *(vật thể)* → **obstacle**",
@@ -2193,21 +2179,21 @@
         "Bước 3 (Nghĩa hiện đại): Chỉ chướng ngại vật cụ thể hoặc bất kỳ trở ngại, thách thức nào cần vượt qua để đạt mục tiêu."
       ],
       "meanings_vi": [
-        "1. (Noun - countable): Chướng ngại vật, vật cản đường (vật thể vật lý ngăn lối đi).",
-        "2. (Noun - countable): Trở ngại, rào cản (khó khăn về kỹ thuật, tài chính hoặc tâm lý cản trở tiến độ)."
+        "(Noun - countable): Chướng ngại vật, vật cản đường (vật thể vật lý chắn ngang lối đi).",
+        "(Noun - countable): Trở ngại, rào cản (khó khăn về ngôn ngữ, tài chính hoặc tâm lý cản trở việc đạt mục tiêu)."
       ],
       "examples": [
-        "Lack of real-time sensor feedback was the main **obstacle** preventing higher line speed.",
-        "With strong teamwork, the R&D engineers overcame every technical **obstacle** ahead of schedule."
+        "Fear of making mistakes is often the biggest **obstacle** to speaking a foreign language fluently.",
+        "Fallen trees after the storm created a dangerous **obstacle** along the coastal highway."
       ],
       "tags": [
         "etymology",
         "latin",
-        "queue-batch"
+        "general"
       ],
       "file_path": "nodes/words/word-obstacle.md",
-      "updated_at": "2026-12-09T15:01:35+07:00",
-      "degree": 4
+      "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 3
     },
     {
       "id": "particle-off",
@@ -2248,7 +2234,7 @@
         "spatial"
       ],
       "file_path": "nodes/particles/particle-off.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -2288,8 +2274,8 @@
         "Bước 3 (Nghĩa hiện đại): Thành ngữ chỉ người quản lý hoặc chính sách xa rời thực tế hiện trường, hoặc hai người lâu không trò chuyện."
       ],
       "meanings_vi": [
-        "1. (Idiom): Xa rời thực tế, lạc hậu, không còn hiểu rõ tình hình thực tế hiện tại (out of touch with reality/customers).",
-        "2. (Idiom): Mất liên lạc với ai đó trong một thời gian dài."
+        "(Idiom): Xa rời thực tế, lạc hậu, không còn hiểu rõ tình hình thực tế hiện tại (out of touch with reality/customers).",
+        "(Idiom): Mất liên lạc với ai đó trong một thời gian dài."
       ],
       "examples": [
         "Managers who never visit the factory floor quickly become **out of touch** with daily operational bottlenecks."
@@ -2300,7 +2286,7 @@
         "communication"
       ],
       "file_path": "nodes/phrases/idiom-out-of-touch.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
     },
     {
@@ -2340,8 +2326,8 @@
         "Bước 3 (Nghĩa hiện đại): Nỗ lực hoặc khoản đầu tư ban đầu đem lại quả ngọt, hiệu quả rõ rệt (đối ứng rất hay với expense / at the expense of)."
       ],
       "meanings_vi": [
-        "1. (Phrasal Verb - Intransitive): Mang lại kết quả tốt đẹp, đền đáp xứng đáng cho công sức/chi phí bỏ ra.",
-        "2. (Phrasal Verb - Transitive): Trả hết sạch, thanh toán dứt điểm một khoản vay hoặc nợ."
+        "(Phrasal Verb - Intransitive): Mang lại kết quả tốt đẹp, đền đáp xứng đáng cho công sức/chi phí bỏ ra.",
+        "(Phrasal Verb - Transitive): Trả hết sạch, thanh toán dứt điểm một khoản vay hoặc nợ."
       ],
       "examples": [
         "Investing early in modular PLC code really began to **pay off** when we expanded to three new production lines."
@@ -2352,7 +2338,7 @@
         "finance"
       ],
       "file_path": "nodes/phrases/phrasal_verb-pay-off.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
     },
     {
@@ -2394,7 +2380,7 @@
         "spatial"
       ],
       "file_path": "nodes/prefixes/prefix-per.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -2420,8 +2406,7 @@
       "particles": [],
       "core_words": [],
       "related": [
-        "word-receive",
-        "word-pertinent"
+        "word-receive"
       ],
       "image": "assets/images/word-perceive.jpg",
       "image_caption": "Đôi mắt thu nhận và thấu thị trọn vẹn ánh sáng từ thế giới bên ngoài — biểu tượng cho sự 'nắm bắt thấu đáo qua giác quan' của perceive.",
@@ -2432,8 +2417,8 @@
         "Bước 3 (Nghĩa hiện đại): Vừa chỉ việc phát hiện những tín hiệu tinh vi qua giác quan, vừa chỉ cách con người diễn giải, nhìn nhận một vấn đề (perceive X as Y)."
       ],
       "meanings_vi": [
-        "1. (Verb): Nhận thấy, nhận biết, cảm nhận được (qua thị giác, thính giác, xúc giác).",
-        "2. (Verb): Nhận thức, hiểu được, nhìn nhận hoặc coi một sự việc theo góc độ nào đó (perceive ... as ...)."
+        "(Verb): Nhận thấy, nhận biết, cảm nhận được (qua thị giác, thính giác, xúc giác).",
+        "(Verb): Nhận thức, hiểu được, nhìn nhận hoặc coi một sự việc theo góc độ nào đó (perceive ... as ...)."
       ],
       "examples": [
         "Even a trained operator might fail to **perceive** subtle mechanical vibrations before the bearing fails completely.",
@@ -2446,8 +2431,8 @@
         "cognition"
       ],
       "file_path": "nodes/words/word-perceive.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
-      "degree": 4
+      "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 3
     },
     {
       "id": "word-pertinent",
@@ -2475,8 +2460,7 @@
       "core_words": [],
       "related": [
         "word-retain",
-        "word-maintain",
-        "word-perceive"
+        "word-maintain"
       ],
       "image": "assets/images/word-pertinent.webp",
       "image_caption": "Mũi tên xuyên thẳng và ghim chính xác vào hồng tâm chủ đề — minh họa nét nghĩa 'vươn chạm đúng trọng tâm' (per- + tenere) của pertinent.",
@@ -2487,7 +2471,7 @@
         "Bước 3 (Nghĩa hiện đại): Mô tả câu hỏi, dữ liệu hoặc thông số kỹ thuật có liên quan trực tiếp, xác đáng và hữu ích cho vấn đề đang bàn (pertinent to)."
       ],
       "meanings_vi": [
-        "1. (Adjective): Thích đáng, xác đáng, có liên quan trực tiếp đến chủ đề hoặc vấn đề đang được xem xét (thường đi với to)."
+        "(Adjective): Thích đáng, xác đáng, có liên quan trực tiếp đến chủ đề hoặc vấn đề đang được xem xét (thường đi với to)."
       ],
       "examples": [
         "Please keep your questions **pertinent** to the agenda so we can finish the technical review on time.",
@@ -2500,8 +2484,8 @@
         "precision"
       ],
       "file_path": "nodes/words/word-pertinent.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
-      "degree": 7
+      "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 5
     },
     {
       "id": "prefix-pro",
@@ -2542,7 +2526,7 @@
         "spatial"
       ],
       "file_path": "nodes/prefixes/prefix-pro.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -2580,7 +2564,7 @@
         "Bước 3 (Nghĩa hiện đại): Làm ăn phát đạt, ngày càng giàu mạnh và thành công."
       ],
       "meanings_vi": [
-        "1. (Verb): Thịnh vượng, phát đạt, ăn nên làm ra."
+        "(Verb): Thịnh vượng, phát đạt, ăn nên làm ra."
       ],
       "examples": [
         "Many local businesses began to **prosper** after the new highway connected the town to the capital."
@@ -2591,7 +2575,7 @@
         "economics"
       ],
       "file_path": "nodes/words/word-prosper.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -2631,8 +2615,8 @@
         "Bước 3 (Nghĩa hiện đại): Chỉ sự thịnh vượng, phồn vinh, giàu mạnh về kinh tế của quốc gia hoặc sự sung túc trong đời sống."
       ],
       "meanings_vi": [
-        "1. (Noun): Sự thịnh vượng, sự phồn vinh (trạng thái phát triển mạnh mẽ và giàu có về kinh tế của một quốc gia, khu vực hoặc doanh nghiệp).",
-        "2. (Noun): Sự sung túc, sự phát đạt, thành công trong cuộc sống của một cá nhân hay gia đình."
+        "(Noun): Sự thịnh vượng, sự phồn vinh (trạng thái phát triển mạnh mẽ và giàu có về kinh tế của một quốc gia, khu vực hoặc doanh nghiệp).",
+        "(Noun): Sự sung túc, sự phát đạt, thành công trong cuộc sống của một cá nhân hay gia đình."
       ],
       "examples": [
         "Long-term economic **prosperity** depends heavily on continuous investment in education and technological innovation.",
@@ -2645,7 +2629,7 @@
         "economics"
       ],
       "file_path": "nodes/words/word-prosperity.md",
-      "updated_at": "2026-12-09T16:43:46+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
     },
     {
@@ -2676,8 +2660,8 @@
         "Bước 3 (Nghĩa hiện đại): Xuất hiện dày đặc trong từ vựng chỉ sự bổ sung, tinh chỉnh, thu giữ lại (recruit, refine, retain, receive)."
       ],
       "meanings_vi": [
-        "1. Lại, thêm một lần nữa (recruit, refine).",
-        "2. Giữ lại, quay ngược về (retain, receive)."
+        "Lại, thêm một lần nữa (recruit, refine).",
+        "Giữ lại, quay ngược về (retain, receive)."
       ],
       "examples": [
         "Engineers continuously **refine** and test prototypes to **retain** reliability."
@@ -2688,7 +2672,7 @@
         "cycle"
       ],
       "file_path": "nodes/prefixes/prefix-re.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -2725,7 +2709,7 @@
         "Bước 3 (Nghĩa hiện đại): Tiếp nhận gói tin dữ liệu, xung phản hồi hoặc quà tặng."
       ],
       "meanings_vi": [
-        "1. (Verb): Nhận được, tiếp nhận, thu nhận (tín hiệu, gói tin, vật phẩm)."
+        "(Verb): Nhận được, tiếp nhận, thu nhận (tín hiệu, gói tin, vật phẩm)."
       ],
       "examples": [
         "The microcontroller must **receive** an acknowledgment signal before transmitting the next data packet."
@@ -2736,7 +2720,7 @@
         "communication"
       ],
       "file_path": "nodes/words/word-receive.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -2775,8 +2759,8 @@
         "Bước 3 (Nghĩa hiện đại): Mở rộng thành hành động tuyển mộ nhân tài mới cho bất kỳ công ty, tổ chức nào (Verb) hoặc người mới được tuyển (Noun)."
       ],
       "meanings_vi": [
-        "1. (Verb): Tuyển dụng, chiêu mộ (tìm kiếm và thu nạp thêm người vào tổ chức, công ty, quân đội).",
-        "2. (Noun): Lính mới, nhân viên mới, thành viên mới gia nhập."
+        "(Verb): Tuyển dụng, chiêu mộ (tìm kiếm và thu nạp thêm người vào tổ chức, công ty, quân đội).",
+        "(Noun): Lính mới, nhân viên mới, thành viên mới gia nhập."
       ],
       "examples": [
         "Major corporations frequently visit universities to **recruit** top-tier talent for their management programs.",
@@ -2790,7 +2774,7 @@
         "hr"
       ],
       "file_path": "nodes/words/word-recruit.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -2828,8 +2812,8 @@
         "Bước 3 (Nghĩa hiện đại): Tinh chỉnh thuật toán điều khiển, quy trình hoặc kỹ năng ngày càng sắc bén."
       ],
       "meanings_vi": [
-        "1. (Verb): Tinh chế, lọc sạch (dầu, kim loại).",
-        "2. (Verb): Cải tiến, trau chuốt, tinh chỉnh (thuật toán, phương pháp)."
+        "(Verb): Tinh chế, lọc sạch (dầu, kim loại).",
+        "(Verb): Cải tiến, trau chuốt, tinh chỉnh (thuật toán, phương pháp)."
       ],
       "examples": [
         "Engineers spent months trying to **refine** the control algorithm to eliminate steady-state error."
@@ -2840,7 +2824,7 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-refine.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -2878,7 +2862,7 @@
         "Bước 3 (Nghĩa hiện đại): Lưu giữ dữ liệu trong bộ nhớ khi mất điện, giữ nhiệt, giữ chân nhân tài."
       ],
       "meanings_vi": [
-        "1. (Verb): Giữ lại, lưu giữ, duy trì (dữ liệu, nhiệt lượng, nhân sự, quyền lợi)."
+        "(Verb): Giữ lại, lưu giữ, duy trì (dữ liệu, nhiệt lượng, nhân sự, quyền lợi)."
       ],
       "examples": [
         "Even when the main power fails, the PLC uses a backup capacitor to **retain** critical system parameters."
@@ -2889,7 +2873,7 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-retain.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -2931,7 +2915,7 @@
         "spatial"
       ],
       "file_path": "nodes/prefixes/prefix-se.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
     },
     {
@@ -2971,8 +2955,8 @@
         "Bước 3 (Nghĩa hiện đại): An toàn, chắc chắn (Adj); vặn chặt hoặc giành được (Verb)."
       ],
       "meanings_vi": [
-        "1. (Adjective): An toàn, bảo mật, chắc chắn.",
-        "2. (Verb): Cố định chặt; bảo vệ; đạt được."
+        "(Adjective): An toàn, bảo mật, chắc chắn.",
+        "(Verb): Cố định chặt; bảo vệ; đạt được."
       ],
       "examples": [
         "Make sure all terminal screws are **secure** before powering up the control panel."
@@ -2983,7 +2967,7 @@
         "safety"
       ],
       "file_path": "nodes/words/word-secure.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
     },
     {
@@ -3024,8 +3008,8 @@
         "Bước 3 (Nghĩa hiện đại): Kết hợp -ly chỉ việc lắp đặt/cố định cơ khí vững chắc không xê dịch, hoặc lưu trữ dữ liệu bảo mật tuyệt đối."
       ],
       "meanings_vi": [
-        "1. (Adverb): Một cách chắc chắn, vững vàng, chặt chẽ (bắt vít, khóa, cố định chặt để không bị tuột hay rung lắc).",
-        "2. (Adverb): Một cách an toàn, bảo mật (được mã hóa, bảo vệ khỏi nguy hiểm hoặc truy cập trái phép)."
+        "(Adverb): Một cách chắc chắn, vững vàng, chặt chẽ (bắt vít, khóa, cố định chặt để không bị tuột hay rung lắc).",
+        "(Adverb): Một cách an toàn, bảo mật (được mã hóa, bảo vệ khỏi nguy hiểm hoặc truy cập trái phép)."
       ],
       "examples": [
         "Please ensure that the servo motor is **securely** mounted to the steel bracket to prevent excessive vibration during high-speed operation.",
@@ -3039,7 +3023,7 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-securely.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 6
     },
     {
@@ -3079,7 +3063,7 @@
         "Bước 3 (Nghĩa hiện đại): An ninh quốc phòng, an ninh mạng công nghiệp hoặc tài sản thế chấp."
       ],
       "meanings_vi": [
-        "1. (Noun): Sự an toàn, an ninh, chế độ bảo mật."
+        "(Noun): Sự an toàn, an ninh, chế độ bảo mật."
       ],
       "examples": [
         "The facility upgraded its network **security** to protect sensitive industrial data from unauthorized access."
@@ -3090,7 +3074,7 @@
         "security"
       ],
       "file_path": "nodes/words/word-security.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
     },
     {
@@ -3118,8 +3102,7 @@
         "word-upgrade"
       ],
       "related": [
-        "word-gradually",
-        "word-increase"
+        "word-gradually"
       ],
       "image": "assets/images/phrasal_verb-step-up.jpg",
       "image_caption": "Bước chân mạnh mẽ tiến lên bậc thềm cao hơn — kết nối sinh động giữa phrasal verb 'step up' với nhóm từ bậc thang grad- / upgrade.",
@@ -3130,8 +3113,8 @@
         "Bước 3 (Nghĩa hiện đại): Đẩy mạnh sản xuất/kiểm soát (step up production) hoặc đứng ra gánh vác trọng trách khi tổ chức cần."
       ],
       "meanings_vi": [
-        "1. (Phrasal Verb - Transitive): Tăng cường, đẩy mạnh (tốc độ, an ninh, sản lượng).",
-        "2. (Phrasal Verb - Intransitive): Bước lên nhận trách nhiệm trong thời điểm khó khăn."
+        "(Phrasal Verb - Transitive): Tăng cường, đẩy mạnh (tốc độ, an ninh, sản lượng).",
+        "(Phrasal Verb - Intransitive): Bước lên nhận trách nhiệm trong thời điểm khó khăn."
       ],
       "examples": [
         "The plant decided to **step up** quality inspections after detecting micro-cracks in incoming castings.",
@@ -3143,8 +3126,8 @@
         "action"
       ],
       "file_path": "nodes/phrases/phrasal_verb-step-up.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
-      "degree": 5
+      "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 4
     },
     {
       "id": "word-tangible",
@@ -3179,8 +3162,8 @@
         "Bước 3 (Nghĩa hiện đại): Kết quả, lợi ích, bằng chứng cụ thể, rõ ràng và đo đếm thực tế được."
       ],
       "meanings_vi": [
-        "1. (Adjective): Hữu hình, có thể chạm tay vào được.",
-        "2. (Adjective): Rõ ràng, cụ thể, đo đếm thực tế được (lợi ích, bằng chứng)."
+        "(Adjective): Hữu hình, có thể chạm tay vào được.",
+        "(Adjective): Rõ ràng, cụ thể, đo đếm thực tế được (lợi ích, bằng chứng)."
       ],
       "examples": [
         "Switching to automated predictive maintenance delivered **tangible** cost savings within the first six months."
@@ -3190,7 +3173,7 @@
         "latin"
       ],
       "file_path": "nodes/words/word-tangible.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
     },
     {
@@ -3232,7 +3215,7 @@
         "spatial"
       ],
       "file_path": "nodes/particles/particle-up.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 2
     },
     {
@@ -3272,8 +3255,8 @@
         "Bước 3 (Nghĩa hiện đại): Nâng cấp phần cứng, firmware, mạng công nghiệp lên thế hệ mới."
       ],
       "meanings_vi": [
-        "1. (Verb): Nâng cấp, cải tiến lên đời cao hơn.",
-        "2. (Noun): Sự nâng cấp, phiên bản nâng cấp."
+        "(Verb): Nâng cấp, cải tiến lên đời cao hơn.",
+        "(Noun): Sự nâng cấp, phiên bản nâng cấp."
       ],
       "examples": [
         "The factory plans to **upgrade** its legacy PLC network to an EtherCAT-based system next quarter."
@@ -3284,7 +3267,7 @@
         "engineering"
       ],
       "file_path": "nodes/words/word-upgrade.md",
-      "updated_at": "2026-12-09T11:45:13+07:00",
+      "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
     }
   ],
@@ -3386,33 +3369,8 @@
     },
     {
       "source": "phrasal_verb-step-up",
-      "target": "word-increase",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "phrasal_verb-step-up",
       "target": "particle-up",
       "relation": "USES_PARTICLE"
-    },
-    {
-      "source": "prefix-ob",
-      "target": "word-obstacle",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "root-pon",
-      "target": "word-component",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "root-sta",
-      "target": "word-obstacle",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "suffix-cle",
-      "target": "word-obstacle",
-      "relation": "RELATED_TO"
     },
     {
       "source": "word-accurate",
@@ -3468,21 +3426,6 @@
       "source": "word-component",
       "target": "suffix-ent",
       "relation": "HAS_SUFFIX"
-    },
-    {
-      "source": "word-component",
-      "target": "word-compensate",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "word-component",
-      "target": "word-contact",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "word-component",
-      "target": "word-pertinent",
-      "relation": "RELATED_TO"
     },
     {
       "source": "word-contact",
@@ -3785,11 +3728,6 @@
       "relation": "HAS_SUFFIX"
     },
     {
-      "source": "word-obstacle",
-      "target": "word-compensate",
-      "relation": "RELATED_TO"
-    },
-    {
       "source": "word-perceive",
       "target": "prefix-per",
       "relation": "HAS_PREFIX"
@@ -3798,11 +3736,6 @@
       "source": "word-perceive",
       "target": "root-ceive",
       "relation": "HAS_ROOT"
-    },
-    {
-      "source": "word-perceive",
-      "target": "word-pertinent",
-      "relation": "RELATED_TO"
     },
     {
       "source": "word-perceive",
@@ -3827,11 +3760,6 @@
     {
       "source": "word-pertinent",
       "target": "word-maintain",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "word-pertinent",
-      "target": "word-perceive",
       "relation": "RELATED_TO"
     },
     {

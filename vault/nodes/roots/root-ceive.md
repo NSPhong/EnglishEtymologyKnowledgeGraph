@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-ceive.jpg"
 image_caption: "Đôi bàn tay đón bắt luồng sáng thông tin — minh họa hành động thu nhận và lĩnh hội của gốc từ capere (-ceive)."
 tags: ["root", "latin", "cognition"]
-updated_at: "2026-12-09T16:44:45+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -ceive

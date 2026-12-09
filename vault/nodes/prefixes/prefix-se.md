@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-se.svg"
 image_caption: "Hai quỹ đạo tách rời khỏi vùng nhiễu — gợi hình ảnh 'thoát khỏi, tách riêng' của tiền tố se-."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # se-

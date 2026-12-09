@@ -18,7 +18,7 @@ related: ["[[word-prosperity|prosperity]]", "[[word-prosper|prosper]]"]
 image: "assets/images/word-despair.jpg"
 image_caption: "Bầu trời giông bão khép kín ánh sáng chân trời — đối cực trực quan 'mất sạch hy vọng' (de- + -sper-) so với prosperity."
 tags: ["etymology", "latin", "contrast"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # despair
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Trạng thái tuyệt vọng tột cùng hoặc đánh mất niềm tin vào lối thoát.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Noun): Sự tuyệt vọng, nỗi thất vọng cùng cực.
-2. 2. (Verb): Tuyệt vọng, mất hết hy vọng.
+1. (Noun): Sự tuyệt vọng, nỗi thất vọng cùng cực.
+2. (Verb): Tuyệt vọng, mất hết hy vọng.
 
 ## Câu Ví Dụ (Example Sentences)
 - Even after three failed prototypes, the engineering team refused to give in to **despair**.

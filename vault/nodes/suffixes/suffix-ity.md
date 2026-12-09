@@ -18,7 +18,7 @@ related: []
 image: "assets/images/suffix-ity.svg"
 image_caption: "Khối tinh thể kết tinh một tính chất thành trạng thái bền vững — biểu tượng ngữ pháp của hậu tố danh từ -ity."
 tags: ["suffix", "latin", "noun-forming"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -ity

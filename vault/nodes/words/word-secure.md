@@ -14,11 +14,11 @@ roots: ["[[root-cur|-cur-]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-securely|securely]]", "[[word-security]]", "[[word-accurate]]"]
+related: ["[[word-securely|securely]]", "[[word-security|security]]", "[[word-accurate|accurate]]"]
 image: "assets/images/word-secure.jpg"
 image_caption: "Cửa hầm thép kiên cố giúp người vận hành thoát khỏi mọi nỗi lo rủi ro (secure)."
 tags: ["etymology", "latin", "safety"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # secure
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): An toàn, chắc chắn (Adj); vặn chặt hoặc giành được (Verb).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Adjective): An toàn, bảo mật, chắc chắn.
-2. 2. (Verb): Cố định chặt; bảo vệ; đạt được.
+1. (Adjective): An toàn, bảo mật, chắc chắn.
+2. (Verb): Cố định chặt; bảo vệ; đạt được.
 
 ## Câu Ví Dụ (Example Sentences)
 - Make sure all terminal screws are **secure** before powering up the control panel.

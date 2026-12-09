@@ -761,6 +761,13 @@ def normalize_node_dict(node: dict[str, Any], existing: dict[str, Any] | None = 
     core_words = _normalize_link_list(merged.get("core_words"), "core_words")
     related = [r for r in _normalize_link_list(merged.get("related"), "related") if r != node_id]
 
+    raw_meanings = _ensure_str_list(merged.get("meanings_vi"))
+    cleaned_meanings = [
+        re.sub(r"^\s*(?:\d+[\.\)]\s*)+", "", m).strip()
+        for m in raw_meanings
+        if re.sub(r"^\s*(?:\d+[\.\)]\s*)+", "", m).strip()
+    ]
+
     normalized: dict[str, Any] = {
         "id": node_id,
         "type": node_type,
@@ -782,7 +789,7 @@ def normalize_node_dict(node: dict[str, Any], existing: dict[str, Any] | None = 
         "image_caption": str(merged.get("image_caption") or "").strip(),
         "formula": str(merged.get("formula") or "").strip(),
         "semantic_steps": _ensure_str_list(merged.get("semantic_steps")),
-        "meanings_vi": _ensure_str_list(merged.get("meanings_vi")),
+        "meanings_vi": cleaned_meanings,
         "examples": _ensure_str_list(merged.get("examples")),
         "tags": _ensure_str_list(merged.get("tags")),
         "file_path": file_path,

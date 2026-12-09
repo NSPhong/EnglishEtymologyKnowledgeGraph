@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-per.svg"
 image_caption: "Tia sáng xuyên thấu qua toàn bộ khối lăng kính từ đầu này sang đầu kia — biểu tượng cho tiền tố per-."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # per-

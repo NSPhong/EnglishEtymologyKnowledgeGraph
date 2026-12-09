@@ -18,7 +18,7 @@ related: ["[[word-perceive|perceive]]"]
 image: "assets/images/word-receive.jpg"
 image_caption: "Chảo ăng-ten đón bắt tín hiệu truyền về từ không gian — nhánh cùng gốc -ceive với perceive."
 tags: ["etymology", "latin", "communication"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # receive
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Tiếp nhận gói tin dữ liệu, xung phản hồi hoặc quà tặng.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Nhận được, tiếp nhận, thu nhận (tín hiệu, gói tin, vật phẩm).
+1. (Verb): Nhận được, tiếp nhận, thu nhận (tín hiệu, gói tin, vật phẩm).
 
 ## Câu Ví Dụ (Example Sentences)
 - The microcontroller must **receive** an acknowledgment signal before transmitting the next data packet.

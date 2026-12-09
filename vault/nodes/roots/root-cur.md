@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-cur.jpg"
 image_caption: "Người thợ đồng hồ chăm chút từng bánh răng tinh vi — khắc họa sự tỉ mỉ và quan tâm sâu sắc của gốc Latin cura (-cur-)."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -cur-

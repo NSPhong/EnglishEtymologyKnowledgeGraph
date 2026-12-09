@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-tin.jpg"
 image_caption: "Đôi tay nắm giữ sợi dây thật chắc không buông — biểu tượng trực quan cho gốc từ tenere (-tin- / -tain: nắm giữ)."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -tin-

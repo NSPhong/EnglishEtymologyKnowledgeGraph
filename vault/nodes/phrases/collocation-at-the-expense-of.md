@@ -18,7 +18,7 @@ related: ["[[word-compensate|compensate]]", "[[phrasal_verb-pay-off|pay off]]"]
 image: "assets/images/collocation-at-the-expense-of.jpg"
 image_caption: "Bàn cân đánh đổi nơi một bên được nâng lên bằng chính sự hao tổn của bên kia — khắc họa bản chất trade-off của 'at the expense of'."
 tags: ["etymology", "collocation", "seed-11", "tradeoff"]
-updated_at: "2026-12-09T11:49:30+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # at the expense of
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:49:30+07:00"
 - Bước 3 (Nghĩa hiện đại): Cụm từ cố định cực hay để diễn đạt sự đánh đổi (trade-off): đạt được lợi ích A nhưng làm tổn hại, suy giảm hoặc hy sinh B.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Collocation - Nghĩa ẩn dụ đánh đổi): Phải trả giá bằng, gây tổn hại đến, làm phương hại đến (đạt được điều này nhưng làm suy giảm hoặc hy sinh điều khác).
-2. 2. (Collocation - Nghĩa đen tài chính): Do ai đó chi trả, bằng tiền kinh phí của ai (vd: at the company's expense).
+1. (Collocation - Nghĩa ẩn dụ đánh đổi): Phải trả giá bằng, gây tổn hại đến, làm phương hại đến (đạt được điều này nhưng làm suy giảm hoặc hy sinh điều khác).
+2. (Collocation - Nghĩa đen tài chính): Do ai đó chi trả, bằng tiền kinh phí của ai (vd: at the company's expense).
 
 ## Câu Ví Dụ (Example Sentences)
 - Pushing the servo motor beyond its rated speed can boost short-term output, but only **at the expense of** long-term mechanical reliability.

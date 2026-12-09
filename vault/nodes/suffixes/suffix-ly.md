@@ -18,7 +18,7 @@ related: []
 image: "assets/images/suffix-ly.svg"
 image_caption: "Dải sóng chuyển động uyển chuyển mô tả cách thức diễn ra hành động — biểu tượng cho hậu tố trạng từ -ly."
 tags: ["suffix", "old-english", "adverb-forming"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -ly

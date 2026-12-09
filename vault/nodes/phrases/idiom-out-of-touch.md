@@ -18,7 +18,7 @@ related: ["[[word-intact|intact]]", "[[word-tangible|tangible]]"]
 image: "assets/images/idiom-out-of-touch.jpg"
 image_caption: "Khoảng cách tách rời vượt ngoài tầm chạm tay liên lạc — thành ngữ đối chiếu sinh động với nhóm từ tiếp xúc contact / -tact."
 tags: ["etymology", "idiom", "communication"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # out of touch
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Thành ngữ chỉ người quản lý hoặc chính sách xa rời thực tế hiện trường, hoặc hai người lâu không trò chuyện.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Idiom): Xa rời thực tế, lạc hậu, không còn hiểu rõ tình hình thực tế hiện tại (out of touch with reality/customers).
-2. 2. (Idiom): Mất liên lạc với ai đó trong một thời gian dài.
+1. (Idiom): Xa rời thực tế, lạc hậu, không còn hiểu rõ tình hình thực tế hiện tại (out of touch with reality/customers).
+2. (Idiom): Mất liên lạc với ai đó trong một thời gian dài.
 
 ## Câu Ví Dụ (Example Sentences)
 - Managers who never visit the factory floor quickly become **out of touch** with daily operational bottlenecks.

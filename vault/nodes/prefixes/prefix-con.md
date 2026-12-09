@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-con.svg"
 image_caption: "Các véc-tơ hội tụ về cùng một tâm điểm kết nối — biểu trưng cho tiền tố con- / com-."
 tags: ["prefix", "latin", "convergence"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # con-

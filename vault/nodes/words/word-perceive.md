@@ -14,11 +14,11 @@ roots: ["[[root-ceive|-ceive]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-receive]]", "[[word-pertinent|pertinent]]"]
+related: ["[[word-receive|receive]]"]
 image: "assets/images/word-perceive.jpg"
 image_caption: "Đôi mắt thu nhận và thấu thị trọn vẹn ánh sáng từ thế giới bên ngoài — biểu tượng cho sự 'nắm bắt thấu đáo qua giác quan' của perceive."
 tags: ["etymology", "latin", "seed-11", "cognition"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # perceive
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Vừa chỉ việc phát hiện những tín hiệu tinh vi qua giác quan, vừa chỉ cách con người diễn giải, nhìn nhận một vấn đề (perceive X as Y).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Nhận thấy, nhận biết, cảm nhận được (qua thị giác, thính giác, xúc giác).
-2. 2. (Verb): Nhận thức, hiểu được, nhìn nhận hoặc coi một sự việc theo góc độ nào đó (perceive ... as ...).
+1. (Verb): Nhận thấy, nhận biết, cảm nhận được (qua thị giác, thính giác, xúc giác).
+2. (Verb): Nhận thức, hiểu được, nhìn nhận hoặc coi một sự việc theo góc độ nào đó (perceive ... as ...).
 
 ## Câu Ví Dụ (Example Sentences)
 - Even a trained operator might fail to **perceive** subtle mechanical vibrations before the bearing fails completely.

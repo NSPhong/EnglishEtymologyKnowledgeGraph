@@ -14,11 +14,11 @@ roots: ["[[root-tact|-tact]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-intact|intact]]", "[[word-tangible]]", "[[idiom-out-of-touch]]"]
+related: ["[[word-intact|intact]]", "[[word-tangible|tangible]]", "[[idiom-out-of-touch|out of touch]]"]
 image: "assets/images/word-contact.jpg"
 image_caption: "Hai má tiếp điểm đồng chạm khít vào nhau dẫn dòng điện — minh họa chuẩn xác cho con- (cùng nhau) + tactus (chạm)."
 tags: ["etymology", "latin", "engineering"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # contact
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Tiếp điểm rơ-le, sự tiếp xúc trực tiếp hoặc thông tin liên hệ.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Noun): Sự tiếp xúc vật lý; tiếp điểm điện; sự liên lạc.
-2. 2. (Verb): Liên hệ, liên lạc với ai.
+1. (Noun): Sự tiếp xúc vật lý; tiếp điểm điện; sự liên lạc.
+2. (Verb): Liên hệ, liên lạc với ai.
 
 ## Câu Ví Dụ (Example Sentences)
 - Poor electrical **contact** inside the relay terminal caused intermittent signal drops.

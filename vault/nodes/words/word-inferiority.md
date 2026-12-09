@@ -18,7 +18,7 @@ related: ["[[word-inferior|inferior]]"]
 image: "assets/images/word-inferiority.jpg"
 image_caption: "Quân tốt nhỏ bé đứng dưới bóng quân vua lớn — biểu đạt trạng thái tâm lý và vị thế thấp hơn của inferiority."
 tags: ["etymology", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # inferiority
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Sự thua kém hoặc mặc cảm tự ti.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Noun): Sự thấp kém, sự thua sút.
-2. 2. (Noun): Mặc cảm tự ti.
+1. (Noun): Sự thấp kém, sự thua sút.
+2. (Noun): Mặc cảm tự ti.
 
 ## Câu Ví Dụ (Example Sentences)
 - A persistent feeling of **inferiority** can prevent talented individuals from speaking up during meetings.

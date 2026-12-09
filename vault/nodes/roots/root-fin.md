@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-fin.jpg"
 image_caption: "Cột mốc đá định ranh giới trên đỉnh cao — biểu trưng cho giới hạn tối hậu và độ hoàn tất của gốc fin-."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # fin-

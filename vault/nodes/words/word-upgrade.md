@@ -14,11 +14,11 @@ roots: ["[[root-grad|grad-]]"]
 suffixes: []
 particles: ["[[particle-up|up]]"]
 core_words: []
-related: ["[[word-gradually|gradually]]", "[[word-degrade]]", "[[phrasal_verb-step-up]]"]
+related: ["[[word-gradually|gradually]]", "[[word-degrade|degrade]]", "[[phrasal_verb-step-up|step up]]"]
 image: "assets/images/word-upgrade.jpg"
 image_caption: "Hệ thống vi mạch thế hệ mới bước lên nấc thang công nghệ cao hơn (up + grad-)."
 tags: ["etymology", "latin", "engineering"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # upgrade
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Nâng cấp phần cứng, firmware, mạng công nghiệp lên thế hệ mới.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Nâng cấp, cải tiến lên đời cao hơn.
-2. 2. (Noun): Sự nâng cấp, phiên bản nâng cấp.
+1. (Verb): Nâng cấp, cải tiến lên đời cao hơn.
+2. (Noun): Sự nâng cấp, phiên bản nâng cấp.
 
 ## Câu Ví Dụ (Example Sentences)
 - The factory plans to **upgrade** its legacy PLC network to an EtherCAT-based system next quarter.

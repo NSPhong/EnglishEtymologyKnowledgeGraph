@@ -5,7 +5,7 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 ## Words
 - [[word-accurate|accurate]] — Chính xác, chuẩn xác đến từng chi tiết
 - [[word-compensate|compensate]] — Bù đắp, đền bù, bù trừ sai số
-- [[word-component|component]] — Thành phần, bộ phận cấu thành, linh kiện (điện tử/cơ khí)
+- [[word-component|component]] — Thành phần, yếu tố cấu thành, bộ phận hợp thành tổng thể
 - [[word-contact|contact]] — Sự tiếp xúc, tiếp điểm điện, sự liên lạc; liên hệ
 - [[word-decrease|decrease]] — Giảm đi, suy giảm; sự sụt giảm
 - [[word-degrade|degrade]] — Làm suy thoái, giảm sút chất lượng, hạ cấp

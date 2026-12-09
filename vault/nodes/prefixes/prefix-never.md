@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-never.svg"
 image_caption: "Biểu tượng chặn tuyệt đối trên trục thời gian — biểu trưng cho sự phủ định hoàn toàn 'không bao giờ'."
 tags: ["prefix", "old-english", "negation"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # never-

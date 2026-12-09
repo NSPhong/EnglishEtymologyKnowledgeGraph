@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-re.svg"
 image_caption: "Vòng cung tuần hoàn quay trở lại điểm xuất phát với xung lực mới — khắc họa nghĩa 'làm lại / giữ lại' của re-."
 tags: ["prefix", "latin", "cycle"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # re-
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Xuất hiện dày đặc trong từ vựng chỉ sự bổ sung, tinh chỉnh, thu giữ lại (recruit, refine, retain, receive).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. Lại, thêm một lần nữa (recruit, refine).
-2. 2. Giữ lại, quay ngược về (retain, receive).
+1. Lại, thêm một lần nữa (recruit, refine).
+2. Giữ lại, quay ngược về (retain, receive).
 
 ## Câu Ví Dụ (Example Sentences)
 - Engineers continuously **refine** and test prototypes to **retain** reliability.

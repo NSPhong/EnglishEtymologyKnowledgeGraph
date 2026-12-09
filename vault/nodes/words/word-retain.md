@@ -14,11 +14,11 @@ roots: ["[[root-tin|-tin-]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-pertinent|pertinent]]", "[[word-maintain]]"]
+related: ["[[word-pertinent|pertinent]]", "[[word-maintain|maintain]]"]
 image: "assets/images/word-retain.png"
 image_caption: "Tụ điện lưu giữ năng lượng và thông số hệ thống không cho thất thoát khi cúp nguồn (retain)."
 tags: ["etymology", "latin", "engineering"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # retain
@@ -35,7 +35,7 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Lưu giữ dữ liệu trong bộ nhớ khi mất điện, giữ nhiệt, giữ chân nhân tài.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Giữ lại, lưu giữ, duy trì (dữ liệu, nhiệt lượng, nhân sự, quyền lợi).
+1. (Verb): Giữ lại, lưu giữ, duy trì (dữ liệu, nhiệt lượng, nhân sự, quyền lợi).
 
 ## Câu Ví Dụ (Example Sentences)
 - Even when the main power fails, the PLC uses a backup capacitor to **retain** critical system parameters.

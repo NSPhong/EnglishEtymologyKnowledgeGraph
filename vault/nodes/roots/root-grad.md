@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-grad.jpg"
 image_caption: "Dãy bậc thang đá nối tiếp nhau đi lên từng nấc rõ rệt — hình ảnh trực quan nhất cho gốc từ grad- (bước đi, bậc thang)."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # grad-

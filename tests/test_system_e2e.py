@@ -107,7 +107,20 @@ def test_search_speed_and_subgraph() -> None:
     assert sub is not None
     sub_ids = {n["id"] for n in sub["subgraph"]["nodes"]}
     assert {"prefix-pro", "root-sper", "suffix-ity", "word-despair", "word-prosper"}.issubset(sub_ids)
-    print(f"  -> PASS (2-hop subgraph of prosperity returned {len(sub_ids)} connected nodes)")
+    # Anti-amplification check: `prefix-de` (belonging only to sibling `word-despair`) must NOT leak into `word-prosperity` 2-hop view
+    assert "prefix-de" not in sub_ids, f"2-hop RELATED_TO transitive leak detected: {sub_ids}"
+
+    # Verify `word-obstacle` 2-hop subgraph is 100% isolated from `-pens-` / `compensate` cluster
+    sub_obs = mgr.get_node_with_subgraph("word-obstacle", depth=2)
+    assert sub_obs is not None
+    obs_ids = {n["id"] for n in sub_obs["subgraph"]["nodes"]}
+    assert obs_ids == {"word-obstacle", "prefix-ob", "root-sta", "suffix-cle"}, f"Contaminated obstacle subgraph: {obs_ids}"
+
+    # Verify search precision: exact query 'obstacle' does NOT append fuzzy lookalikes
+    exact_obs = mgr.search_nodes("obstacle")["results"]
+    assert len(exact_obs) >= 1 and exact_obs[0]["id"] == "word-obstacle"
+    assert all("obstacle" in (r["title"].lower() + " " + " ".join(r.get("examples", [])).lower()) or r["score"] >= 68.0 for r in exact_obs)
+    print(f"  -> PASS (2-hop subgraph anti-amplification & search precision verified)")
 
 
 def test_mcp_stdio_live() -> None:

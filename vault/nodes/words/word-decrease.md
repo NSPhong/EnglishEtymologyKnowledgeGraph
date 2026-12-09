@@ -18,7 +18,7 @@ related: ["[[word-increase|increase]]", "[[word-recruit|recruit]]"]
 image: "assets/images/word-decrease.jpg"
 image_caption: "Chu kỳ thu nhỏ và lắng xuống theo chiều mũi tên de- trên gốc sinh trưởng -cresc-."
 tags: ["etymology", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # decrease
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Làm giảm bớt tỷ lệ lỗi, nhiệt độ, chi phí hoặc số lượng.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Verb): Giảm xuống, làm giảm bớt.
-2. 2. (Noun): Sự suy giảm, mức giảm.
+1. (Verb): Giảm xuống, làm giảm bớt.
+2. (Noun): Sự suy giảm, mức giảm.
 
 ## Câu Ví Dụ (Example Sentences)
 - Regular maintenance will help **decrease** the likelihood of unexpected machinery breakdowns.

@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-cresc.jpg"
 image_caption: "Mầm cây xanh vươn mình lớn lên từ đất ẩm — neo thị giác tự nhiên cho gốc từ -cresc- (sinh trưởng, tăng thêm)."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -cresc-

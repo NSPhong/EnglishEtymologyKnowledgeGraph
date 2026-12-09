@@ -14,11 +14,11 @@ roots: ["[[root-sta|-sta-]]"]
 suffixes: ["[[suffix-cle|-cle]]"]
 particles: []
 core_words: []
-related: ["[[word-compensate|compensate]]"]
+related: []
 image: "assets/images/word-obstacle.jpg"
 image_caption: "Rào chắn trên đường chạy vượt chướng ngại vật — hình ảnh trực diện cho nghĩa gốc 'vật đứng chắn ngay trước mặt' (ob- + stare + -culum)."
-tags: ["etymology", "latin", "queue-batch"]
-updated_at: "2026-12-09T15:01:35+07:00"
+tags: ["etymology", "latin", "general"]
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # obstacle
@@ -35,9 +35,9 @@ updated_at: "2026-12-09T15:01:35+07:00"
 - Bước 3 (Nghĩa hiện đại): Chỉ chướng ngại vật cụ thể hoặc bất kỳ trở ngại, thách thức nào cần vượt qua để đạt mục tiêu.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Noun - countable): Chướng ngại vật, vật cản đường (vật thể vật lý ngăn lối đi).
-2. 2. (Noun - countable): Trở ngại, rào cản (khó khăn về kỹ thuật, tài chính hoặc tâm lý cản trở tiến độ).
+1. (Noun - countable): Chướng ngại vật, vật cản đường (vật thể vật lý chắn ngang lối đi).
+2. (Noun - countable): Trở ngại, rào cản (khó khăn về ngôn ngữ, tài chính hoặc tâm lý cản trở việc đạt mục tiêu).
 
 ## Câu Ví Dụ (Example Sentences)
-- Lack of real-time sensor feedback was the main **obstacle** preventing higher line speed.
-- With strong teamwork, the R&D engineers overcame every technical **obstacle** ahead of schedule.
+- Fear of making mistakes is often the biggest **obstacle** to speaking a foreign language fluently.
+- Fallen trees after the storm created a dangerous **obstacle** along the coastal highway.

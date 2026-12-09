@@ -18,7 +18,7 @@ related: ["[[collocation-at-the-expense-of|at the expense of]]", "[[word-compens
 image: "assets/images/phrasal_verb-pay-off.jpg"
 image_caption: "Mùa quả chín ngọt ngào đền đáp trọn vẹn cho chi phí và công sức đầu tư ban đầu (pay off)."
 tags: ["etymology", "phrasal-verb", "finance"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # pay off
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Nỗ lực hoặc khoản đầu tư ban đầu đem lại quả ngọt, hiệu quả rõ rệt (đối ứng rất hay với expense / at the expense of).
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. (Phrasal Verb - Intransitive): Mang lại kết quả tốt đẹp, đền đáp xứng đáng cho công sức/chi phí bỏ ra.
-2. 2. (Phrasal Verb - Transitive): Trả hết sạch, thanh toán dứt điểm một khoản vay hoặc nợ.
+1. (Phrasal Verb - Intransitive): Mang lại kết quả tốt đẹp, đền đáp xứng đáng cho công sức/chi phí bỏ ra.
+2. (Phrasal Verb - Transitive): Trả hết sạch, thanh toán dứt điểm một khoản vay hoặc nợ.
 
 ## Câu Ví Dụ (Example Sentences)
 - Investing early in modular PLC code really began to **pay off** when we expanded to three new production lines.

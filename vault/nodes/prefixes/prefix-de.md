@@ -18,7 +18,7 @@ related: []
 image: "assets/images/prefix-de.svg"
 image_caption: "Mũi tên hạ bậc hướng xuống dưới — khắc họa sự suy giảm và rời bỏ của tiền tố de-."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # de-

@@ -18,7 +18,7 @@ related: []
 image: "assets/images/suffix-less.svg"
 image_caption: "Vòng tròn nét đứt biểu thị sự vơi bớt / thiếu vắng — neo hình ảnh cho thành tố -less."
 tags: ["suffix", "old-english"]
-updated_at: "2026-12-09T11:45:13+07:00"
+updated_at: "2026-12-09T19:54:57+07:00"
 ---
 
 # -less
@@ -35,8 +35,8 @@ updated_at: "2026-12-09T11:45:13+07:00"
 - Bước 3 (Nghĩa hiện đại): Đánh dấu sự không suy giảm mức độ (nevertheless) hoặc sự vắng bóng hoàn toàn.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. 1. Ít hơn, kém hơn (trong nevertheless, nonetheless).
-2. 2. Hậu tố tính từ: không có, thiếu.
+1. Ít hơn, kém hơn (trong nevertheless, nonetheless).
+2. Hậu tố tính từ: không có, thiếu.
 
 ## Câu Ví Dụ (Example Sentences)
 - The load increased; **nevertheless**, speed remained steady.
