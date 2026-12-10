@@ -150,5 +150,69 @@
     "term": "relationship",
     "status": "completed",
     "message": "Hoàn tất lưu node word-relationship (relationship) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796905421028-20",
+    "timestamp": "2026-12-10T19:23:41+07:00",
+    "agent_name": "Queue Manager",
+    "term": "nevertheless",
+    "status": "queued",
+    "message": "Đã đưa yêu cầu AI vẽ lại ảnh cho 'nevertheless' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796905625040-21",
+    "timestamp": "2026-12-10T19:27:05+07:00",
+    "agent_name": "Queue Manager",
+    "term": "inferiority",
+    "status": "queued",
+    "message": "Đã đưa yêu cầu AI vẽ lại ảnh cho 'inferiority' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796905647225-22",
+    "timestamp": "2026-12-10T19:27:27+07:00",
+    "agent_name": "Queue Manager",
+    "term": "decrease",
+    "status": "queued",
+    "message": "Đã đưa yêu cầu AI vẽ lại ảnh cho 'decrease' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796905839773-23",
+    "timestamp": "2026-12-10T19:30:39+07:00",
+    "agent_name": "Queue Manager",
+    "term": "pay off",
+    "status": "queued",
+    "message": "Đã đưa yêu cầu AI vẽ lại ảnh cho 'pay off' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796906321946-24",
+    "timestamp": "2026-12-10T19:38:41+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "nevertheless",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-nevertheless (nevertheless) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796906322001-25",
+    "timestamp": "2026-12-10T19:38:42+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "inferiority",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-inferiority (inferiority) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796906322062-26",
+    "timestamp": "2026-12-10T19:38:42+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "decrease",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-decrease (decrease) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796906322364-27",
+    "timestamp": "2026-12-10T19:38:42+07:00",
+    "agent_name": "Media Curator Subagent",
+    "term": "pay off",
+    "status": "error",
+    "message": "Máy chủ sinh ảnh AI (gemini-nano-banana-3) đang quá tải HTTP 503 — vui lòng thử lại sau ít phút."
   }
 ]

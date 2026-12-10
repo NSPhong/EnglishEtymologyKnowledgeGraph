@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T15:22:00+07:00",
+  "generated_at": "2026-12-10T19:38:42+07:00",
   "stats": {
     "total_nodes": 88,
     "total_edges": 168,
@@ -1604,7 +1604,7 @@
         "word-recruit"
       ],
       "image": "assets/images/word-decrease.jpg",
-      "image_caption": "Chu kỳ thu nhỏ và lắng xuống theo chiều mũi tên de- trên gốc sinh trưởng -cresc-.",
+      "image_caption": "Năm chiếc lá thu nhỏ dần từ trái sang phải dưới đường mũi tên đi xuống — minh họa trực quan cho gốc sinh trưởng -cresc- kết hợp tiền tố hạ xuống de- (decrease).",
       "formula": "[[prefix-de|de-]] *(đi xuống)* + [[root-cresc|-cresc-]] *(mức tăng trưởng)* → **decrease**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Động từ Latin decrescere ban đầu mô tả mặt trăng khuyết dần sau ngày rằm ('lớn ngược xuống').",
@@ -1623,7 +1623,7 @@
         "latin"
       ],
       "file_path": "nodes/words/word-decrease.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-10T19:38:42+07:00",
       "degree": 4
     },
     {
@@ -2221,7 +2221,7 @@
         "word-inferior"
       ],
       "image": "assets/images/word-inferiority.jpg",
-      "image_caption": "Quân tốt nhỏ bé đứng dưới bóng quân vua lớn — biểu đạt trạng thái tâm lý và vị thế thấp hơn của inferiority.",
+      "image_caption": "Quân tốt gỗ nhỏ bé đứng lọt thỏm trong cái bóng khổng lồ của quân vua vàng — khắc họa trực quan trạng thái vị thế thấp hơn và mặc cảm tự ti (inferiority).",
       "formula": "[[root-infer|infer-]] *(bên dưới)* + [[suffix-ior|-ior]] *(hơn)* + [[suffix-ity|-ity]] *(trạng thái)* → **inferiority**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Đóng gói tính từ so sánh inferior bằng hậu tố danh từ trạng thái -ity.",
@@ -2240,7 +2240,7 @@
         "latin"
       ],
       "file_path": "nodes/words/word-inferiority.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-10T19:38:41+07:00",
       "degree": 4
     },
     {
@@ -2516,8 +2516,8 @@
       "particles": [],
       "core_words": [],
       "related": [],
-      "image": "assets/images/word-nevertheless.png",
-      "image_caption": "Ngọn hải đăng vẫn sừng sững tỏa sáng bất chấp sóng bão — hình ảnh trực quan cho tinh thần 'không vì thế mà suy giảm' của nevertheless.",
+      "image": "assets/images/word-nevertheless.jpg",
+      "image_caption": "Ngọn hải đăng sừng sững tỏa tia sáng vàng ấm giữa sóng bão dữ dội trên vách đá đêm — hình ảnh trực quan cho tinh thần 'không vì thế mà suy giảm' của nevertheless.",
       "formula": "[[prefix-never|never-]] *(không bao giờ)* + [[root-the|-the-]] *(vì điều đó)* + [[suffix-less|-less]] *(ít đi)* → **nevertheless**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Ghép từ ba từ tiếng Anh trung đại: never ('không bao giờ') + the (công cụ cách þy: 'bởi điều vừa nêu') + less ('ít hơn').",
@@ -2538,7 +2538,7 @@
         "connector"
       ],
       "file_path": "nodes/words/word-nevertheless.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-10T19:38:41+07:00",
       "degree": 3
     },
     {
@@ -3761,7 +3761,7 @@
         "action"
       ],
       "file_path": "nodes/phrases/phrasal_verb-step-up.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-10T19:26:03+07:00",
       "degree": 4
     },
     {

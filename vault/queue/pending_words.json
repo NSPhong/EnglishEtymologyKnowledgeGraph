@@ -106,5 +106,57 @@
     "node_id": "word-together",
     "created_at": "2026-12-09T20:28:29+07:00",
     "updated_at": "2026-12-09T20:33:15+07:00"
+  },
+  {
+    "id": "q-img-1796905421-nevertheless",
+    "term": "nevertheless",
+    "task_type": "redraw_image",
+    "note": "Mô tả mong muốn: Ngọn hải đăng vẫn sừng sững tỏa sáng bất chấp sóng bão — hình ảnh trực quan cho tinh thần 'không vì thế mà suy giảm' của nevertheless.",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-nevertheless (nevertheless) vào Vault & Graph DB",
+    "node_id": "word-nevertheless",
+    "created_at": "2026-12-10T19:23:41+07:00",
+    "updated_at": "2026-12-10T19:38:41+07:00"
+  },
+  {
+    "id": "q-img-1796905625-inferiority",
+    "term": "inferiority",
+    "task_type": "redraw_image",
+    "note": "Mô tả mong muốn: Quân tốt nhỏ bé đứng dưới bóng quân vua lớn — biểu đạt trạng thái tâm lý và vị thế thấp hơn của inferiority.",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-inferiority (inferiority) vào Vault & Graph DB",
+    "node_id": "word-inferiority",
+    "created_at": "2026-12-10T19:27:05+07:00",
+    "updated_at": "2026-12-10T19:38:42+07:00"
+  },
+  {
+    "id": "q-img-1796905647-decrease",
+    "term": "decrease",
+    "task_type": "redraw_image",
+    "note": "Mô tả mong muốn: Chu kỳ thu nhỏ và lắng xuống theo chiều mũi tên de- trên gốc sinh trưởng -cresc-.",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-decrease (decrease) vào Vault & Graph DB",
+    "node_id": "word-decrease",
+    "created_at": "2026-12-10T19:27:27+07:00",
+    "updated_at": "2026-12-10T19:38:42+07:00"
+  },
+  {
+    "id": "q-img-1796905839-pay-off",
+    "term": "pay off",
+    "task_type": "redraw_image",
+    "note": "Mô tả mong muốn: Mùa quả chín ngọt ngào đền đáp trọn vẹn cho chi phí và công sức đầu tư ban đầu (pay off).",
+    "source": "web",
+    "status": "error",
+    "agent_name": "Media Curator Subagent",
+    "stage_message": "Máy chủ sinh ảnh AI (gemini-nano-banana-3) đang quá tải HTTP 503 — vui lòng thử lại sau ít phút.",
+    "node_id": "phrasal_verb-pay-off",
+    "created_at": "2026-12-10T19:30:39+07:00",
+    "updated_at": "2026-12-10T19:38:42+07:00"
   }
 ]

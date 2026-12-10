@@ -18,7 +18,7 @@ related: ["[[word-gradually|gradually]]"]
 image: "assets/images/phrasal_verb-step-up.jpg"
 image_caption: "Bước chân mạnh mẽ tiến lên bậc thềm cao hơn — kết nối sinh động giữa phrasal verb 'step up' với nhóm từ bậc thang grad- / upgrade."
 tags: ["etymology", "phrasal-verb", "action"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-10T19:26:03+07:00"
 ---
 
 # step up
