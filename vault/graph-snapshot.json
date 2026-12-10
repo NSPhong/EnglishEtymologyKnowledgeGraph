@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-09T19:54:59+07:00",
+  "generated_at": "2026-12-10T15:22:00+07:00",
   "stats": {
-    "total_nodes": 70,
-    "total_edges": 147,
+    "total_nodes": 88,
+    "total_edges": 168,
     "by_type": {
-      "word": 31,
-      "prefix": 11,
-      "root": 13,
-      "suffix": 8,
+      "word": 38,
+      "prefix": 12,
+      "root": 18,
+      "suffix": 13,
       "particle": 3,
       "phrasal_verb": 2,
       "collocation": 1,
@@ -17,6 +17,48 @@
     "orphans_count": 0
   },
   "nodes": [
+    {
+      "id": "suffix-al",
+      "type": "suffix",
+      "title": "-al",
+      "core_meaning": "Thuộc về, có tính chất, phù hợp với (tính từ)",
+      "origin": "Latin -alis (pertaining to, having the character of)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Suffix (Adjective-forming)"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/suffix-al.svg",
+      "image_caption": "Vòng hào quang thuộc tính bao quanh danh từ gốc — biểu trưng cho hậu tố tính từ -al.",
+      "formula": "Noun + **-al** *(thuộc về / mang tính chất)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Hậu tố Latin -alis biến danh từ thành tính từ mang nghĩa 'thuộc về, có liên quan đến'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Đi qua tiếng Pháp vào tiếng Anh với dạng -al (normal, natural, cultural, global).",
+        "Bước 3 (Nghĩa hiện đại): Một trong những hậu tố tính từ thông dụng nhất trong tiếng Anh phổ thông lẫn học thuật."
+      ],
+      "meanings_vi": [
+        "Hậu tố tạo tính từ chỉ tính chất 'thuộc về' hoặc 'tuân theo'."
+      ],
+      "examples": [
+        "She prefers a **normal**, quiet morning routine with tea and a book."
+      ],
+      "tags": [
+        "suffix",
+        "latin",
+        "adjective-forming"
+      ],
+      "file_path": "nodes/suffixes/suffix-al.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
     {
       "id": "root-ceive",
       "type": "root",
@@ -268,6 +310,131 @@
       "degree": 1
     },
     {
+      "id": "root-gath",
+      "type": "root",
+      "title": "-geth-",
+      "core_meaning": "Tụ họp, gom lại chung một chỗ (cùng gốc với gather)",
+      "origin": "Old English gædere / gadurian < Proto-Germanic *gad- (to unite, gather)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Root"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/root-gath.jpg",
+      "image_caption": "Mọi người quây quần bên ánh lửa ấm — hình ảnh mộc mạc khắc họa gốc tiếng Anh cổ -geth- / gather ('tụ họp lại').",
+      "formula": "**-geth- / gath-** *(tụ họp, quy tụ)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Gốc German cổ *gad- mang nghĩa 'gắn kết, ghép lại thành một nhóm'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Phát triển thành động từ gather ('thu gom, tụ họp') và thành tố -gether trong together.",
+        "Bước 3 (Nghĩa hiện đại): Cốt lõi của ý niệm đoàn tụ, hợp sức và đồng hành trong tiếng Anh."
+      ],
+      "meanings_vi": [
+        "Gốc từ tiếng Anh cổ chỉ sự tụ họp, gom góp nhiều phần tử lại với nhau."
+      ],
+      "examples": [
+        "Neighbors came **together** in the courtyard to celebrate the harvest festival."
+      ],
+      "tags": [
+        "root",
+        "old-english"
+      ],
+      "file_path": "nodes/roots/root-gath.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
+    {
+      "id": "suffix-ible",
+      "type": "suffix",
+      "title": "-ible",
+      "core_meaning": "Có thể, mang khả năng (biến thể của -able)",
+      "origin": "Latin -ibilis (capable of, worthy of)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Suffix (Adjective-forming)"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/suffix-ible.svg",
+      "image_caption": "Biểu tượng chìa khóa mở ra khả năng thực hiện — đại diện cho hậu tố tính từ -ible ('có thể').",
+      "formula": "Stem + **-ible** *(có thể / mang khả năng)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Hậu tố Latin -ibilis gắn vào thân động từ để tạo tính từ chỉ khả năng ('có thể bị/được làm gì').",
+        "Bước 2 (Chuyển nghĩa lịch sử): Song hành với -able trong tiếng Pháp cổ và tiếng Anh (tangible, intangible, visible, possible).",
+        "Bước 3 (Nghĩa hiện đại): Hậu tố chuẩn tạo tính từ diễn tả năng lực hoặc tính chất (thường ghép với gốc Latin)."
+      ],
+      "meanings_vi": [
+        "Hậu tố tính từ gốc Latin chỉ khả năng có thể thực hiện hoặc mang tính chất nào đó."
+      ],
+      "examples": [
+        "Good communication skills are **visible** and **tangible** in daily life, while trust feels **intangible**."
+      ],
+      "tags": [
+        "suffix",
+        "latin",
+        "adjective-forming"
+      ],
+      "file_path": "nodes/suffixes/suffix-ible.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
+    {
+      "id": "suffix-ion",
+      "type": "suffix",
+      "title": "-ion",
+      "core_meaning": "Hành động, quá trình hoặc trạng thái kết quả (danh từ)",
+      "origin": "Latin -io / -ionem (noun of action or condition)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Suffix (Noun-forming)"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/suffix-ion.svg",
+      "image_caption": "Biểu tượng chu trình hành động kết tinh thành danh từ — đại diện cho hậu tố -ion.",
+      "formula": "Stem + **-ion / -tion** *(quá trình / kết quả)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Hậu tố Latin -ionem biến thân động từ phân từ thành danh từ chỉ sự việc đang diễn ra hoặc kết quả.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Vào tiếng Anh tạo hàng nghìn danh từ trừu tượng (relation, creation, education, decision).",
+        "Bước 3 (Nghĩa hiện đại): Dấu hiệu nhận biết danh từ trừu tượng cực kỳ chuẩn xác trong tiếng Anh."
+      ],
+      "meanings_vi": [
+        "Hậu tố danh từ hóa động từ chỉ hành động, quá trình hoặc kết quả của hành động đó."
+      ],
+      "examples": [
+        "Good **communication** builds a healthy **relation** between neighbors."
+      ],
+      "tags": [
+        "suffix",
+        "latin",
+        "noun-forming"
+      ],
+      "file_path": "nodes/suffixes/suffix-ion.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
+    {
       "id": "suffix-ior",
       "type": "suffix",
       "title": "-ior",
@@ -350,6 +517,47 @@
       "file_path": "nodes/suffixes/suffix-ity.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
+    },
+    {
+      "id": "root-lat",
+      "type": "root",
+      "title": "-lat-",
+      "core_meaning": "Mang đến, đưa lại, thuật lại (từ quá khứ phân từ Latin latus)",
+      "origin": "Latin latus (past participle of ferre 'to bear, carry, bring')",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Root"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/root-lat.jpg",
+      "image_caption": "Cây cầu nối liền hai bờ sông — biểu trưng cho hành động đưa tin, nối kết hai phía của gốc từ Latin latus (-lat-).",
+      "formula": "**-lat-** *(mang lại, đưa sang, nối kết)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Dạng quá khứ phân từ latus của động từ bất quy tắc Latin ferre ('mang, vác, đưa đi').",
+        "Bước 2 (Chuyển nghĩa lịch sử): Khi ghép re- ('quay lại') tạo relatus ('mang lời kể quay lại, đưa hai việc về đối chiếu cùng nhau').",
+        "Bước 3 (Nghĩa hiện đại): Nền tảng của nhóm từ kể lại và gắn kết (relate, relation, relationship, translate, relative)."
+      ],
+      "meanings_vi": [
+        "Gốc từ Latin mang nghĩa 'đưa đi, mang lại, thuật lại hoặc kết nối hai đối tượng'."
+      ],
+      "examples": [
+        "Close friends often **relate** personal stories that strengthen their **relationship**."
+      ],
+      "tags": [
+        "root",
+        "latin"
+      ],
+      "file_path": "nodes/roots/root-lat.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 2
     },
     {
       "id": "suffix-less",
@@ -436,6 +644,48 @@
       "degree": 2
     },
     {
+      "id": "suffix-or",
+      "type": "suffix",
+      "title": "-or",
+      "core_meaning": "Người hoặc thiết bị thực hiện hành động (danh từ)",
+      "origin": "Latin -or / -ator (agent noun suffix)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Suffix (Noun-forming)"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/suffix-or.svg",
+      "image_caption": "Biểu tượng tác nhân vận hành — đại diện cho hậu tố danh từ -or chỉ người hoặc vật thực hiện hành động.",
+      "formula": "Verb + **-or** *(tác nhân / thiết bị thực hiện)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Hậu tố danh từ tác nhân trong tiếng Latin dùng để chỉ người làm một nghề hoặc hành động.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Mở rộng sang tên gọi các công cụ, vật dụng thực hiện chức năng thay con người (conveyor, elevator, radiator).",
+        "Bước 3 (Nghĩa hiện đại): Hậu tố cực kỳ phổ biến tạo danh từ chỉ người hoặc vật thực hiện động từ gốc."
+      ],
+      "meanings_vi": [
+        "Hậu tố danh từ gốc Latin chỉ người thực hiện hành động hoặc thiết bị đảm nhận chức năng đó."
+      ],
+      "examples": [
+        "An **actor** performs on stage, while a **conveyor** moves items from place to place."
+      ],
+      "tags": [
+        "suffix",
+        "latin",
+        "noun-forming"
+      ],
+      "file_path": "nodes/suffixes/suffix-or.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
+    {
       "id": "root-pens",
       "type": "root",
       "title": "-pens-",
@@ -516,6 +766,48 @@
       ],
       "file_path": "nodes/roots/root-pon.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 1
+    },
+    {
+      "id": "suffix-ship",
+      "type": "suffix",
+      "title": "-ship",
+      "core_meaning": "Trạng thái, mối gắn kết, cương vị hoặc kỹ năng (danh từ)",
+      "origin": "Old English -scipe (state, condition, quality of being)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Suffix (Noun-forming)"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/suffix-ship.svg",
+      "image_caption": "Vòng liên kết biểu thị trạng thái gắn bó và vị thế — đại diện cho hậu tố tiếng Anh cổ -ship.",
+      "formula": "Noun + **-ship** *(trạng thái gắn kết / cương vị)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Hậu tố bản địa tiếng Anh cổ -scipe (cùng gốc với shape: 'hình thành trạng thái').",
+        "Bước 2 (Chuyển nghĩa lịch sử): Gắn vào danh từ chỉ người hoặc sự kết nối để tạo danh từ chỉ mối quan hệ (friendship, relationship, leadership).",
+        "Bước 3 (Nghĩa hiện đại): Hậu tố rất giàu sắc thái nhân văn chỉ tình cảm, tư cách hoặc mối liên hệ lâu dài."
+      ],
+      "meanings_vi": [
+        "Hậu tố danh từ tiếng Anh cổ chỉ trạng thái, mối quan hệ, chức vị hoặc nghệ thuật."
+      ],
+      "examples": [
+        "True **friendship** and a warm **relationship** take time and care to grow."
+      ],
+      "tags": [
+        "suffix",
+        "old-english",
+        "noun-forming"
+      ],
+      "file_path": "nodes/suffixes/suffix-ship.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
       "degree": 1
     },
     {
@@ -619,7 +911,7 @@
       "particles": [],
       "core_words": [],
       "related": [],
-      "image": "assets/images/root-tact.jpg",
+      "image": "assets/images/root-tact.png",
       "image_caption": "Đầu ngón tay chạm nhẹ tạo gợn sóng tiếp xúc — neo thị giác sắc nét cho gốc từ Latin tactus (-tact: chạm vào).",
       "formula": "**-tact / tang-** *(sự chạm, tiếp xúc xúc giác)*",
       "semantic_steps": [
@@ -639,8 +931,8 @@
         "sensory"
       ],
       "file_path": "nodes/roots/root-tact.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
-      "degree": 4
+      "updated_at": "2026-12-09T21:05:10+07:00",
+      "degree": 5
     },
     {
       "id": "root-the",
@@ -764,6 +1056,47 @@
       ],
       "file_path": "nodes/suffixes/suffix-ual.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 1
+    },
+    {
+      "id": "root-vey",
+      "type": "root",
+      "title": "-vey-",
+      "core_meaning": "Con đường, dẫn đi, chuyên chở (từ Latin via)",
+      "origin": "Old French veie / veier < Latin via (way, road, journey)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Root"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/root-vey.jpg",
+      "image_caption": "Con đường uốn lượn xuyên qua thung lũng — neo thị giác cho gốc Latin via (-vey-: con đường dẫn đi, chuyên chở).",
+      "formula": "**-vey- / via** *(con đường, vận chuyển đi)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Danh từ Latin via nghĩa là 'con đường, lối đi' (cùng họ với way trong tiếng Anh).",
+        "Bước 2 (Chuyển nghĩa lịch sử): Khi ghép tiền tố con- ('cùng nhau') qua tiếng Pháp cổ thành conveier ('hộ tống, chuyên chở đi trên đường').",
+        "Bước 3 (Nghĩa hiện đại): Hạt nhân ngữ nghĩa của nhóm từ vận chuyển, truyền đạt (convey, conveyor, survey)."
+      ],
+      "meanings_vi": [
+        "Gốc từ chỉ con đường hoặc hành động đưa đi, truyền tải dọc theo tuyến đường."
+      ],
+      "examples": [
+        "A **conveyor** belt carries luggage smoothly along the arrival **way**."
+      ],
+      "tags": [
+        "root",
+        "latin"
+      ],
+      "file_path": "nodes/roots/root-vey.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
       "degree": 1
     },
     {
@@ -1097,7 +1430,7 @@
       ],
       "file_path": "nodes/prefixes/prefix-con.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
-      "degree": 3
+      "degree": 4
     },
     {
       "id": "word-contact",
@@ -1149,7 +1482,57 @@
       ],
       "file_path": "nodes/words/word-contact.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
-      "degree": 5
+      "degree": 6
+    },
+    {
+      "id": "word-conveyor",
+      "type": "word",
+      "title": "conveyor",
+      "core_meaning": "Băng tải, băng chuyền hoặc người/phương tiện vận chuyển hàng hóa",
+      "origin": "Anglo-French conveier (< Latin con- 'together' + via 'way') + -or",
+      "ipa_uk": "/kənˈveɪ.ər/",
+      "ipa_us": "/kənˈveɪ.ɚ/",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Noun (countable)"
+      ],
+      "prefixes": [
+        "prefix-con"
+      ],
+      "roots": [
+        "root-vey"
+      ],
+      "suffixes": [
+        "suffix-or"
+      ],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/word-conveyor.jpg",
+      "image_caption": "Băng chuyền hành lý tại sân bay đưa kiện hàng nối tiếp nhau di chuyển — hình ảnh thực tế của con- (cùng nhau) + via (đường đi) + -or.",
+      "formula": "[[prefix-con|con-]] *(cùng nhau)* + [[root-vey|-vey-]] *(chở đi trên đường)* + [[suffix-or|-or]] *(thiết bị/tác nhân)* → **conveyor**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Động từ convey kết hợp con- ('cùng nhau') và via ('con đường'), nghĩa gốc là 'hộ tống hoặc chuyên chở cùng nhau dọc theo một tuyến đường'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Thêm hậu tố tác nhân -or để chỉ người hoặc cỗ máy đảm nhận việc đưa hàng hóa đi liên tục.",
+        "Bước 3 (Nghĩa hiện đại): Danh từ phổ biến chỉ băng chuyền hành lý sân bay, quầy thu ngân siêu thị hoặc dây chuyền vận chuyển."
+      ],
+      "meanings_vi": [
+        "(Noun - countable): Băng tải, băng chuyền (thiết bị cơ học chuyển đồ vật liên tục từ điểm này sang điểm khác, như ở sân bay, siêu thị, nhà kho).",
+        "(Noun - countable): Người truyền đạt, người chuyên chở."
+      ],
+      "examples": [
+        "Travelers waited beside the airport **conveyor** belt for their checked luggage to arrive.",
+        "Supermarket cashiers place scanned groceries onto a moving **conveyor** at the checkout counter."
+      ],
+      "tags": [
+        "etymology",
+        "latin",
+        "general"
+      ],
+      "file_path": "nodes/words/word-conveyor.md",
+      "updated_at": "2026-12-09T20:33:15+07:00",
+      "degree": 3
     },
     {
       "id": "prefix-de",
@@ -1341,7 +1724,7 @@
         "contrast"
       ],
       "file_path": "nodes/words/word-despair.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-09T20:55:22+07:00",
       "degree": 4
     },
     {
@@ -1665,7 +2048,7 @@
       ],
       "file_path": "nodes/prefixes/prefix-in.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
-      "degree": 3
+      "degree": 4
     },
     {
       "id": "word-increase",
@@ -1959,8 +2342,64 @@
         "integrity"
       ],
       "file_path": "nodes/words/word-intact.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
-      "degree": 5
+      "updated_at": "2026-12-09T20:57:55+07:00",
+      "degree": 6
+    },
+    {
+      "id": "word-intangible",
+      "type": "word",
+      "title": "intangible",
+      "core_meaning": "Vô hình, phi vật chất, không thể chạm tới hay đo đếm bằng tay",
+      "origin": "Medieval Latin intangibilis (in- 'not' + tangere 'to touch' + -ibilis 'capable of')",
+      "ipa_uk": "/ɪnˈtæn.dʒə.bəl/",
+      "ipa_us": "/ɪnˈtæn.dʒə.bəl/",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Adjective",
+        "Noun (usually plural)"
+      ],
+      "prefixes": [
+        "prefix-in"
+      ],
+      "roots": [
+        "root-tact"
+      ],
+      "suffixes": [
+        "suffix-ible"
+      ],
+      "particles": [],
+      "core_words": [],
+      "related": [
+        "word-tangible",
+        "word-intact",
+        "word-contact"
+      ],
+      "image": "assets/images/word-intangible.jpg",
+      "image_caption": "Làn sương sớm lơ lửng giữa rừng thông không thể nắm bắt bằng tay — neo thị giác cho tính chất 'không thể chạm tới' (in- + tangere + -ible).",
+      "formula": "[[prefix-in|in-]] *(không thể)* + [[root-tact|-tang- (-tact)]] *(chạm vào)* + [[suffix-ible|-ible]] *(có thể)* → **intangible**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Tiền tố phủ định in- ('không') ghép với gốc Latin tangere ('chạm vào') và hậu tố -ible ('có thể') tạo nghĩa đen 'không thể chạm tay tới được'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Từ vật chất vô hình như không khí hay ánh sáng, nghĩa mở rộng sang các giá trị trừu tượng trong kinh tế và tâm lý học.",
+        "Bước 3 (Nghĩa hiện đại): Diễn tả thứ không có hình khối vật lý nhưng có giá trị hoặc tác động thật (tài sản vô hình, sự đồng cảm)."
+      ],
+      "meanings_vi": [
+        "(Adjective): Vô hình, phi vật chất, không thể sờ chạm hay nắm bắt trực tiếp bằng tay (trái nghĩa với tangible).",
+        "(Adjective): Khó nắm bắt, trừu tượng nhưng cảm nhận được (cảm xúc, uy tín, giá trị tinh thần).",
+        "(Noun - plural, intangibles): Những giá trị vô hình (tài sản trí tuệ, thương hiệu, tinh thần đồng đội)."
+      ],
+      "examples": [
+        "Goodwill and brand reputation are **intangible** assets that take years to build.",
+        "A warm sense of **intangible** comfort filled the quiet library on a rainy afternoon."
+      ],
+      "tags": [
+        "etymology",
+        "latin",
+        "general"
+      ],
+      "file_path": "nodes/words/word-intangible.md",
+      "updated_at": "2026-12-09T20:33:15+07:00",
+      "degree": 6
     },
     {
       "id": "word-maintain",
@@ -2101,6 +2540,97 @@
       "file_path": "nodes/words/word-nevertheless.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 3
+    },
+    {
+      "id": "root-norm",
+      "type": "root",
+      "title": "norm-",
+      "core_meaning": "Thước vuông thợ mộc, chuẩn mực, quy tắc chung",
+      "origin": "Latin norma (carpenter's square, rule, standard)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Root"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/root-norm.jpg",
+      "image_caption": "Thước vuông của người thợ mộc dùng đo góc chuẩn — cội nguồn vật lý của gốc từ Latin norma (chuẩn mực, bình thường).",
+      "formula": "**norm-** *(thước đo chuẩn mực)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Trong tiếng Latin, norma là cây thước ke góc vuông của thợ mộc để kiểm tra xem gỗ có thẳng và vuông vức không.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Từ nghĩa thước đo chuẩn xác, norma chuyển thành ẩn dụ cho quy tắc xã hội, chuẩn mực chung và trạng thái đúng lệ.",
+        "Bước 3 (Nghĩa hiện đại): Tạo nhóm từ chỉ sự bình thường và quy chuẩn (normal, norm, abnormal, enormous)."
+      ],
+      "meanings_vi": [
+        "Gốc từ Latin chỉ thước đo góc vuông, từ đó chỉ quy chuẩn, thông lệ bình thường."
+      ],
+      "examples": [
+        "What feels **normal** in one culture may seem surprising in another."
+      ],
+      "tags": [
+        "root",
+        "latin"
+      ],
+      "file_path": "nodes/roots/root-norm.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
+    {
+      "id": "word-normal",
+      "type": "word",
+      "title": "normal",
+      "core_meaning": "Bình thường, thông thường, đúng chuẩn mực, vuông góc",
+      "origin": "Latin normalis (made according to a carpenter's square; < norma 'rule, pattern')",
+      "ipa_uk": "/ˈnɔː.məl/",
+      "ipa_us": "/ˈnɔːr.məl/",
+      "audio_uk": "",
+      "audio_us": "assets/audio/word-normal-us.ogg",
+      "pos": [
+        "Adjective",
+        "Noun (uncountable)"
+      ],
+      "prefixes": [],
+      "roots": [
+        "root-norm"
+      ],
+      "suffixes": [
+        "suffix-al"
+      ],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/word-normal.jpg",
+      "image_caption": "Mặt hồ phẳng lặng phản chiếu bầu trời yên ả — gợi cảm giác ổn định, hài hòa đúng chuẩn mực thông thường của normal.",
+      "formula": "[[root-norm|norm-]] *(thước đo chuẩn mực)* + [[suffix-al|-al]] *(thuộc về / đúng theo)* → **normal**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Tính từ Latin normalis nghĩa đen là 'được đóng đúng theo thước ke góc vuông của thợ mộc'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Vật gì làm đúng thước đo sẽ ngay ngắn, chuẩn xác và phù hợp với quy chuẩn chung của cộng đồng.",
+        "Bước 3 (Nghĩa hiện đại): Nghĩa phổ thông chỉ trạng thái bình thường, quen thuộc hằng ngày, đồng thời vẫn giữ nghĩa vuông góc (normal line) trong toán học."
+      ],
+      "meanings_vi": [
+        "(Adjective): Bình thường, thông thường, tự nhiên đúng như lệ thường (không có gì bất thường hay kỳ lạ).",
+        "(Adjective - Toán/Vật lý): Pháp tuyến, vuông góc (bảo lưu nghĩa gốc thước ke góc vuông của thợ mộc).",
+        "(Noun - uncountable): Mức bình thường, trạng thái chuẩn (return to normal)."
+      ],
+      "examples": [
+        "After the heavy storm passed, ferry services along the coast returned to **normal**.",
+        "It is completely **normal** to feel a little nervous before giving your first public speech."
+      ],
+      "tags": [
+        "etymology",
+        "latin",
+        "general"
+      ],
+      "file_path": "nodes/words/word-normal.md",
+      "updated_at": "2026-12-09T20:33:15+07:00",
+      "degree": 2
     },
     {
       "id": "prefix-ob",
@@ -2286,7 +2816,7 @@
         "communication"
       ],
       "file_path": "nodes/phrases/idiom-out-of-touch.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-09T21:11:37+07:00",
       "degree": 5
     },
     {
@@ -2673,13 +3203,13 @@
       ],
       "file_path": "nodes/prefixes/prefix-re.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
-      "degree": 4
+      "degree": 6
     },
     {
       "id": "word-receive",
       "type": "word",
       "title": "receive",
-      "core_meaning": "Nhận được, tiếp nhận, thu tín hiệu",
+      "core_meaning": "Nhận được, tiếp nhận, đón nhận",
       "origin": "Old French receivre < Latin recipere (re- 'nhận lại' + capere 'nắm lấy')",
       "ipa_uk": "/rɪˈsiːv/",
       "ipa_us": "/rɪˈsiːv/",
@@ -2701,7 +3231,7 @@
         "word-perceive"
       ],
       "image": "assets/images/word-receive.jpg",
-      "image_caption": "Chảo ăng-ten đón bắt tín hiệu truyền về từ không gian — nhánh cùng gốc -ceive với perceive.",
+      "image_caption": "Đôi bàn tay mở rộng đón nhận gói quà và bức thư niêm phong được trao tới — khắc họa trực diện nghĩa gốc 'đưa tay đón lấy vật chuyển về' (re- + capere/-ceive).",
       "formula": "[[prefix-re|re-]] *(đón lại)* + [[root-ceive|-ceive]] *(cầm nắm, thu lấy)* → **receive**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Đưa tay đón lấy vật được chuyển tới cho mình (recipere).",
@@ -2709,10 +3239,12 @@
         "Bước 3 (Nghĩa hiện đại): Tiếp nhận gói tin dữ liệu, xung phản hồi hoặc quà tặng."
       ],
       "meanings_vi": [
-        "(Verb): Nhận được, tiếp nhận, thu nhận (tín hiệu, gói tin, vật phẩm)."
+        "(Verb - transitive): Nhận được, tiếp nhận (quà tặng, thư từ, thông tin, giải thưởng hoặc sự hỗ trợ).",
+        "(Verb - transitive): Đón tiếp (khách khứa) hoặc thu nhận (tín hiệu, làn sóng)."
       ],
       "examples": [
-        "The microcontroller must **receive** an acknowledgment signal before transmitting the next data packet."
+        "All applicants will **receive** a confirmation email within two working days.",
+        "She was thrilled to **receive** a warm handmade gift from her childhood friend."
       ],
       "tags": [
         "etymology",
@@ -2720,7 +3252,7 @@
         "communication"
       ],
       "file_path": "nodes/words/word-receive.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-10T15:21:59+07:00",
       "degree": 3
     },
     {
@@ -2826,6 +3358,109 @@
       "file_path": "nodes/words/word-refine.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 4
+    },
+    {
+      "id": "word-relate",
+      "type": "word",
+      "title": "relate",
+      "core_meaning": "Liên hệ, kết nối; thuật lại câu chuyện; đồng cảm với ai đó",
+      "origin": "Latin relatus (past participle of referre: re- 'back' + ferre/latus 'to bring, carry')",
+      "ipa_uk": "/rɪˈleɪt/",
+      "ipa_us": "/rɪˈleɪt/",
+      "audio_uk": "",
+      "audio_us": "assets/audio/word-relate-us.ogg",
+      "pos": [
+        "Verb (transitive/intransitive)"
+      ],
+      "prefixes": [
+        "prefix-re"
+      ],
+      "roots": [
+        "root-lat"
+      ],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/word-relate.jpg",
+      "image_caption": "Hai người trò chuyện cởi mở bên tách cà phê — minh họa hành động kể lại câu chuyện và tìm thấy sự đồng cảm kết nối (re- + latus).",
+      "formula": "[[prefix-re|re-]] *(quay lại, đối chiếu)* + [[root-lat|-lat-]] *(mang đến, đưa sang)* → **relate**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Tiền tố re- ('quay lại') ghép gốc latus ('mang, đưa') tạo relatus — nghĩa đen là 'mang tin tức quay trở lại báo cáo'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Từ 'mang chuyện về kể lại' phát triển thành 'đặt hai sự vật cạnh nhau để chỉ ra sợi dây liên kết giữa chúng'.",
+        "Bước 3 (Nghĩa hiện đại): Vừa mang nghĩa kể lại câu chuyện, vừa chỉ sự kết nối logic hoặc sự đồng cảm giữa người với người."
+      ],
+      "meanings_vi": [
+        "(Verb - transitive/intransitive): Liên hệ, gắn kết hai sự việc với nhau (relate A to B).",
+        "(Verb - transitive): Kể lại, thuật lại một câu chuyện hoặc sự kiện.",
+        "(Verb - intransitive): Đồng cảm, thấu hiểu với cảm xúc hay hoàn cảnh của người khác (relate to someone)."
+      ],
+      "examples": [
+        "Many young readers can easily **relate** to the main character's struggles in the novel.",
+        "The witness began to **relate** every detail of what she had seen near the harbor."
+      ],
+      "tags": [
+        "etymology",
+        "latin",
+        "general"
+      ],
+      "file_path": "nodes/words/word-relate.md",
+      "updated_at": "2026-12-09T20:33:15+07:00",
+      "degree": 3
+    },
+    {
+      "id": "word-relationship",
+      "type": "word",
+      "title": "relationship",
+      "core_meaning": "Mối quan hệ, sự gắn kết giữa con người, gia đình hoặc các sự vật",
+      "origin": "relate (re- + Latin latus) + -ion + Old English -scipe (-ship)",
+      "ipa_uk": "/rɪˈleɪ.ʃən.ʃɪp/",
+      "ipa_us": "/rɪˈleɪ.ʃən.ʃɪp/",
+      "audio_uk": "",
+      "audio_us": "assets/audio/word-relationship-us.ogg",
+      "pos": [
+        "Noun (countable/uncountable)"
+      ],
+      "prefixes": [
+        "prefix-re"
+      ],
+      "roots": [
+        "root-lat"
+      ],
+      "suffixes": [
+        "suffix-ion",
+        "suffix-ship"
+      ],
+      "particles": [],
+      "core_words": [],
+      "related": [
+        "word-relate"
+      ],
+      "image": "assets/images/word-relationship.jpg",
+      "image_caption": "Hai người bạn đồng hành dạo bước trong công viên — hình ảnh tự nhiên khắc họa trạng thái gắn kết bền chặt của relationship.",
+      "formula": "[[prefix-re|re-]] *(đối chiếu lại)* + [[root-lat|-lat-]] *(đưa sang, nối kết)* + [[suffix-ion|-ion]] *(sự việc)* + [[suffix-ship|-ship]] *(trạng thái gắn kết)* → **relationship**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Từ động từ relate ('đưa hai điều về đối chiếu nhau') cộng hậu tố -ion tạo danh từ relation ('sự kết nối').",
+        "Bước 2 (Chuyển nghĩa lịch sử): Thế kỷ 18 ghép thêm hậu tố tiếng Anh cổ -ship ('trạng thái, tình bằng hữu') để nhấn mạnh chiều sâu bền vững của sợi dây gắn bó.",
+        "Bước 3 (Nghĩa hiện đại): Chỉ mối quan hệ giữa người với người hoặc mối tương quan qua lại giữa các yếu tố."
+      ],
+      "meanings_vi": [
+        "(Noun - countable): Mối quan hệ tình cảm, bạn bè, gia đình hoặc đồng nghiệp (a close relationship).",
+        "(Noun - countable/uncountable): Mối liên hệ, sự tương quan giữa hai sự vật, hiện tượng hay ý tưởng."
+      ],
+      "examples": [
+        "Building a healthy **relationship** with colleagues makes every workday more enjoyable.",
+        "The documentary explores the close **relationship** between local music and coastal traditions."
+      ],
+      "tags": [
+        "etymology",
+        "latin",
+        "old-english",
+        "general"
+      ],
+      "file_path": "nodes/words/word-relationship.md",
+      "updated_at": "2026-12-09T20:33:25+07:00",
+      "degree": 5
     },
     {
       "id": "word-retain",
@@ -3173,8 +3808,100 @@
         "latin"
       ],
       "file_path": "nodes/words/word-tangible.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
-      "degree": 4
+      "updated_at": "2026-12-09T20:07:13+07:00",
+      "degree": 5
+    },
+    {
+      "id": "prefix-to",
+      "type": "prefix",
+      "title": "to-",
+      "core_meaning": "Hướng về phía nhau, tụ lại thành một (tiền tố Anh cổ)",
+      "origin": "Old English tō (toward, at, into one)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Prefix"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/prefix-to.svg",
+      "image_caption": "Mũi tên hướng về điểm hội tụ — ẩn dụ không gian cho tiền tố tiếng Anh cổ to- ('hướng tới nhau').",
+      "formula": "**to-** *(hướng về phía nhau, tụ lại)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Giới từ tiếng Anh cổ tō chỉ sự chuyển động hướng thẳng tới một đích hay một người khác.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Kết hợp với gốc tụ họp tạo thành trạng từ hướng vào chung một chỗ (tōgædere -> together, today, tomorrow).",
+        "Bước 3 (Nghĩa hiện đại): Còn lưu giữ rõ trong các từ lõi tiếng Anh cổ như together, toward."
+      ],
+      "meanings_vi": [
+        "Tiền tố tiếng Anh cổ chỉ hướng tiến lại gần nhau, tụ hợp về một điểm."
+      ],
+      "examples": [
+        "The whole family gathers **together** every Sunday evening for dinner."
+      ],
+      "tags": [
+        "prefix",
+        "old-english",
+        "spatial"
+      ],
+      "file_path": "nodes/prefixes/prefix-to.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
+    {
+      "id": "word-together",
+      "type": "word",
+      "title": "together",
+      "core_meaning": "Cùng nhau, chung với nhau, gắn kết thành một khối",
+      "origin": "Old English tōgædere (tō 'toward, into one' + gædere 'gathered, united')",
+      "ipa_uk": "/təˈɡeð.ər/",
+      "ipa_us": "/təˈɡeð.ɚ/",
+      "audio_uk": "assets/audio/word-together-uk.ogg",
+      "audio_us": "assets/audio/word-together-us.ogg",
+      "pos": [
+        "Adverb",
+        "Adjective (informal)"
+      ],
+      "prefixes": [
+        "prefix-to"
+      ],
+      "roots": [
+        "root-gath"
+      ],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/word-together.jpg",
+      "image_caption": "Những bàn tay nắm chặt kết thành vòng tròn gắn bó — hình ảnh trực quan cho nghĩa gốc tiếng Anh cổ 'hướng lại tụ họp thành một' (to- + gædere).",
+      "formula": "[[prefix-to|to-]] *(hướng về phía nhau)* + [[root-gath|-geth-]] *(tụ họp, gom lại)* → **together**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Ghép tiền tố tiếng Anh cổ tō ('hướng vào nhau') với gốc gædere ('tụ họp lại', cùng họ với gather) tạo tōgædere — 'tụ hợp hướng về chung một chỗ'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Từ vị trí đứng chung một nơi mở rộng sang sự đồng lòng về thời gian, hành động và tình cảm.",
+        "Bước 3 (Nghĩa hiện đại): Trạng từ cốt lõi diễn tả sự đồng hành, hợp tác hoặc ghép nối các phần tử lại với nhau."
+      ],
+      "meanings_vi": [
+        "(Adverb): Cùng nhau, chung với nhau (làm việc, sinh sống hoặc có mặt tại cùng một nơi/thời điểm).",
+        "(Adverb): Gắn lại với nhau, gộp chung lại (put two pieces together).",
+        "(Adjective - informal): Điềm tĩnh, tự chủ, ngăn nắp (a very together person)."
+      ],
+      "examples": [
+        "We grew up **together** in the same quiet neighborhood near the river.",
+        "When neighbors work **together**, even big community projects become enjoyable."
+      ],
+      "tags": [
+        "etymology",
+        "old-english",
+        "general"
+      ],
+      "file_path": "nodes/words/word-together.md",
+      "updated_at": "2026-12-09T20:33:15+07:00",
+      "degree": 2
     },
     {
       "id": "particle-up",
@@ -3269,6 +3996,95 @@
       "file_path": "nodes/words/word-upgrade.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
       "degree": 5
+    },
+    {
+      "id": "root-wip",
+      "type": "root",
+      "title": "wip-",
+      "core_meaning": "Chùi, lau sạch, quét nhẹ bề mặt (tiếng Anh cổ wipian)",
+      "origin": "Old English wipian < Proto-Germanic *wipon (to move back and forth, rub, wipe)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Root"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/root-wip.jpg",
+      "image_caption": "Chiếc khăn lau sạch bề mặt bàn gỗ — hình ảnh trực diện cho gốc tiếng Anh cổ wipian ('lau chùi').",
+      "formula": "**wip-** *(chuyển động chùi, lau nhẹ qua bề mặt)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Gốc German cổ *wip- mô tả chuyển động qua lại nhanh và nhẹ (cùng họ với whip: roi quất nhẹ).",
+        "Bước 2 (Chuyển nghĩa lịch sử): Trong tiếng Anh cổ wipian chuyên chỉ động tác đưa khăn qua lại để lau khô nước hay vết bẩn.",
+        "Bước 3 (Nghĩa hiện đại): Tạo từ đơn wipe (lau sạch, xóa sạch dữ liệu hay ký ức)."
+      ],
+      "meanings_vi": [
+        "Gốc từ bản địa tiếng Anh cổ chỉ động tác chùi, lau nhẹ hoặc quét sạch bụi nước."
+      ],
+      "examples": [
+        "Please **wipe** the dining table clean before serving breakfast."
+      ],
+      "tags": [
+        "root",
+        "old-english"
+      ],
+      "file_path": "nodes/roots/root-wip.md",
+      "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
+    {
+      "id": "word-wipe",
+      "type": "word",
+      "title": "wipe",
+      "core_meaning": "Lau chùi, chùi khô; xóa sạch dữ liệu hoặc dấu vết",
+      "origin": "Old English wipian (to rub, clean, wipe; related to Proto-Germanic *wipon)",
+      "ipa_uk": "/waɪp/",
+      "ipa_us": "/waɪp/",
+      "audio_uk": "",
+      "audio_us": "assets/audio/word-wipe-us.ogg",
+      "pos": [
+        "Verb (transitive)",
+        "Noun (countable)"
+      ],
+      "prefixes": [],
+      "roots": [
+        "root-wip"
+      ],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/word-wipe.jpg",
+      "image_caption": "Bàn tay lau sạch khung kính trong suốt — hiện thân trực tiếp cho hành động chùi, làm sạch dấu vết của từ gốc Anh cổ wipe.",
+      "formula": "[[root-wip|wip-]] *(chuyển động chùi nhẹ qua lại)* → **wipe**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Động từ bản địa tiếng Anh cổ wipian mô tả thao tác đưa khăn qua lại trên bề mặt để hút sạch chất lỏng hoặc bụi bẩn.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Mở rộng sang nghĩa trừu tượng 'quét sạch không còn dấu vết' trên bảng viết, sổ sách hay trí nhớ.",
+        "Bước 3 (Nghĩa hiện đại): Dùng phổ biến trong sinh hoạt hằng ngày (lau bàn, lau nước mắt) lẫn công nghệ (xóa trắng bộ nhớ thiết bị)."
+      ],
+      "meanings_vi": [
+        "(Verb - transitive): Lau, chùi (dùng khăn hoặc tay quét nhẹ để làm sạch bụi, nước, nước mắt).",
+        "(Verb - transitive): Xóa sạch hoàn toàn (dữ liệu trên thiết bị, nợ nần hoặc ký ức — thường dùng với wipe out).",
+        "(Noun - countable): Cái lau chùi; khăn giấy ướt dùng một lần."
+      ],
+      "examples": [
+        "Could you **wipe** the kitchen counter with a damp cloth after washing the dishes?",
+        "She used a soft tissue to **wipe** away a tear and smiled warmly at her friend."
+      ],
+      "tags": [
+        "etymology",
+        "old-english",
+        "general"
+      ],
+      "file_path": "nodes/words/word-wipe.md",
+      "updated_at": "2026-12-09T20:33:15+07:00",
+      "degree": 1
     }
   ],
   "edges": [
@@ -3451,6 +4267,21 @@
       "source": "word-contact",
       "target": "word-tangible",
       "relation": "RELATED_TO"
+    },
+    {
+      "source": "word-conveyor",
+      "target": "prefix-con",
+      "relation": "HAS_PREFIX"
+    },
+    {
+      "source": "word-conveyor",
+      "target": "root-vey",
+      "relation": "HAS_ROOT"
+    },
+    {
+      "source": "word-conveyor",
+      "target": "suffix-or",
+      "relation": "HAS_SUFFIX"
     },
     {
       "source": "word-decrease",
@@ -3683,6 +4514,36 @@
       "relation": "RELATED_TO"
     },
     {
+      "source": "word-intangible",
+      "target": "prefix-in",
+      "relation": "HAS_PREFIX"
+    },
+    {
+      "source": "word-intangible",
+      "target": "root-tact",
+      "relation": "HAS_ROOT"
+    },
+    {
+      "source": "word-intangible",
+      "target": "suffix-ible",
+      "relation": "HAS_SUFFIX"
+    },
+    {
+      "source": "word-intangible",
+      "target": "word-contact",
+      "relation": "RELATED_TO"
+    },
+    {
+      "source": "word-intangible",
+      "target": "word-intact",
+      "relation": "RELATED_TO"
+    },
+    {
+      "source": "word-intangible",
+      "target": "word-tangible",
+      "relation": "RELATED_TO"
+    },
+    {
       "source": "word-maintain",
       "target": "root-tin",
       "relation": "HAS_ROOT"
@@ -3710,6 +4571,16 @@
     {
       "source": "word-nevertheless",
       "target": "suffix-less",
+      "relation": "HAS_SUFFIX"
+    },
+    {
+      "source": "word-normal",
+      "target": "root-norm",
+      "relation": "HAS_ROOT"
+    },
+    {
+      "source": "word-normal",
+      "target": "suffix-al",
       "relation": "HAS_SUFFIX"
     },
     {
@@ -3868,6 +4739,41 @@
       "relation": "RELATED_TO"
     },
     {
+      "source": "word-relate",
+      "target": "prefix-re",
+      "relation": "HAS_PREFIX"
+    },
+    {
+      "source": "word-relate",
+      "target": "root-lat",
+      "relation": "HAS_ROOT"
+    },
+    {
+      "source": "word-relationship",
+      "target": "prefix-re",
+      "relation": "HAS_PREFIX"
+    },
+    {
+      "source": "word-relationship",
+      "target": "root-lat",
+      "relation": "HAS_ROOT"
+    },
+    {
+      "source": "word-relationship",
+      "target": "suffix-ion",
+      "relation": "HAS_SUFFIX"
+    },
+    {
+      "source": "word-relationship",
+      "target": "suffix-ship",
+      "relation": "HAS_SUFFIX"
+    },
+    {
+      "source": "word-relationship",
+      "target": "word-relate",
+      "relation": "RELATED_TO"
+    },
+    {
       "source": "word-retain",
       "target": "prefix-re",
       "relation": "HAS_PREFIX"
@@ -3983,6 +4889,16 @@
       "relation": "RELATED_TO"
     },
     {
+      "source": "word-together",
+      "target": "prefix-to",
+      "relation": "HAS_PREFIX"
+    },
+    {
+      "source": "word-together",
+      "target": "root-gath",
+      "relation": "HAS_ROOT"
+    },
+    {
       "source": "word-upgrade",
       "target": "root-grad",
       "relation": "HAS_ROOT"
@@ -4006,6 +4922,11 @@
       "source": "word-upgrade",
       "target": "particle-up",
       "relation": "USES_PARTICLE"
+    },
+    {
+      "source": "word-wipe",
+      "target": "root-wip",
+      "relation": "HAS_ROOT"
     }
   ]
 }

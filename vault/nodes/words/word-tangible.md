@@ -18,7 +18,7 @@ related: ["[[word-intact|intact]]", "[[word-contact|contact]]"]
 image: "assets/images/word-tangible.jpg"
 image_caption: "Bàn tay cầm nắm khối vật chất hiện hữu rõ rệt — minh họa nghĩa 'có thể chạm thấy thực tế' của tangible."
 tags: ["etymology", "latin"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-09T20:07:13+07:00"
 ---
 
 # tangible

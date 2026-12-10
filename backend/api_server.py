@@ -438,6 +438,11 @@ class EtymologyRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(manager.search_nodes(query=q, node_type=ntype, limit=limit))
                 return
 
+            if path == "/api/media/providers":
+                mf = importlib.import_module("mcp_server.media_fetcher")
+                self._send_json(mf.get_media_provider_status())
+                return
+
             if path == "/api/media/search":
                 q = (qs.get("q") or [""])[0].strip()
                 ntype = (qs.get("type") or ["word"])[0].strip()
@@ -595,6 +600,16 @@ class EtymologyRequestHandler(BaseHTTPRequestHandler):
                 )
                 return
 
+            if path == "/api/media/providers":
+                body = self._read_json_body()
+                mf = importlib.import_module("mcp_server.media_fetcher")
+                status = mf.save_media_provider_keys(
+                    pexels_api_key=body.get("pexels_api_key"),
+                    pixabay_api_key=body.get("pixabay_api_key"),
+                )
+                self._send_json({"status": "ok", **status}, status=HTTPStatus.OK)
+                return
+
             if path == "/api/queue":
                 body = self._read_json_body()
                 term = str(body.get("term") or "").strip()
@@ -603,7 +618,15 @@ class EtymologyRequestHandler(BaseHTTPRequestHandler):
                     return
                 note = str(body.get("note") or "")
                 source = str(body.get("source") or "web")
-                item = manager.enqueue_word(term=term, note=note, source=source)
+                task_type = str(body.get("task_type") or "create_node")
+                node_id = str(body.get("node_id") or "").strip() or None
+                item = manager.enqueue_word(
+                    term=term,
+                    note=note,
+                    source=source,
+                    task_type=task_type,
+                    node_id=node_id,
+                )
                 self._send_json(item, status=HTTPStatus.OK)
                 return
 

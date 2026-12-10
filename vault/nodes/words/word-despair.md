@@ -18,7 +18,7 @@ related: ["[[word-prosperity|prosperity]]", "[[word-prosper|prosper]]"]
 image: "assets/images/word-despair.jpg"
 image_caption: "Bầu trời giông bão khép kín ánh sáng chân trời — đối cực trực quan 'mất sạch hy vọng' (de- + -sper-) so với prosperity."
 tags: ["etymology", "latin", "contrast"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-09T20:55:22+07:00"
 ---
 
 # despair

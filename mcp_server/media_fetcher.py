@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import urllib.error
 import urllib.parse
@@ -976,8 +977,173 @@ def _score_image_candidate(cand: dict[str, Any], target_tokens: list[str]) -> fl
     url_low = str(cand.get("url") or "").lower()
     if any(ext in url_low for ext in (".jpg", ".jpeg", ".webp")):
         score += 0.7
+    if str(cand.get("source") or "").lower() in ("pexels", "pixabay"):
+        score += 3.0
 
     return round(score, 2)
+
+
+def _media_keys_cache_file() -> Path:
+    return Path(__file__).resolve().parent.parent / ".cache" / "media_api_keys.json"
+
+
+def get_media_provider_keys() -> dict[str, str]:
+    """Load optional free stock API keys (Pexels / Pixabay) from env or gitignored `.cache/media_api_keys.json`."""
+    saved: dict[str, Any] = {}
+    cfg_file = _media_keys_cache_file()
+    if cfg_file.is_file():
+        try:
+            parsed = json.loads(cfg_file.read_text(encoding="utf-8"))
+            if isinstance(parsed, dict):
+                saved = parsed
+        except Exception:
+            pass
+
+    pexels_key = (os.environ.get("PEXELS_API_KEY") or str(saved.get("pexels_api_key") or "")).strip()
+    pixabay_key = (os.environ.get("PIXABAY_API_KEY") or str(saved.get("pixabay_api_key") or "")).strip()
+    return {
+        "pexels_api_key": pexels_key,
+        "pixabay_api_key": pixabay_key,
+    }
+
+
+def get_media_provider_status() -> dict[str, Any]:
+    """Return non-sensitive status of configured stock photo providers."""
+    keys = get_media_provider_keys()
+    has_pexels = bool(keys["pexels_api_key"])
+    has_pixabay = bool(keys["pixabay_api_key"])
+    active = []
+    if has_pexels:
+        active.append("pexels")
+    if has_pixabay:
+        active.append("pixabay")
+    active.extend(["openverse", "wikimedia"])
+    return {
+        "pexels_configured": has_pexels,
+        "pixabay_configured": has_pixabay,
+        "active_providers": active,
+    }
+
+
+def save_media_provider_keys(
+    pexels_api_key: str | None = None,
+    pixabay_api_key: str | None = None,
+) -> dict[str, Any]:
+    """Persist Pexels / Pixabay API keys locally in gitignored `.cache/media_api_keys.json`."""
+    current = get_media_provider_keys()
+    if pexels_api_key is not None:
+        current["pexels_api_key"] = str(pexels_api_key).strip()
+    if pixabay_api_key is not None:
+        current["pixabay_api_key"] = str(pixabay_api_key).strip()
+
+    cfg_file = _media_keys_cache_file()
+    cfg_file.parent.mkdir(parents=True, exist_ok=True)
+    cfg_file.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
+    return get_media_provider_status()
+
+
+def _search_pexels_candidates(query: str, api_key: str, per_query_limit: int = 6) -> list[dict[str, Any]]:
+    """Query Pexels HD Stock Photo API when a free API key is configured."""
+    if not api_key:
+        return []
+    candidates: list[dict[str, Any]] = []
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Authorization": api_key,
+        "Accept": "application/json",
+    }
+    url = f"https://api.pexels.com/v1/search?{urllib.parse.urlencode({'query': query, 'per_page': per_query_limit, 'orientation': 'landscape'})}"
+    try:
+        if _requests is not None:
+            resp = _requests.get(url, headers=headers, timeout=(4.0, 8.0))
+            data = resp.json() if resp.status_code == 200 else None
+        else:
+            req = urllib.request.Request(url, headers=headers, method="GET")
+            with urllib.request.urlopen(req, timeout=8.0) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="replace")) if resp.status == 200 else None
+    except Exception:
+        data = None
+
+    if not isinstance(data, dict):
+        return candidates
+
+    for item in data.get("photos") or []:
+        if not isinstance(item, dict):
+            continue
+        src = item.get("src") if isinstance(item.get("src"), dict) else {}
+        dl_url = str(src.get("large") or src.get("medium") or src.get("original") or "")
+        thumb = str(src.get("medium") or src.get("small") or dl_url)
+        if not dl_url:
+            continue
+        alt_text = _strip_html_tags(str(item.get("alt") or "")) or query
+        photographer = str(item.get("photographer") or "Pexels")
+        candidates.append(
+            {
+                "url": dl_url,
+                "thumb_url": thumb,
+                "original_url": str(src.get("original") or dl_url),
+                "source": "pexels",
+                "title": alt_text[:140],
+                "raw_title": alt_text,
+                "description": f"{alt_text} (Photo by {photographer})",
+                "categories": alt_text,
+                "license": "Pexels Free License",
+                "width": int(item.get("width") or 800),
+                "height": int(item.get("height") or 600),
+                "matched_query": query,
+            }
+        )
+    return candidates
+
+
+def _search_pixabay_candidates(query: str, api_key: str, per_query_limit: int = 6) -> list[dict[str, Any]]:
+    """Query Pixabay HD Stock Photo API when a free API key is configured."""
+    if not api_key:
+        return []
+    candidates: list[dict[str, Any]] = []
+    try:
+        data = _http_get_json(
+            "https://pixabay.com/api/",
+            params={
+                "key": api_key,
+                "q": query,
+                "image_type": "photo",
+                "orientation": "horizontal",
+                "safesearch": "true",
+                "per_page": max(3, per_query_limit),
+            },
+        )
+    except Exception:
+        data = None
+
+    if not isinstance(data, dict):
+        return candidates
+
+    for item in data.get("hits") or []:
+        if not isinstance(item, dict):
+            continue
+        dl_url = str(item.get("webformatURL") or item.get("largeImageURL") or "")
+        thumb = str(item.get("webformatURL") or item.get("previewURL") or dl_url)
+        if not dl_url:
+            continue
+        tags = _strip_html_tags(str(item.get("tags") or "")) or query
+        candidates.append(
+            {
+                "url": dl_url,
+                "thumb_url": thumb,
+                "original_url": str(item.get("largeImageURL") or dl_url),
+                "source": "pixabay",
+                "title": tags[:140],
+                "raw_title": tags,
+                "description": tags,
+                "categories": tags,
+                "license": "Pixabay Content License",
+                "width": int(item.get("webformatWidth") or item.get("imageWidth") or 640),
+                "height": int(item.get("webformatHeight") or item.get("imageHeight") or 480),
+                "matched_query": query,
+            }
+        )
+    return candidates
 
 
 def _search_wikimedia_candidates(query: str, per_query_limit: int = 8) -> list[dict[str, Any]]:
@@ -1147,6 +1313,8 @@ def search_open_image_candidates(
 
     progressive_queries = _build_progressive_queries(base_query)
     target_tokens = _extract_content_tokens(base_query)
+    provider_keys = get_media_provider_keys()
+    provider_status = get_media_provider_status()
 
     seen_urls: set[str] = set()
     seen_titles: set[str] = set()
@@ -1156,6 +1324,10 @@ def search_open_image_candidates(
     for sub_q in progressive_queries:
         queries_tried.append(sub_q)
         batch: list[dict[str, Any]] = []
+        if provider_keys["pexels_api_key"]:
+            batch.extend(_search_pexels_candidates(sub_q, provider_keys["pexels_api_key"], per_query_limit=max(6, limit)))
+        if provider_keys["pixabay_api_key"]:
+            batch.extend(_search_pixabay_candidates(sub_q, provider_keys["pixabay_api_key"], per_query_limit=max(6, limit)))
         batch.extend(_search_openverse_candidates(sub_q, per_query_limit=max(6, limit)))
         batch.extend(_search_wikimedia_candidates(sub_q, per_query_limit=max(8, limit)))
 
@@ -1189,6 +1361,9 @@ def search_open_image_candidates(
     return {
         "query": base_query,
         "queries_tried": queries_tried,
+        "active_providers": provider_status["active_providers"],
+        "pexels_configured": provider_status["pexels_configured"],
+        "pixabay_configured": provider_status["pixabay_configured"],
         "count": len(top_candidates),
         "candidates": top_candidates,
     }

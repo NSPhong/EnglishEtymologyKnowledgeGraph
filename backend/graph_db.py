@@ -1390,58 +1390,83 @@ class VaultGraphManager:
         with self._lock:
             return self._read_json_array_unlocked(self.vault_dir / "queue" / "pending_words.json")
 
-    def enqueue_word(self, term: str, note: str = "", source: str = "web") -> dict[str, Any]:
-        """Enqueue a missing word/phrase for AI Multi-Agent Etymology lookup."""
+    def enqueue_word(
+        self,
+        term: str,
+        note: str = "",
+        source: str = "web",
+        task_type: str = "create_node",
+        node_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Enqueue a missing word/phrase (`create_node`) or an existing node AI image redraw (`redraw_image`)."""
         clean_term = str(term or "").strip()
         if not clean_term:
             raise ValueError("term must not be empty")
+        norm_task = "redraw_image" if str(task_type or "").strip().lower() == "redraw_image" else "create_node"
 
         queue_path = self.vault_dir / "queue" / "pending_words.json"
         with self._lock:
             items = self._read_json_array_unlocked(queue_path)
-            # Reuse existing active queue entry for the same term to prevent duplicates
+            # Reuse existing active queue entry for the same term & task_type to prevent duplicates
             for existing in items:
+                existing_task = str(existing.get("task_type") or "create_node")
                 if (
                     str(existing.get("term") or "").strip().lower() == clean_term.lower()
+                    and existing_task == norm_task
                     and str(existing.get("status") or "") in ACTIVE_QUEUE_STATUSES
                 ):
                     if note:
                         existing["note"] = str(note).strip()
+                    if node_id:
+                        existing["node_id"] = str(node_id).strip()
                     existing["updated_at"] = now_iso()
                     self._write_json_array_unlocked(queue_path, items)
                     self._emit_event("queue_updated", {"item": existing, "items": items})
                     return existing
 
-            existing_node = self._resolve_node_row_unlocked(clean_term)
+            existing_node = self._resolve_node_row_unlocked(node_id or clean_term)
+            resolved_nid = str(node_id).strip() if node_id else (existing_node["id"] if existing_node else None)
             slug = re.sub(r"[^a-z0-9]+", "-", clean_term.lower()).strip("-") or "term"
+            prefix_tag = "q-img" if norm_task == "redraw_image" else "q"
             ts_ms = int(time.time() * 1000)
             ts_sec = ts_ms // 1000
-            new_id = f"q-{ts_sec}-{slug}"
+            new_id = f"{prefix_tag}-{ts_sec}-{slug}"
             existing_ids = {str(x.get("id")) for x in items}
             if new_id in existing_ids:
-                new_id = f"q-{ts_ms}-{slug}"
+                new_id = f"{prefix_tag}-{ts_ms}-{slug}"
 
             now = now_iso()
+            default_stage_msg = (
+                "Đang chờ AI Agent vẽ lại hình ảnh Neo Thị Giác"
+                if norm_task == "redraw_image"
+                else "Đang chờ AI Agent xử lý"
+            )
             item: dict[str, Any] = {
                 "id": new_id,
                 "term": clean_term,
+                "task_type": norm_task,
                 "note": str(note or "").strip(),
                 "source": str(source or "web").strip(),
                 "status": "queued",
                 "agent_name": "Pending",
-                "stage_message": "Đang chờ AI Agent xử lý",
-                "node_id": existing_node["id"] if existing_node else None,
+                "stage_message": default_stage_msg,
+                "node_id": resolved_nid,
                 "created_at": now,
                 "updated_at": now,
             }
             items.append(item)
             self._write_json_array_unlocked(queue_path, items)
 
+        act_msg = (
+            f"Đã đưa yêu cầu AI vẽ lại ảnh cho '{clean_term}' vào hàng đợi ({source})"
+            if norm_task == "redraw_image"
+            else f"Đã thêm '{clean_term}' vào hàng đợi ({source})"
+        )
         self.log_agent_activity(
             agent_name="Queue Manager",
             term=clean_term,
             status="queued",
-            message=f"Đã thêm '{clean_term}' vào hàng đợi ({source})",
+            message=act_msg,
         )
         self._emit_event("queue_updated", {"item": item, "items": items})
         return item

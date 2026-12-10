@@ -38,5 +38,117 @@
     "term": "component",
     "status": "completed",
     "message": "Hoàn tất lưu node word-component (component) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796822161240-6",
+    "timestamp": "2026-12-09T20:16:01+07:00",
+    "agent_name": "Queue Manager",
+    "term": "intangible",
+    "status": "queued",
+    "message": "Đã thêm 'intangible' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796822487502-7",
+    "timestamp": "2026-12-09T20:21:27+07:00",
+    "agent_name": "Queue Manager",
+    "term": "conveyor",
+    "status": "queued",
+    "message": "Đã thêm 'conveyor' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796822507398-8",
+    "timestamp": "2026-12-09T20:21:47+07:00",
+    "agent_name": "Queue Manager",
+    "term": "normal",
+    "status": "queued",
+    "message": "Đã thêm 'normal' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796822866197-9",
+    "timestamp": "2026-12-09T20:27:46+07:00",
+    "agent_name": "Queue Manager",
+    "term": "relationship",
+    "status": "queued",
+    "message": "Đã thêm 'relationship' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796822872934-10",
+    "timestamp": "2026-12-09T20:27:52+07:00",
+    "agent_name": "Queue Manager",
+    "term": "relate",
+    "status": "queued",
+    "message": "Đã thêm 'relate' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796822897230-11",
+    "timestamp": "2026-12-09T20:28:17+07:00",
+    "agent_name": "Queue Manager",
+    "term": "wipe",
+    "status": "queued",
+    "message": "Đã thêm 'wipe' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796822909901-12",
+    "timestamp": "2026-12-09T20:28:29+07:00",
+    "agent_name": "Queue Manager",
+    "term": "together",
+    "status": "queued",
+    "message": "Đã thêm 'together' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796823195256-13",
+    "timestamp": "2026-12-09T20:33:15+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "intangible",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-intangible (intangible) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796823195305-14",
+    "timestamp": "2026-12-09T20:33:15+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "conveyor",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-conveyor (conveyor) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796823195387-15",
+    "timestamp": "2026-12-09T20:33:15+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "normal",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-normal (normal) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796823195426-16",
+    "timestamp": "2026-12-09T20:33:15+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "relate",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-relate (relate) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796823195476-17",
+    "timestamp": "2026-12-09T20:33:15+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "wipe",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-wipe (wipe) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796823195517-18",
+    "timestamp": "2026-12-09T20:33:15+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "together",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-together (together) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796823205489-19",
+    "timestamp": "2026-12-09T20:33:25+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "relationship",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-relationship (relationship) vào Vault & Graph DB"
   }
 ]

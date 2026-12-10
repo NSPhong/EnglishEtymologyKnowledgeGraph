@@ -47,6 +47,13 @@ Call these tools via `call_mcp_tool` (`ServerName: "etymology-graph"` or `"etymo
 
 ## 3. Step-by-Step Multi-Agent Pipeline
 
+### Stage 0: Separate Image-Redraw Tasks (`task_type == "redraw_image"`) from New Word Tasks
+When `etymology_list_pending_queue` returns items where `task_type == "redraw_image"` (submitted via the Web App's **`✨ Đưa vào hàng đợi AI vẽ lại ảnh`** button inside `🖼️ Đổi ảnh`):
+1. Broadcast `status: "generating_ai_image"`, `agent_name: "Media Curator Subagent"`.
+2. Call `etymology_lookup_node` on `item.node_id` (or `item.term`) to read its existing etymology, `core_meaning`, and `formula` (preserving 100% of its existing meanings, steps, and manual edits!).
+3. Invoke `image-generator` subagent **once** with a vivid, clutter-free mnemonic brief incorporating the node's etymology and `item.note` (if provided).
+4. Copy the generated image to `vault/assets/images/<node_id>.<ext>` and call `etymology_upsert_node` updating `image` and `image_caption` (which automatically marks the `redraw_image` queue item `"completed"`).
+
 ### Stage 1: **Linguist Subagents** (`status = "analyzing_etymology"`)
 Partition queued terms into batches of **3–5 terms per Linguist Subagent** (`Role: "Linguist Subagent (Batch N)"`).
 

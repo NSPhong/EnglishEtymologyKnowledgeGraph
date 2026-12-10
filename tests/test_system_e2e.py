@@ -273,9 +273,20 @@ def test_rest_api_watcher_and_smart_delete() -> None:
                     break
             assert synced, "2-way File Watcher did not sync external .md edit into SQLite!"
 
-            # 4. Pending Queue & Agent Progress update
+            # 4. Pending Queue (`create_node` + `redraw_image` task_type) & Media Providers API
+            prov = sess.get(f"{base}/api/media/providers", timeout=5).json()
+            assert "active_providers" in prov and "wikimedia" in prov["active_providers"]
+
             q_item = sess.post(f"{base}/api/queue", json={"term": "resilient", "note": "Test queue"}, timeout=5).json()
-            assert q_item["term"] == "resilient"
+            assert q_item["term"] == "resilient" and q_item.get("task_type") == "create_node"
+
+            q_redraw = sess.post(
+                f"{base}/api/queue",
+                json={"term": "receive", "note": "Vẽ lại đôi tay nhận quà", "task_type": "redraw_image", "node_id": "word-receive"},
+                timeout=5,
+            ).json()
+            assert q_redraw["task_type"] == "redraw_image" and q_redraw["node_id"] == "word-receive"
+
             sess.patch(
                 f"{base}/api/queue/{q_item['id']}",
                 json={"status": "analyzing_etymology", "agent_name": "Linguist Subagent", "message": "Đang phân tích"},
@@ -283,6 +294,7 @@ def test_rest_api_watcher_and_smart_delete() -> None:
             )
             q_list = sess.get(f"{base}/api/queue", timeout=5).json()
             assert any(i["term"] == "resilient" and i["status"] == "analyzing_etymology" for i in q_list["items"])
+            assert any(i["id"] == q_redraw["id"] and i["task_type"] == "redraw_image" for i in q_list["items"])
 
             # 5. SMART DELETE with `cleanup_orphans=true`:
             # `root-sper` MUST be preserved (still shared with `prosperity`, `despair`, `prosper`),

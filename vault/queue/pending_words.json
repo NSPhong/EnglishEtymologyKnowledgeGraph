@@ -22,5 +22,89 @@
     "node_id": "word-component",
     "created_at": "2026-12-09T14:56:01+07:00",
     "updated_at": "2026-12-09T15:01:35+07:00"
+  },
+  {
+    "id": "q-1796822161-intangible",
+    "term": "intangible",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-intangible (intangible) vào Vault & Graph DB",
+    "node_id": "word-intangible",
+    "created_at": "2026-12-09T20:16:01+07:00",
+    "updated_at": "2026-12-09T20:33:15+07:00"
+  },
+  {
+    "id": "q-1796822487-conveyor",
+    "term": "conveyor",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-conveyor (conveyor) vào Vault & Graph DB",
+    "node_id": "word-conveyor",
+    "created_at": "2026-12-09T20:21:27+07:00",
+    "updated_at": "2026-12-09T20:33:15+07:00"
+  },
+  {
+    "id": "q-1796822507-normal",
+    "term": "normal",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-normal (normal) vào Vault & Graph DB",
+    "node_id": "word-normal",
+    "created_at": "2026-12-09T20:21:47+07:00",
+    "updated_at": "2026-12-09T20:33:15+07:00"
+  },
+  {
+    "id": "q-1796822866-relationship",
+    "term": "relationship",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-relationship (relationship) vào Vault & Graph DB",
+    "node_id": "word-relationship",
+    "created_at": "2026-12-09T20:27:46+07:00",
+    "updated_at": "2026-12-09T20:33:25+07:00"
+  },
+  {
+    "id": "q-1796822872-relate",
+    "term": "relate",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-relate (relate) vào Vault & Graph DB",
+    "node_id": "word-relate",
+    "created_at": "2026-12-09T20:27:52+07:00",
+    "updated_at": "2026-12-09T20:33:15+07:00"
+  },
+  {
+    "id": "q-1796822897-wipe",
+    "term": "wipe",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-wipe (wipe) vào Vault & Graph DB",
+    "node_id": "word-wipe",
+    "created_at": "2026-12-09T20:28:17+07:00",
+    "updated_at": "2026-12-09T20:33:15+07:00"
+  },
+  {
+    "id": "q-1796822909-together",
+    "term": "together",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-together (together) vào Vault & Graph DB",
+    "node_id": "word-together",
+    "created_at": "2026-12-09T20:28:29+07:00",
+    "updated_at": "2026-12-09T20:33:15+07:00"
   }
 ]

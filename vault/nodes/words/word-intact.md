@@ -18,7 +18,7 @@ related: ["[[word-contact|contact]]", "[[word-tangible|tangible]]", "[[idiom-out
 image: "assets/images/word-intact.jpg"
 image_caption: "Quả cầu pha lê trong suốt hoàn hảo không một vết nứt — khắc họa trạng thái 'chưa hề bị xâm phạm, nguyên vẹn 100%' của intact."
 tags: ["etymology", "latin", "seed-11", "integrity"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-09T20:57:55+07:00"
 ---
 
 # intact

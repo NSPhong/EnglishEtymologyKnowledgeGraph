@@ -18,7 +18,7 @@ related: ["[[word-intact|intact]]", "[[word-tangible|tangible]]"]
 image: "assets/images/idiom-out-of-touch.jpg"
 image_caption: "Khoảng cách tách rời vượt ngoài tầm chạm tay liên lạc — thành ngữ đối chiếu sinh động với nhóm từ tiếp xúc contact / -tact."
 tags: ["etymology", "idiom", "communication"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-09T21:11:37+07:00"
 ---
 
 # out of touch

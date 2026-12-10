@@ -1096,6 +1096,84 @@ function buildDefaultMediaQuery(node) {
   return rawTitle;
 }
 
+async function refreshMediaProviderPills() {
+  try {
+    const status = await api.getMediaProviders();
+    const pexPill = document.getElementById('pill-pexels');
+    const pixPill = document.getElementById('pill-pixabay');
+    if (pexPill) {
+      pexPill.classList.toggle('active', Boolean(status.pexels_configured));
+      pexPill.textContent = status.pexels_configured ? 'Pexels HD ✓' : 'Pexels HD';
+    }
+    if (pixPill) {
+      pixPill.classList.toggle('active', Boolean(status.pixabay_configured));
+      pixPill.textContent = status.pixabay_configured ? 'Pixabay HD ✓' : 'Pixabay HD';
+    }
+  } catch {
+    // Ignore transient check failure
+  }
+}
+
+async function handleSaveProviderKeys() {
+  const pexInput = document.getElementById('qm-pexels-key');
+  const pixInput = document.getElementById('qm-pixabay-key');
+  const payload = {};
+  if (pexInput && pexInput.value.trim()) payload.pexels_api_key = pexInput.value.trim();
+  if (pixInput && pixInput.value.trim()) payload.pixabay_api_key = pixInput.value.trim();
+
+  if (!Object.keys(payload).length) {
+    showToast('Vui lòng dán ít nhất 1 API Key (Pexels hoặc Pixabay) trước khi lưu.', 'warning');
+    return;
+  }
+
+  const btn = document.getElementById('btn-save-provider-keys');
+  if (btn) btn.disabled = true;
+  try {
+    await api.saveMediaProviders(payload);
+    if (pexInput) pexInput.value = '';
+    if (pixInput) pixInput.value = '';
+    document.getElementById('qm-api-keys-details')?.removeAttribute('open');
+    await refreshMediaProviderPills();
+    showToast('Đã lưu API Key Stock HD vào .cache cục bộ! Hãy bấm "Tìm 8 ảnh gợi ý" để trải nghiệm.', 'success');
+  } catch (err) {
+    showToast(`Không thể lưu API Key: ${err.message}`, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function handleQueueAiImageRedraw() {
+  if (!state.currentNode) return;
+  const node = state.currentNode;
+  const searchHint = (document.getElementById('qm-search-query')?.value || '').trim();
+  const captionHint = (document.getElementById('qm-caption')?.value || '').trim();
+  const hintParts = [];
+  if (searchHint && searchHint.toLowerCase() !== node.title.toLowerCase()) {
+    hintParts.push(`Ý tưởng thị giác: ${searchHint}`);
+  }
+  if (captionHint) {
+    hintParts.push(`Mô tả mong muốn: ${captionHint}`);
+  }
+  const note = hintParts.join(' | ') || `Vẽ mới tranh ẩn dụ trực quan cho ${node.type} "${node.title}"`;
+
+  const btn = document.getElementById('btn-queue-ai-redraw');
+  if (btn) btn.disabled = true;
+  try {
+    await api.enqueueWord(node.title, note, {
+      taskType: 'redraw_image',
+      nodeId: node.id,
+    });
+    closeModalById('media-modal');
+    showToast(`Đã đưa "${node.title}" vào hàng đợi chờ AI Agent vẽ lại hình minh họa!`, 'success');
+    await refreshQueueAndActivity();
+    toggleQueueDrawer(true);
+  } catch (err) {
+    showToast(`Không thể đưa vào hàng đợi AI vẽ lại: ${err.message}`, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 function openQuickMediaModal() {
   if (!state.currentNode) return;
   state.pendingQuickMediaDataUrl = '';
@@ -1110,6 +1188,8 @@ function openQuickMediaModal() {
   const defaultQ = buildDefaultMediaQuery(state.currentNode);
   document.getElementById('qm-search-query').value = defaultQ;
   document.getElementById('qm-caption').value = state.currentNode.image_caption || '';
+
+  refreshMediaProviderPills();
 
   const metaEl = document.getElementById('qm-selected-meta');
   if (metaEl) {
@@ -1532,12 +1612,14 @@ function renderQueueItems(items) {
     const isError = item.status === 'error';
     const targetNodeId = item.node_id || item.term;
 
+    const isRedrawTask = item.task_type === 'redraw_image';
     const card = document.createElement('div');
     card.className = 'queue-card';
     card.innerHTML = `
       <div class="queue-card-top">
         <span class="queue-term">${escapeHtml(item.term)}</span>
         <div class="queue-badges">
+          ${isRedrawTask ? '<span class="task-redraw-badge">🎨 Vẽ lại ảnh AI</span>' : ''}
           <span class="agent-badge">🤖 ${escapeHtml(item.agent_name || 'Pending')}</span>
           <span class="stage-badge" data-status="${escapeHtml(item.status)}">${escapeHtml(st.label)}</span>
         </div>
@@ -1996,6 +2078,12 @@ function bindDomEvents() {
   document
     .getElementById('btn-search-media-grid')
     ?.addEventListener('click', runQuickMediaCandidateSearch);
+  document
+    .getElementById('btn-save-provider-keys')
+    ?.addEventListener('click', handleSaveProviderKeys);
+  document
+    .getElementById('btn-queue-ai-redraw')
+    ?.addEventListener('click', handleQueueAiImageRedraw);
 
   document.getElementById('qm-search-query')?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {

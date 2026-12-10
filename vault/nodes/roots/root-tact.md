@@ -15,17 +15,17 @@ suffixes: []
 particles: []
 core_words: []
 related: []
-image: "assets/images/root-tact.jpg"
+image: "assets/images/root-tact.png"
 image_caption: "Đầu ngón tay chạm nhẹ tạo gợn sóng tiếp xúc — neo thị giác sắc nét cho gốc từ Latin tactus (-tact: chạm vào)."
 tags: ["root", "latin", "sensory"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-09T21:05:10+07:00"
 ---
 
 # -tact
 
 **Core Meaning:** Chạm vào, tiếp xúc, đụng đến (biến thể tang-) | **Origin:** Latin tangere (chạm) / tactus (đã chạm vào)
 
-![Đầu ngón tay chạm nhẹ tạo gợn sóng tiếp xúc — neo thị giác sắc nét cho gốc từ Latin tactus (-tact: chạm vào).](../../assets/images/root-tact.jpg)
+![Đầu ngón tay chạm nhẹ tạo gợn sóng tiếp xúc — neo thị giác sắc nét cho gốc từ Latin tactus (-tact: chạm vào).](../../assets/images/root-tact.png)
 *Đầu ngón tay chạm nhẹ tạo gợn sóng tiếp xúc — neo thị giác sắc nét cho gốc từ Latin tactus (-tact: chạm vào).*
 
 ## Logic Hình Thành Ngữ Nghĩa (Semantic Combination Logic)

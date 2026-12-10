@@ -525,20 +525,36 @@
 
         <div class="qm-picker-box">
           <div class="qm-picker-header">
-            <span>1. Tìm &amp; Chọn từ Lưới 8 Ảnh Open-License (Wikimedia Commons / Openverse)</span>
+            <span>1. Tìm &amp; Chọn từ Lưới 8 Ảnh Nguồn Mở &amp; Stock Nghệ Thuật</span>
+            <div id="qm-provider-badges" class="qm-provider-badges">
+              <span class="provider-pill active">Wikimedia ✓</span>
+              <span class="provider-pill active">Openverse ✓</span>
+              <span class="provider-pill" id="pill-pexels">Pexels HD</span>
+              <span class="provider-pill" id="pill-pixabay">Pixabay HD</span>
+            </div>
           </div>
+
+          <details id="qm-api-keys-details" class="qm-api-keys-details">
+            <summary>🔑 Kết nối Pexels / Pixabay API miễn phí (Tăng chất lượng ảnh Stock HD — lưu cục bộ an toàn)</summary>
+            <div class="qm-api-keys-grid">
+              <input type="password" id="qm-pexels-key" placeholder="Dán Pexels API Key (pexels.com/api)..." autocomplete="off" />
+              <input type="password" id="qm-pixabay-key" placeholder="Dán Pixabay API Key (pixabay.com/api/docs)..." autocomplete="off" />
+              <button type="button" id="btn-save-provider-keys" class="btn btn-secondary btn-sm">💾 Lưu Key</button>
+            </div>
+          </details>
+
           <div class="qm-search-bar-row">
             <input
               type="text"
               id="qm-search-query"
-              placeholder="Nhập 2–3 từ khóa vật thể tiếng Anh cụ thể (VD: golden wheat harvest, hands catching light)..."
+              placeholder="Nhập 2–3 từ khóa vật thể tiếng Anh cụ thể (VD: golden wheat harvest, hands receiving gift)..."
             />
             <button type="button" id="btn-search-media-grid" class="btn btn-secondary">
               🔍 Tìm 8 ảnh gợi ý
             </button>
           </div>
           <div id="qm-search-status" class="section-hint">
-            Gợi ý: Nên dùng 2–3 từ tiếng Anh mô tả vật thể/hành động cụ thể (hệ thống tự rút gọn từ khóa &amp; lọc bỏ cờ/biểu đồ lạc đề).
+            Gợi ý: Nên dùng 2–3 từ tiếng Anh mô tả vật thể/hành động cụ thể. Nếu ảnh nguồn mở chưa ưng ý, bấm nút <strong>✨ Đưa vào hàng đợi AI vẽ lại ảnh</strong> ở dưới!
           </div>
           <div id="qm-candidates-grid" class="media-candidates-grid hidden" role="listbox" aria-label="Lưới ảnh gợi ý"></div>
         </div>
@@ -555,9 +571,19 @@
           </label>
         </div>
 
-        <footer class="modal-footer">
-          <button type="button" class="btn btn-ghost" data-close-modal="media-modal">Đóng</button>
-          <button type="submit" id="btn-save-quick-media" class="btn btn-primary">🖼️ Lưu Ảnh Đã Chọn</button>
+        <footer class="modal-footer modal-footer-between">
+          <button
+            type="button"
+            id="btn-queue-ai-redraw"
+            class="btn btn-ai-redraw"
+            title="Đánh dấu Node này vào hàng đợi để AI Agent vẽ bức tranh ẩn dụ mới sát nghĩa (giữ nguyên toàn bộ nội dung chữ hiện có)"
+          >
+            ✨ Đưa vào hàng đợi AI vẽ lại ảnh
+          </button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" data-close-modal="media-modal">Đóng</button>
+            <button type="submit" id="btn-save-quick-media" class="btn btn-primary">🖼️ Lưu Ảnh Đã Chọn</button>
+          </div>
         </footer>
       </form>
     </div>

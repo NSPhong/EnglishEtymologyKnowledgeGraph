@@ -310,6 +310,17 @@ export const api = {
     return requestJson(`/api/media/search?${params.toString()}`);
   },
 
+  getMediaProviders() {
+    return requestJson('/api/media/providers');
+  },
+
+  saveMediaProviders(payload) {
+    return requestJson('/api/media/providers', {
+      method: 'POST',
+      body: JSON.stringify(payload || {}),
+    });
+  },
+
   deleteNode(nodeId, cleanupOrphans = false) {
     const encoded = encodeURIComponent(nodeId);
     const flag = cleanupOrphans ? 'true' : 'false';
@@ -326,10 +337,15 @@ export const api = {
     return requestJson('/api/queue');
   },
 
-  enqueueWord(term, note = '') {
+  enqueueWord(term, note = '', { taskType = 'create_node', nodeId = '' } = {}) {
     return requestJson('/api/queue', {
       method: 'POST',
-      body: JSON.stringify({ term: String(term || '').trim(), note: String(note || '').trim() }),
+      body: JSON.stringify({
+        term: String(term || '').trim(),
+        note: String(note || '').trim(),
+        task_type: taskType,
+        ...(nodeId ? { node_id: String(nodeId).trim() } : {}),
+      }),
     });
   },
 
