@@ -181,6 +181,31 @@
           </div>
         </header>
 
+        <!-- 1B. INLINE AI AGENT FEEDBACK / ERROR CORRECTION BAR -->
+        <section id="ai-feedback-section" class="ai-feedback-section glass-panel" aria-label="Phản hồi lỗi cho AI Agent">
+          <form id="ai-feedback-form" class="ai-feedback-bar">
+            <span class="ai-feedback-icon" title="Gửi phản hồi lỗi để AI Agent tự động đọc và sửa vào Hàng đợi">🛠️</span>
+            <select id="ai-feedback-category" class="ai-feedback-select" aria-label="Phân loại lỗi phản hồi">
+              <option value="general">Lỗi tổng quát</option>
+              <option value="semantics">Ngữ nghĩa / Ví dụ</option>
+              <option value="pronunciation">Phát âm / IPA</option>
+              <option value="links">Liên kết Graph</option>
+              <option value="visual">Hình ảnh / Mô tả</option>
+            </select>
+            <input
+              type="text"
+              id="ai-feedback-input"
+              class="ai-feedback-input"
+              placeholder="Phát hiện lỗi ngữ nghĩa, phát âm hay liên kết? Nhập phản hồi tại đây &amp; Enter để đưa vào Hàng đợi AI sửa..."
+              autocomplete="off"
+            />
+            <button type="submit" id="btn-submit-ai-feedback" class="btn btn-feedback-send btn-sm">
+              Gửi AI Sửa
+            </button>
+          </form>
+          <div id="ai-feedback-active-banner" class="ai-feedback-active-banner hidden"></div>
+        </section>
+
         <!-- 2. NODE VISUAL MEMORY ANCHOR CARD -->
         <section class="visual-anchor-section glass-panel">
           <div class="section-header-inline">

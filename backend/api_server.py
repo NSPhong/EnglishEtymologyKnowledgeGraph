@@ -620,12 +620,14 @@ class EtymologyRequestHandler(BaseHTTPRequestHandler):
                 source = str(body.get("source") or "web")
                 task_type = str(body.get("task_type") or "create_node")
                 node_id = str(body.get("node_id") or "").strip() or None
+                feedback_category = str(body.get("feedback_category") or "").strip()
                 item = manager.enqueue_word(
                     term=term,
                     note=note,
                     source=source,
                     task_type=task_type,
                     node_id=node_id,
+                    feedback_category=feedback_category,
                 )
                 self._send_json(item, status=HTTPStatus.OK)
                 return

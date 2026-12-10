@@ -287,6 +287,33 @@ def test_rest_api_watcher_and_smart_delete() -> None:
             ).json()
             assert q_redraw["task_type"] == "redraw_image" and q_redraw["node_id"] == "word-receive"
 
+            # Verify inline AI Feedback Bar `fix_node` submission + multi-note concatenation on same node
+            q_fix1 = sess.post(
+                f"{base}/api/queue",
+                json={
+                    "term": "prosperity",
+                    "note": "[Phát âm / IPA] Kiểm tra lại trọng âm IPA UK",
+                    "task_type": "fix_node",
+                    "node_id": "word-prosperity",
+                    "feedback_category": "pronunciation",
+                },
+                timeout=5,
+            ).json()
+            assert q_fix1["task_type"] == "fix_node" and q_fix1["feedback_category"] == "pronunciation"
+
+            q_fix2 = sess.post(
+                f"{base}/api/queue",
+                json={
+                    "term": "prosperity",
+                    "note": "[Ngữ nghĩa / Ví dụ] Bổ sung thêm sắc thái phồn vinh văn hóa",
+                    "task_type": "fix_node",
+                    "node_id": "word-prosperity",
+                    "feedback_category": "general",
+                },
+                timeout=5,
+            ).json()
+            assert q_fix2["id"] == q_fix1["id"] and " | " in q_fix2["note"], f"Expected merged fix_node notes: {q_fix2}"
+
             sess.patch(
                 f"{base}/api/queue/{q_item['id']}",
                 json={"status": "analyzing_etymology", "agent_name": "Linguist Subagent", "message": "Đang phân tích"},

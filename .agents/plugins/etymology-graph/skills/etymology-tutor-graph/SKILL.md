@@ -47,7 +47,33 @@ Call these tools via `call_mcp_tool` (`ServerName: "etymology-graph"` or `"etymo
 
 ## 3. Step-by-Step Multi-Agent Pipeline
 
-### Stage 0: Separate Image-Redraw Tasks (`task_type == "redraw_image"`) from New Word Tasks
+When `etymology_list_pending_queue({"status_filter": "pending"})` runs, inspect `summary_by_task_type` and route each pending item by its `task_type`:
+- **`task_type == "fix_node"`** -> Execute **Stage 0A (User Feedback & General Error Resolution)**
+- **`task_type == "redraw_image"`** -> Execute **Stage 0B (Targeted AI Image Redraw)**
+- **`task_type == "create_node"` (or omitted)** -> Execute **Stages 1–3 (New Term Creation)**
+
+### Stage 0A: Resolve User Feedback & General Error Reports (`task_type == "fix_node"`)
+Each `fix_node` item comes from the Web App's inline **AI Feedback Bar** (`🛠️ Gửi AI Sửa`) and contains `term`, `node_id`, `feedback_category` (`general | semantics | pronunciation | links | visual`), and `note` (the user's free-text critique, potentially combining multiple remarks separated by ` | `):
+
+1. Broadcast `status: "analyzing_etymology"`, `agent_name: "Feedback Repair Agent"`, `message: "Đang đọc phản hồi người dùng & kiểm tra node + mạng liên kết..."`.
+2. Call `etymology_lookup_node` on `item.node_id` (or `item.term`) with **`include_subgraph: true, depth: 2`** so you see the exact current fields AND all connected morphemes/siblings.
+3. Diagnose every point in `item.note` and apply targeted, surgical fixes while **preserving all uncriticized fields**:
+   - **Semantics / Meanings / Examples (`semantics` or mentioned in `note`)**:
+     - Correct `core_meaning`, `origin`, `formula`, 3-step `semantic_steps`, `meanings_vi`, or `examples` strictly following the user's feedback and Section 0's domain-neutral Oxford/Cambridge standard.
+   - **Pronunciation / IPA / Audio (`pronunciation` or mentioned in `note`)**:
+     - Verify canonical UK & US IPA (`/UK/` vs `/US/`).
+     - Pass updated `ipa_uk` / `ipa_us` and `force_refresh_audio: true` (or `clear_fields: ["audio_uk", "audio_us"]` if removing corrupt audio) to `etymology_upsert_node`.
+   - **Graph Links / Morpheme Breakdown (`links` or mentioned in `note`)**:
+     - If a missing `prefix`, `root`, `suffix`, `particle`, or `core_word` should be linked: check `etymology_lookup_node` first, create that constituent morpheme node (with its own visual anchor) if missing, then update the target node's `prefixes` / `roots` / `suffixes` / `particles` / `core_words` / `related` lists and `formula` `[[wikilinks]]`.
+     - If an erroneous link was reported: remove it (pass explicit updated list or `clear_fields: ["related"]`), then call `etymology_audit_orphans(delete_orphans=False)` to check if removing the wrong link left a bogus zero-degree morpheme behind (and clean up bogus morphemes if appropriate).
+   - **Visual Anchor / Caption (`visual` or mentioned in `note`)**:
+     - Re-fetch open photo (with 1-shot `read_file` check) or invoke `image-generator` once to draw a new mnemonic illustration matching the user's feedback, save to `vault/assets/images/<node_id>.<ext>`, and update `image` + `image_caption`.
+   - **General / Systemic Cross-Node Feedback (`general` pattern)**:
+     - Carefully check whether `item.note` describes a **broader/systemic rule** beyond a single node (e.g., *"Gốc -sta- đang giải thích thiếu nét nghĩa trụ vững ở các từ liên quan"*, *"Các câu ví dụ nhóm này vẫn bị nhiễm thuật ngữ kỹ thuật"*, *"Hậu tố -cle cần ghi rõ biến thể -acle"*).
+     - When `item.note` applies across connected nodes, inspect the relevant morpheme/sibling nodes from `subgraph` (or `etymology_lookup_node`) and call `etymology_upsert_node` on **all affected nodes** so the entire cluster stays consistent!
+4. Call `etymology_upsert_node` on the target `node_id` (`auto_fetch_media: false` unless media refresh is needed), which automatically marks the `fix_node` queue item `"completed"` and logs completion to `agent_activity.json`.
+
+### Stage 0B: Targeted Image-Redraw Tasks (`task_type == "redraw_image"`)
 When `etymology_list_pending_queue` returns items where `task_type == "redraw_image"` (submitted via the Web App's **`✨ Đưa vào hàng đợi AI vẽ lại ảnh`** button inside `🖼️ Đổi ảnh`):
 1. Broadcast `status: "generating_ai_image"`, `agent_name: "Media Curator Subagent"`.
 2. Call `etymology_lookup_node` on `item.node_id` (or `item.term`) to read its existing etymology, `core_meaning`, and `formula` (preserving 100% of its existing meanings, steps, and manual edits!).

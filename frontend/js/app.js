@@ -220,6 +220,7 @@ async function navigateToNode(nodeIdOrTitle, { updateHash = true, preserveGraphP
     }
 
     renderNodeDetailCard(payload.node, state.currentComponents, state.currentSubgraph);
+    renderActiveFeedbackBannerForCurrentNode();
     await refreshGraphCanvas({ preservePositions: preserveGraphPositions });
     return true;
   } catch (err) {
@@ -1575,6 +1576,86 @@ async function enqueueTermAndNotify(rawTerms, note = '', { openDrawer = false } 
   }
 }
 
+const FEEDBACK_CATEGORY_LABELS = {
+  general: 'Tổng quát',
+  semantics: 'Ngữ nghĩa / Ví dụ',
+  pronunciation: 'Phát âm / IPA',
+  links: 'Liên kết Graph',
+  visual: 'Hình ảnh / Mô tả',
+};
+
+function renderActiveFeedbackBannerForCurrentNode() {
+  const banner = document.getElementById('ai-feedback-active-banner');
+  if (!banner) return;
+  if (!state.currentNode) {
+    banner.classList.add('hidden');
+    banner.innerHTML = '';
+    return;
+  }
+
+  const curId = state.currentNode.id;
+  const curTitleLow = String(state.currentNode.title || '').trim().toLowerCase();
+  const activeFix = (state.queueItems || []).find(
+    (item) =>
+      item.task_type === 'fix_node' &&
+      item.status !== 'completed' &&
+      (item.node_id === curId || String(item.term || '').trim().toLowerCase() === curTitleLow)
+  );
+
+  if (!activeFix) {
+    banner.classList.add('hidden');
+    banner.innerHTML = '';
+    return;
+  }
+
+  const catLabel = FEEDBACK_CATEGORY_LABELS[activeFix.feedback_category] || 'Tổng quát';
+  banner.classList.remove('hidden');
+  banner.innerHTML = `
+    <span>⏳ <strong>Đã đưa vào Hàng đợi AI sửa (${escapeHtml(catLabel)}):</strong> ${escapeHtml(activeFix.note || '')}</span>
+    <button type="button" class="btn btn-ghost btn-xs" id="btn-view-feedback-in-queue">Xem Hàng đợi</button>
+  `;
+  banner.querySelector('#btn-view-feedback-in-queue')?.addEventListener('click', () => {
+    toggleQueueDrawer(true);
+  });
+}
+
+async function handleSubmitAiFeedback(evt) {
+  evt.preventDefault();
+  if (!state.currentNode) return;
+
+  const inputEl = document.getElementById('ai-feedback-input');
+  const catEl = document.getElementById('ai-feedback-category');
+  const btn = document.getElementById('btn-submit-ai-feedback');
+
+  const feedbackText = (inputEl?.value || '').trim();
+  if (!feedbackText) {
+    showToast('Vui lòng nhập nội dung lỗi hoặc góp ý cần AI Agent sửa.', 'warning');
+    inputEl?.focus();
+    return;
+  }
+
+  const category = (catEl?.value || 'general').trim();
+  const catLabel = FEEDBACK_CATEGORY_LABELS[category] || 'Tổng quát';
+  const formattedNote = `[${catLabel}] ${feedbackText}`;
+
+  if (btn) btn.disabled = true;
+  try {
+    await api.enqueueWord(state.currentNode.title, formattedNote, {
+      taskType: 'fix_node',
+      nodeId: state.currentNode.id,
+      feedbackCategory: category,
+    });
+    if (inputEl) inputEl.value = '';
+    await refreshQueueAndActivity();
+    renderActiveFeedbackBannerForCurrentNode();
+    showToast(`Đã đưa phản hồi sửa lỗi cho "${state.currentNode.title}" vào Hàng đợi AI!`, 'success');
+  } catch (err) {
+    showToast(`Không thể gửi phản hồi: ${err.message}`, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 async function refreshQueueAndActivity() {
   try {
     const res = await api.getQueue();
@@ -1588,6 +1669,7 @@ async function refreshQueueAndActivity() {
 
     renderQueueItems(state.queueItems);
     renderAgentActivity(state.agentActivity);
+    renderActiveFeedbackBannerForCurrentNode();
   } catch {
     // Quiet fail on background refresh
   }
@@ -1613,6 +1695,7 @@ function renderQueueItems(items) {
     const targetNodeId = item.node_id || item.term;
 
     const isRedrawTask = item.task_type === 'redraw_image';
+    const isFixTask = item.task_type === 'fix_node';
     const card = document.createElement('div');
     card.className = 'queue-card';
     card.innerHTML = `
@@ -1620,6 +1703,7 @@ function renderQueueItems(items) {
         <span class="queue-term">${escapeHtml(item.term)}</span>
         <div class="queue-badges">
           ${isRedrawTask ? '<span class="task-redraw-badge">🎨 Vẽ lại ảnh AI</span>' : ''}
+          ${isFixTask ? '<span class="task-fix-badge">🛠️ Sửa theo Phản hồi</span>' : ''}
           <span class="agent-badge">🤖 ${escapeHtml(item.agent_name || 'Pending')}</span>
           <span class="stage-badge" data-status="${escapeHtml(item.status)}">${escapeHtml(st.label)}</span>
         </div>
@@ -2013,6 +2097,7 @@ function bindDomEvents() {
   document.getElementById('queue-drawer-backdrop')?.addEventListener('click', () => toggleQueueDrawer(false));
   document.getElementById('btn-refresh-queue')?.addEventListener('click', refreshQueueAndActivity);
 
+  document.getElementById('ai-feedback-form')?.addEventListener('submit', handleSubmitAiFeedback);
   document.getElementById('queue-add-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const termsEl = document.getElementById('queue-terms-input');

@@ -337,7 +337,11 @@ export const api = {
     return requestJson('/api/queue');
   },
 
-  enqueueWord(term, note = '', { taskType = 'create_node', nodeId = '' } = {}) {
+  enqueueWord(
+    term,
+    note = '',
+    { taskType = 'create_node', nodeId = '', feedbackCategory = '' } = {}
+  ) {
     return requestJson('/api/queue', {
       method: 'POST',
       body: JSON.stringify({
@@ -345,6 +349,7 @@ export const api = {
         note: String(note || '').trim(),
         task_type: taskType,
         ...(nodeId ? { node_id: String(nodeId).trim() } : {}),
+        ...(feedbackCategory ? { feedback_category: String(feedbackCategory).trim() } : {}),
       }),
     });
   },

@@ -300,6 +300,16 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                         "directly to 'ai_illustration' (skipping noisy stock searches)."
                     ),
                 },
+                "force_refresh_audio": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Re-download UK/US pronunciation audio and refresh missing IPA even if audio paths already exist (useful for pronunciation feedback fixes).",
+                },
+                "clear_fields": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional list of field names (e.g. ['audio_uk', 'related']) to explicitly clear/reset to empty when resolving user feedback.",
+                },
             },
             "required": ["type", "title", "core_meaning"],
         },
@@ -392,8 +402,9 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "etymology_list_pending_queue",
         "description": (
-            "List words and phrases queued in `vault/queue/pending_words.json` (submitted from the "
-            "Web App or CLI) along with recent Multi-Agent activity logs."
+            "List words, image redraw requests (`task_type='redraw_image'`), and user error/feedback "
+            "reports (`task_type='fix_node'`) queued in `vault/queue/pending_words.json` along with "
+            "recent Multi-Agent activity logs."
         ),
         "inputSchema": {
             "type": "object",
@@ -401,7 +412,12 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "status_filter": {
                     "type": "string",
                     "description": "Filter by status ('queued', 'pending' for all non-completed, 'completed', 'error', or omit for all).",
-                }
+                },
+                "task_type_filter": {
+                    "type": "string",
+                    "enum": ["all", "create_node", "fix_node", "redraw_image"],
+                    "description": "Optional filter by task_type ('fix_node' for user feedback corrections, 'redraw_image' for AI redraws, 'create_node' for new terms).",
+                },
             },
         },
     },
@@ -583,14 +599,22 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
         "tags": _pick_list("tags") or ["etymology"],
     }
 
+    clear_fields = {str(f).strip() for f in (args.get("clear_fields") or []) if str(f).strip()}
+    for cf in clear_fields:
+        if cf in ("prefixes", "roots", "suffixes", "particles", "core_words", "related", "pos", "semantic_steps", "meanings_vi", "examples", "tags"):
+            node_data[cf] = []
+        elif cf in ("origin", "ipa_uk", "ipa_us", "audio_uk", "audio_us", "image", "image_caption", "formula"):
+            node_data[cf] = ""
+
     auto_fetch_media = bool(args.get("auto_fetch_media", True))
+    force_refresh_audio = bool(args.get("force_refresh_audio", False))
     media_search_query = str(args.get("media_search_query") or "").strip()
     visual_mode = str(args.get("visual_mode") or "auto").strip().lower()
     needs_ai_image_fallback = False
     image_source = "existing" if node_data["image"] else "none"
 
-    if auto_fetch_media:
-        if not node_data["image"]:
+    if auto_fetch_media or force_refresh_audio:
+        if auto_fetch_media and not node_data["image"]:
             img_res = fetch_open_image(
                 vault_dir=vault_dir,
                 node_id=node_id,
@@ -609,7 +633,7 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
             needs_ai_image_fallback = bool(img_res.get("needs_ai_image_fallback", False))
 
         if node_type not in ABSTRACT_MORPHEME_TYPES and node_type != "root":
-            if not node_data["audio_uk"] and not node_data["audio_us"]:
+            if force_refresh_audio or (not node_data["audio_uk"] and not node_data["audio_us"]):
                 aud_res = fetch_pronunciation_audio(
                     vault_dir=vault_dir,
                     node_id=node_id,
@@ -619,9 +643,9 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
                     node_data["audio_uk"] = aud_res["audio_uk"]
                 if aud_res.get("audio_us"):
                     node_data["audio_us"] = aud_res["audio_us"]
-                if not node_data["ipa_uk"] and aud_res.get("ipa_uk"):
+                if (force_refresh_audio or not node_data["ipa_uk"]) and aud_res.get("ipa_uk"):
                     node_data["ipa_uk"] = aud_res["ipa_uk"]
-                if not node_data["ipa_us"] and aud_res.get("ipa_us"):
+                if (force_refresh_audio or not node_data["ipa_us"]) and aud_res.get("ipa_us"):
                     node_data["ipa_us"] = aud_res["ipa_us"]
 
     saved_node = mgr.upsert_node(node_data)
@@ -638,7 +662,13 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
             q_nid = str(q_item.get("node_id") or "").strip()
             if (q_term == title_norm or q_nid == node_id) and q_item.get("status") != "completed":
                 q_id = str(q_item.get("id") or q_item.get("term") or title)
-                msg = f"Hoàn tất lưu node {node_id} ({title}) vào Vault & Graph DB"
+                q_task = str(q_item.get("task_type") or "create_node")
+                if q_task == "fix_node":
+                    msg = f"Đã xử lý phản hồi sửa lỗi & cập nhật node {node_id} ({title})"
+                elif q_task == "redraw_image":
+                    msg = f"Đã vẽ lại & cập nhật hình ảnh cho node {node_id} ({title})"
+                else:
+                    msg = f"Hoàn tất lưu node {node_id} ({title}) vào Vault & Graph DB"
                 mgr.update_queue_status(
                     q_id,
                     status="completed",
@@ -776,6 +806,7 @@ def _tool_fetch_open_media(args: dict[str, Any]) -> dict[str, Any]:
 def _tool_list_pending_queue(args: dict[str, Any]) -> dict[str, Any]:
     mgr = get_manager()
     status_filter = args.get("status_filter")
+    task_type_filter = str(args.get("task_type_filter") or "").strip().lower()
     items = mgr.list_queue() or []
 
     if status_filter:
@@ -785,6 +816,19 @@ def _tool_list_pending_queue(args: dict[str, Any]) -> dict[str, Any]:
         elif sf != "all":
             items = [it for it in items if isinstance(it, dict) and it.get("status") == sf]
 
+    if task_type_filter and task_type_filter != "all":
+        items = [
+            it
+            for it in items
+            if isinstance(it, dict) and str(it.get("task_type") or "create_node") == task_type_filter
+        ]
+
+    summary_by_task_type: dict[str, int] = {"create_node": 0, "fix_node": 0, "redraw_image": 0}
+    for it in items:
+        if isinstance(it, dict):
+            tt = str(it.get("task_type") or "create_node")
+            summary_by_task_type[tt] = summary_by_task_type.get(tt, 0) + 1
+
     activity = []
     try:
         activity = mgr.get_agent_activity(20) or []
@@ -793,6 +837,7 @@ def _tool_list_pending_queue(args: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "count": len(items),
+        "summary_by_task_type": summary_by_task_type,
         "items": items,
         "recent_activity": activity,
     }

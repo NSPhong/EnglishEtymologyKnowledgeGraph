@@ -40,4 +40,8 @@ When looking up, adding, updating, deleting, or batch-processing English words, 
 
 6. **Dual-Layer Live Progress Monitoring**:
    - Broadcast pipeline transitions (`analyzing_etymology` -> `fetching_open_media` -> `generating_ai_image` -> `linking_graph` -> `completed`) via `etymology_update_agent_progress`.
-   - For multi-word requests or pending queue processing, read and follow the `etymology-tutor-graph` skill.
+   - For multi-word requests, user feedback error resolution (`task_type == "fix_node"`), or pending queue processing, read and follow the `etymology-tutor-graph` skill.
+
+7. **User Feedback & General Error Resolution (`task_type == "fix_node"`)**:
+   - Users can submit error feedback directly from the Web App's inline **AI Feedback Bar** (`🛠️ Gửi AI Sửa`), which queues an item in `vault/queue/pending_words.json` with `task_type: "fix_node"`, `feedback_category` (`general | semantics | pronunciation | links | visual`), and `note` containing the user's natural-language instructions.
+   - When resolving `fix_node` items, ALWAYS inspect the existing node + its 2-hop neighborhood first via `etymology_lookup_node(include_subgraph=True)`, fix every issue described in `note` (meanings/examples, UK/US IPA & audio via `force_refresh_audio=True` or `clear_fields`, missing/erroneous morpheme or `related` links + `etymology_audit_orphans`, or image/caption), and if the user's feedback points out a broader/systemic rule affecting sibling nodes in the subgraph, apply the correction consistently across those affected nodes too.

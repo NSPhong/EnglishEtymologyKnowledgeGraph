@@ -1,12 +1,12 @@
 {
   "name": "etymology-graph",
   "displayName": "Etymology Knowledge Graph",
-  "version": "1.0.0",
-  "description": "Graph-native English Etymology & Vocabulary Vault with Multi-Agent CRUD, Open/AI Mnemonic Media, and SQLite FTS5 sync.",
+  "version": "1.1.0",
+  "description": "Graph-native English Etymology & Vocabulary Vault with Multi-Agent CRUD, User Feedback Error Resolution, Open/AI Mnemonic Media, and SQLite FTS5 sync.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Phân tích từ nguyên và thêm các từ đang chờ trong pending_words.json vào Etymology Graph",
-    "Tra cứu gốc từ và thêm từ 'resilient' kèm hình ảnh gợi nhớ & âm thanh UK/US vào Vault",
-    "Kiểm tra các node tiền tố/gốc từ mồ côi (orphan morphemes) và đồng bộ lại Graph Database"
+    "Xử lý toàn bộ từ mới, yêu cầu vẽ lại ảnh và phản hồi sửa lỗi trong pending_words.json",
+    "Đọc các phản hồi sửa lỗi (fix_node) của tôi trong hàng đợi và hiệu chỉnh ngữ nghĩa, IPA, liên kết",
+    "Tra cứu gốc từ và thêm từ 'resilient' kèm hình ảnh gợi nhớ & âm thanh UK/US vào Vault"
   ]
 }
