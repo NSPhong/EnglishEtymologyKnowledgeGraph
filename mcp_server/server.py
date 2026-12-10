@@ -629,12 +629,29 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
     except Exception as exc:
         _log_stderr(f"Pending queue auto-complete check warning: {exc}")
 
+    final_rel_img = str(saved_node.get("image") or node_data["image"] or "").strip()
+    abs_downloaded_img = (
+        str((vault_dir / final_rel_img).resolve())
+        if final_rel_img and not final_rel_img.startswith(("http://", "https://", "data:"))
+        else ""
+    )
+    requires_1shot_review = image_source in ("wikimedia", "openverse", "pexels", "pixabay")
+
     return {
         "status": "upserted",
         "node_id": saved_node.get("id", node_id),
         "file_path": saved_node.get("file_path", ""),
-        "image": saved_node.get("image", node_data["image"]),
+        "image": final_rel_img,
         "image_source": image_source,
+        "vault_absolute_image_path": abs_downloaded_img,
+        "visual_verification_required": requires_1shot_review,
+        "bounded_1shot_review_instruction": (
+            "Call read_file AT MOST ONCE on vault_absolute_image_path to verify visual clarity & relevance. "
+            "If crisp and matching, update image_caption to describe this exact image; if blurry/off-topic, "
+            "DO NOT retry open-media search (0 retries) — invoke image-generator ONCE and save to vault_absolute_ai_image_path."
+            if requires_1shot_review
+            else ""
+        ),
         "needs_ai_image_fallback": needs_ai_image_fallback,
         "target_ai_image_path": f"assets/images/{node_id}.png",
         "vault_absolute_ai_image_path": str((vault_dir / "assets" / "images" / f"{node_id}.png").resolve()),
@@ -695,6 +712,27 @@ def _tool_fetch_open_media(args: dict[str, Any]) -> dict[str, Any]:
         fetch_audio=fetch_audio,
         prefer_photo=prefer_photo,
         create_placeholder=False,
+    )
+    rel_img = str(media.get("image_path") or "").strip()
+    abs_img = (
+        str((vault_dir / rel_img).resolve())
+        if rel_img and not rel_img.startswith(("http://", "https://", "data:"))
+        else ""
+    )
+    requires_1shot_review = str(media.get("image_source") or "") in (
+        "wikimedia",
+        "openverse",
+        "pexels",
+        "pixabay",
+    )
+    media["vault_absolute_image_path"] = abs_img
+    media["visual_verification_required"] = requires_1shot_review
+    media["bounded_1shot_review_instruction"] = (
+        "Call read_file AT MOST ONCE on vault_absolute_image_path BEFORE writing image_caption. "
+        "Pass -> write image_caption matching this exact photo. "
+        "Fail (blurry/cluttered/off-topic) -> STOP open search immediately (0 retries) and invoke image-generator ONCE."
+        if requires_1shot_review
+        else ""
     )
     media["vault_absolute_ai_image_path"] = str(
         (vault_dir / "assets" / "images" / f"{node_id}.png").resolve()

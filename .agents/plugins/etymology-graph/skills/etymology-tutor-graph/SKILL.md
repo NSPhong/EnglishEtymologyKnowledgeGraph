@@ -72,9 +72,18 @@ Each **Linguist Subagent** MUST:
      - `media_search_query`: **2–3 concrete photographable English words** (e.g. `"track hurdle runner"` for `obstacle`)
      - `image_caption`: 1 vivid Vietnamese sentence connecting the visual anchor to the word's core meaning
 
-### Stage 2: **Media Curator Subagent** (`status = "fetching_open_media"` / `"generating_ai_image"`)
-1. Call `etymology_fetch_open_media` for each new constituent morpheme and target word/phrase using the short 2–3 word `media_search_query`.
-2. Whenever `etymology_fetch_open_media` returns `"needs_ai_image_fallback": true`, invoke `image-generator` subagent with a clean visual metaphor brief (no embedded text), copy the generated image into `vault/assets/images/<node_id>.<ext>`, and set `image`.
+### Stage 2: **Media Curator Subagent — Bounded 1-Shot Visual Inspection (Zero-Loop Protocol)** (`status = "fetching_open_media"` / `"generating_ai_image"`)
+Never finalize `image_caption` blindly before inspecting downloaded open-source photos, and **NEVER loop/retry open searches**:
+
+1. Call `etymology_fetch_open_media` for each new constituent morpheme and target word/phrase using a short 2–3 word concrete `media_search_query` (`max_open_attempts = 1`).
+2. **Case A — `spatial_svg` (`prefix`, `suffix`, `particle`)**: No `read_file` check needed; keep the spatial metaphor `image_caption`.
+3. **Case B — Open Photo Downloaded (`visual_verification_required == true`)**:
+   - Call `read_file` on `vault_absolute_image_path` **AT MOST ONCE** (~260 tokens):
+     - **PASS (crisp, clear mnemonic anchor):** Write/refine `image_caption` so it describes **the actual scene in that exact downloaded photo** and ties it to the node's core meaning.
+     - **FAIL (blurry, text-heavy, literal hardware/event noise, or poor mnemonic quality):** **STOP open-media search immediately (`0 retries` — strictly prevents infinite loops!)** and proceed directly to Case C (`image-generator`).
+4. **Case C — AI Illustration (`needs_ai_image_fallback == true` or Case B failed 1-shot review)**:
+   - Broadcast `status: "generating_ai_image"` (if queue tracking active).
+   - Invoke `image-generator` subagent **once** with a vivid, clutter-free mnemonic illustration brief (no embedded text), copy the generated `.jpg`/`.png` file into `vault/assets/images/<node_id>.<ext>`, set `image: "assets/images/<node_id>.<ext>"`, and write `image_caption` matching that illustration.
 
 ### Stage 3: **Graph Linker Subagent** (`status = "linking_graph"` -> `"completed"`)
 1. Upsert constituent `prefix`, `root`, `suffix`, `particle`, and `core_words` nodes **first** via `etymology_upsert_node`.

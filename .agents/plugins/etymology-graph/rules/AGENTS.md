@@ -29,11 +29,14 @@ When looking up, adding, updating, deleting, or batch-processing English words, 
    7. **Natural Universal English Examples** (`examples`, 2–3 realistic domain-neutral sentences with the target term **bolded**)
    8. **Visual Mnemonic Anchor** (`image` + `image_caption` in Vietnamese explaining *why* the image anchors the core meaning)
 
-5. **Mandatory Local Image + Progressive Open-Media Strategy**:
-   - Every node **MUST** have a local image under `vault/assets/images/` and a concise `image_caption`.
-   - Call `etymology_fetch_open_media` using a **short 2–3 word concrete photographable English noun/action query** (never pass raw hyphenated bound morphemes like `-ceive` as photo queries).
-   - Abstract `prefix`, `suffix`, and `particle` nodes automatically get a high-contrast spatial-metaphor SVG diagram (`spatial_svg`).
-   - Whenever `etymology_fetch_open_media` returns `"needs_ai_image_fallback": true`, invoke the `image-generator` subagent to generate a clean mnemonic illustration, save it to `vault/assets/images/<node_id>.png`, and update `image`.
+5. **Mandatory Local Image + Bounded 1-Shot Visual Inspection (Zero-Loop Guarantee)**:
+   - Every node **MUST** have a local image under `vault/assets/images/` and a `image_caption` that **100% matches the actual saved image**.
+   - **NEVER write a blind `image_caption` before seeing an open-source photo!** Follow the strict **1-Shot Anti-Loop Protocol** (`max_open_attempts = 1`, `max_retries = 0`):
+     1. Call `etymology_fetch_open_media` using a **short 2–3 word concrete photographable English noun/action query** (never pass raw hyphenated bound morphemes like `-ceive` as photo queries; `prefix`/`suffix`/`particle` automatically get `spatial_svg`).
+     2. If `visual_verification_required == true` (open photo downloaded to `vault_absolute_image_path`), call `read_file` on `vault_absolute_image_path` **EXACTLY ONCE**:
+        - **If clear, vivid, and visually anchors the meaning:** Write `image_caption` describing **that exact image** and linking it to the etymology.
+        - **If blurry, cluttered, literal equipment/event noise, or off-topic:** **DO NOT retry open-media search (0 retries — prevents infinite loops!)**. Immediately invoke `image-generator` subagent **once** to draw a clean mnemonic illustration, save it to `vault/assets/images/<node_id>.jpg` (or `.png`), and write `image_caption` matching that illustration.
+     3. Whenever `etymology_fetch_open_media` returns `"needs_ai_image_fallback": true`, invoke `image-generator` directly once, save to `vault/assets/images/`, and write `image_caption`.
 
 6. **Dual-Layer Live Progress Monitoring**:
    - Broadcast pipeline transitions (`analyzing_etymology` -> `fetching_open_media` -> `generating_ai_image` -> `linking_graph` -> `completed`) via `etymology_update_agent_progress`.
