@@ -2,7 +2,7 @@
 id: "word-receive"
 type: "word"
 title: "receive"
-core_meaning: "Nhận được, tiếp nhận, thu tín hiệu"
+core_meaning: "Nhận được, tiếp nhận, đón nhận"
 origin: "Old French receivre < Latin recipere (re- 'nhận lại' + capere 'nắm lấy')"
 ipa_uk: "/rɪˈsiːv/"
 ipa_us: "/rɪˈsiːv/"
@@ -16,17 +16,17 @@ particles: []
 core_words: []
 related: ["[[word-perceive|perceive]]"]
 image: "assets/images/word-receive.jpg"
-image_caption: "Chảo ăng-ten đón bắt tín hiệu truyền về từ không gian — nhánh cùng gốc -ceive với perceive."
+image_caption: "Đôi bàn tay mở rộng đón nhận gói quà và bức thư niêm phong được trao tới — khắc họa trực diện nghĩa gốc 'đưa tay đón lấy vật chuyển về' (re- + capere/-ceive)."
 tags: ["etymology", "latin", "communication"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-10T15:21:59+07:00"
 ---
 
 # receive
 
-**Core Meaning:** Nhận được, tiếp nhận, thu tín hiệu | **Origin:** Old French receivre < Latin recipere (re- 'nhận lại' + capere 'nắm lấy')
+**Core Meaning:** Nhận được, tiếp nhận, đón nhận | **Origin:** Old French receivre < Latin recipere (re- 'nhận lại' + capere 'nắm lấy')
 
-![Chảo ăng-ten đón bắt tín hiệu truyền về từ không gian — nhánh cùng gốc -ceive với perceive.](../../assets/images/word-receive.jpg)
-*Chảo ăng-ten đón bắt tín hiệu truyền về từ không gian — nhánh cùng gốc -ceive với perceive.*
+![Đôi bàn tay mở rộng đón nhận gói quà và bức thư niêm phong được trao tới — khắc họa trực diện nghĩa gốc 'đưa tay đón lấy vật chuyển về' (re- + capere/-ceive).](../../assets/images/word-receive.jpg)
+*Đôi bàn tay mở rộng đón nhận gói quà và bức thư niêm phong được trao tới — khắc họa trực diện nghĩa gốc 'đưa tay đón lấy vật chuyển về' (re- + capere/-ceive).*
 
 ## Logic Hình Thành Ngữ Nghĩa (Semantic Combination Logic)
 - **Công thức:** [[prefix-re|re-]] *(đón lại)* + [[root-ceive|-ceive]] *(cầm nắm, thu lấy)* → **receive**
@@ -35,7 +35,9 @@ updated_at: "2026-12-09T19:54:57+07:00"
 - Bước 3 (Nghĩa hiện đại): Tiếp nhận gói tin dữ liệu, xung phản hồi hoặc quà tặng.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. (Verb): Nhận được, tiếp nhận, thu nhận (tín hiệu, gói tin, vật phẩm).
+1. (Verb - transitive): Nhận được, tiếp nhận (quà tặng, thư từ, thông tin, giải thưởng hoặc sự hỗ trợ).
+2. (Verb - transitive): Đón tiếp (khách khứa) hoặc thu nhận (tín hiệu, làn sóng).
 
 ## Câu Ví Dụ (Example Sentences)
-- The microcontroller must **receive** an acknowledgment signal before transmitting the next data packet.
+- All applicants will **receive** a confirmation email within two working days.
+- She was thrilled to **receive** a warm handmade gift from her childhood friend.

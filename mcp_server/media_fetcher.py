@@ -33,6 +33,29 @@ DEFAULT_HEADERS = {
 
 ABSTRACT_MORPHEME_TYPES = {"prefix", "suffix", "particle"}
 BOUND_MORPHEME_TYPES = {"prefix", "root", "suffix", "particle"}
+FIGURATIVE_PHRASE_TYPES = {"idiom", "collocation"}
+VALID_VISUAL_MODES = ("auto", "photo", "ai_illustration", "spatial_svg")
+MIN_AUTO_PHOTO_SCORE = 5.5
+
+ABSTRACT_LEXICAL_ENDINGS = (
+    "ity",
+    "ness",
+    "hood",
+    "ship",
+    "ance",
+    "ence",
+    "ism",
+    "less",
+    "ly",
+    "ible",
+    "able",
+    "ive",
+    "ous",
+    "ent",
+    "ant",
+    "ceive",
+    "tain",
+)
 
 UNDESIRED_IMAGE_PATTERNS = (
     "commons-logo",
@@ -1171,6 +1194,73 @@ def search_open_image_candidates(
     }
 
 
+def classify_visual_routing(
+    node_type: str,
+    title: str = "",
+    pos: list[str] | None = None,
+    search_query: str = "",
+    visual_mode: str = "auto",
+    prefer_photo: bool = False,
+) -> tuple[str, str]:
+    """Determine optimal visual strategy (`'spatial_svg' | 'photo' | 'ai_illustration'`) & reason.
+
+    Solution 2 Smart Routing Rules:
+    1. Explicit overrides (`visual_mode` in `{'spatial_svg', 'photo', 'ai_illustration'}`) win directly.
+    2. `prefix`, `suffix`, `particle` -> `'spatial_svg'` (unless `prefer_photo=True`).
+    3. Figurative `idiom` / `collocation` -> `'ai_illustration'` (open stock photos fail on idioms).
+    4. Bound `root` or abstract `Verb` / `Adjective` / `Adverb` without a distinct concrete multi-word
+       physical object `search_query` -> `'ai_illustration'` (avoids literal Flickr noise like radio
+       'receivers' or ceremony snapshots for 'receive', 'perceive', 'pertinent', 'nevertheless').
+    5. Concrete nouns & explicit physical object queries -> `'photo'` (with `MIN_AUTO_PHOTO_SCORE` gate).
+    """
+    mode = (visual_mode or "auto").strip().lower()
+    norm_type = (node_type or "word").strip().lower()
+    raw_title = (title or "").strip()
+    clean_title = re.sub(r"^[-–]+|[-–]+$", "", raw_title).strip().lower()
+    clean_q = (search_query or "").strip().lower()
+
+    if mode == "spatial_svg":
+        return "spatial_svg", "Explicit spatial_svg visual_mode requested"
+    if mode == "ai_illustration":
+        return "ai_illustration", "Explicit ai_illustration visual_mode requested"
+    if mode == "photo":
+        return "photo", "Explicit photo visual_mode requested"
+
+    if norm_type in ABSTRACT_MORPHEME_TYPES and not prefer_photo:
+        return "spatial_svg", f"Abstract morpheme ({norm_type}) mapped to tailored spatial SVG"
+
+    if norm_type in FIGURATIVE_PHRASE_TYPES and not prefer_photo:
+        return "ai_illustration", f"Figurative {norm_type} routed directly to AI mnemonic illustration"
+
+    has_distinct_concrete_query = bool(
+        clean_q
+        and clean_q != clean_title
+        and len(_extract_content_tokens(clean_q)) >= 2
+    )
+
+    if norm_type == "root" and not has_distinct_concrete_query and not prefer_photo:
+        return "ai_illustration", "Bound etymological root without concrete object query routed to AI illustration"
+
+    pos_joined = " ".join(str(p).lower() for p in (pos or []))
+    has_noun_pos = "noun" in pos_joined
+    is_non_noun_pos = bool(pos_joined) and not has_noun_pos and any(
+        k in pos_joined for k in ("verb", "adjective", "adverb", "conjunction", "preposition", "phrasal")
+    )
+    looks_abstract_morphology = bool(
+        clean_title
+        and len(clean_title) >= 6
+        and any(clean_title.endswith(end) for end in ABSTRACT_LEXICAL_ENDINGS)
+    )
+
+    if (is_non_noun_pos or looks_abstract_morphology) and not has_distinct_concrete_query and not prefer_photo:
+        return (
+            "ai_illustration",
+            "Abstract verb/adjective/adverb/derived term without concrete noun query routed directly to AI illustration",
+        )
+
+    return "photo", "Concrete term or physical visual query routed to open-photo search"
+
+
 def fetch_open_image(
     vault_dir: Path | str,
     node_id: str,
@@ -1180,17 +1270,10 @@ def fetch_open_image(
     core_meaning: str = "",
     prefer_photo: bool = False,
     create_placeholder: bool = False,
+    pos: list[str] | None = None,
+    visual_mode: str = "auto",
 ) -> dict[str, Any]:
-    """Fetch or generate a local visual anchor image for a graph node.
-
-    - For `prefix`, `suffix`, `particle` (when `prefer_photo=False`), generates a rich
-      tailored spatial-metaphor SVG diagram immediately.
-    - For `root`, `word`, `phrasal_verb`, `collocation`, `idiom` (or `prefer_photo=True`),
-      uses `search_open_image_candidates` (progressive keyword shortening, metadata scoring,
-      and zero bound-morpheme raw-title fallback), downloads the highest-scoring verified image
-      to `vault/assets/images/<node_id>.<ext>`, and signals `needs_ai_image_fallback=True`
-      honestly if no relevant candidate exists.
-    """
+    """Fetch or generate a local visual anchor image for a graph node using Solution 2 Smart Routing."""
     vault_path = Path(vault_dir)
     images_dir = vault_path / "assets" / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
@@ -1198,7 +1281,16 @@ def fetch_open_image(
     safe_id = (node_id or "").strip() or local_slugify_node_id(node_type, title)
     norm_type = (node_type or "word").strip().lower()
 
-    if norm_type in ABSTRACT_MORPHEME_TYPES and not prefer_photo:
+    route, route_reason = classify_visual_routing(
+        node_type=norm_type,
+        title=title,
+        pos=pos,
+        search_query=search_query,
+        visual_mode=visual_mode,
+        prefer_photo=prefer_photo,
+    )
+
+    if route == "spatial_svg":
         rel_svg = generate_spatial_metaphor_svg(
             vault_dir=vault_path,
             node_id=safe_id,
@@ -1210,8 +1302,30 @@ def fetch_open_image(
             "success": True,
             "image_path": rel_svg,
             "source": "spatial_svg",
+            "visual_route": route,
+            "routing_reason": route_reason,
             "needs_ai_image_fallback": False,
             "license": "CC0-Self-Generated-SVG",
+        }
+
+    if route == "ai_illustration":
+        placeholder_path = ""
+        if create_placeholder:
+            placeholder_path = generate_placeholder_card_svg(
+                vault_dir=vault_path,
+                node_id=safe_id,
+                node_type=norm_type,
+                title=title,
+                core_meaning=core_meaning,
+            )
+        return {
+            "success": False,
+            "image_path": placeholder_path,
+            "source": "routed_to_ai",
+            "visual_route": route,
+            "routing_reason": route_reason,
+            "needs_ai_image_fallback": True,
+            "target_ai_image_path": f"assets/images/{safe_id}.png",
         }
 
     search_res = search_open_image_candidates(
@@ -1220,7 +1334,8 @@ def fetch_open_image(
         title=title,
         limit=8,
     )
-    candidates = search_res["candidates"]
+    min_score = 0.1 if (visual_mode == "photo" or prefer_photo) else MIN_AUTO_PHOTO_SCORE
+    candidates = [c for c in search_res["candidates"] if float(c.get("score") or 0.0) >= min_score]
 
     for cand in candidates:
         # Try primary URL, then thumb_url backup if original URL times out/403s
@@ -1251,6 +1366,8 @@ def fetch_open_image(
                     "success": True,
                     "image_path": f"assets/images/{safe_id}{ext}",
                     "source": cand["source"],
+                    "visual_route": route,
+                    "routing_reason": route_reason,
                     "matched_title": cand.get("title", ""),
                     "matched_query": cand.get("matched_query", ""),
                     "score": cand.get("score", 0.0),
@@ -1272,6 +1389,8 @@ def fetch_open_image(
         "success": False,
         "image_path": placeholder_path,
         "source": "none",
+        "visual_route": route,
+        "routing_reason": "No open photo met MIN_AUTO_PHOTO_SCORE threshold — fallback to AI illustration",
         "needs_ai_image_fallback": True,
         "target_ai_image_path": f"assets/images/{safe_id}.png",
     }
@@ -1456,8 +1575,10 @@ def fetch_node_media(
     fetch_audio: bool = True,
     prefer_photo: bool = False,
     create_placeholder: bool = False,
+    pos: list[str] | None = None,
+    visual_mode: str = "auto",
 ) -> dict[str, Any]:
-    """Combined open image + UK/US pronunciation audio fetcher for MCP tools."""
+    """Combined open image (with concrete-vs-abstract smart routing) + UK/US audio fetcher."""
     safe_id = (node_id or "").strip() or local_slugify_node_id(node_type, title)
     norm_type = (node_type or "word").strip().lower()
 
@@ -1470,6 +1591,8 @@ def fetch_node_media(
         core_meaning=core_meaning,
         prefer_photo=prefer_photo,
         create_placeholder=create_placeholder,
+        pos=pos,
+        visual_mode=visual_mode,
     )
 
     audio_info = {"audio_uk": "", "audio_us": "", "ipa_uk": "", "ipa_us": ""}
@@ -1496,6 +1619,9 @@ def fetch_node_media(
         "image_success": img_info["success"],
         "image_path": img_info["image_path"],
         "image_source": img_info["source"],
+        "visual_route": img_info.get("visual_route", "auto"),
+        "routing_reason": img_info.get("routing_reason", ""),
+        "matched_title": img_info.get("matched_title", ""),
         "needs_ai_image_fallback": img_info["needs_ai_image_fallback"],
         "target_ai_image_path": img_info.get("target_ai_image_path", f"assets/images/{safe_id}.png"),
         "license": img_info.get("license", ""),

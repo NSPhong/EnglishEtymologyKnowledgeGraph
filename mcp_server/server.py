@@ -288,7 +288,17 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 },
                 "media_search_query": {
                     "type": "string",
-                    "description": "Concrete English visual keywords for Wikimedia Commons / Openverse image lookup.",
+                    "description": "Concrete 2-3 word English visual keywords for open photo lookup (leave empty or set visual_mode='ai_illustration' for abstract terms).",
+                },
+                "visual_mode": {
+                    "type": "string",
+                    "enum": ["auto", "photo", "ai_illustration", "spatial_svg"],
+                    "default": "auto",
+                    "description": (
+                        "Smart visual routing: 'auto' routes concrete nouns/objects to open photos, "
+                        "prefix/suffix/particle to spatial_svg, and abstract verbs/adjectives/adverbs/roots/idioms "
+                        "directly to 'ai_illustration' (skipping noisy stock searches)."
+                    ),
                 },
             },
             "required": ["type", "title", "core_meaning"],
@@ -359,6 +369,21 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                     "type": "boolean",
                     "default": False,
                     "description": "Search open photo repositories even for prefix/suffix/particle instead of spatial SVG.",
+                },
+                "pos": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Part of speech tags (e.g. ['Verb (transitive)']) used by 'auto' visual_mode to distinguish concrete nouns from abstract verbs/adjectives.",
+                },
+                "visual_mode": {
+                    "type": "string",
+                    "enum": ["auto", "photo", "ai_illustration", "spatial_svg"],
+                    "default": "auto",
+                    "description": (
+                        "Visual routing mode: 'auto' (default), 'photo' (force open-photo search), "
+                        "'ai_illustration' (skip open-photo search for abstract terms/roots/idioms and fetch audio only), "
+                        "or 'spatial_svg'."
+                    ),
                 },
             },
             "required": ["node_type", "title"],
@@ -560,6 +585,7 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
 
     auto_fetch_media = bool(args.get("auto_fetch_media", True))
     media_search_query = str(args.get("media_search_query") or "").strip()
+    visual_mode = str(args.get("visual_mode") or "auto").strip().lower()
     needs_ai_image_fallback = False
     image_source = "existing" if node_data["image"] else "none"
 
@@ -574,6 +600,8 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
                 core_meaning=core_meaning,
                 prefer_photo=False,
                 create_placeholder=True,
+                pos=node_data.get("pos") or [],
+                visual_mode=visual_mode,
             )
             if img_res.get("image_path"):
                 node_data["image"] = img_res["image_path"]
@@ -701,6 +729,9 @@ def _tool_fetch_open_media(args: dict[str, Any]) -> dict[str, Any]:
     core_meaning = str(args.get("core_meaning") or "").strip()
     fetch_audio = bool(args.get("fetch_audio", True))
     prefer_photo = bool(args.get("prefer_photo", False))
+    visual_mode = str(args.get("visual_mode") or "auto").strip().lower()
+    raw_pos = args.get("pos") or []
+    pos_list = [str(p).strip() for p in raw_pos] if isinstance(raw_pos, list) else [str(raw_pos)]
 
     media = fetch_node_media(
         vault_dir=vault_dir,
@@ -712,6 +743,8 @@ def _tool_fetch_open_media(args: dict[str, Any]) -> dict[str, Any]:
         fetch_audio=fetch_audio,
         prefer_photo=prefer_photo,
         create_placeholder=False,
+        pos=pos_list,
+        visual_mode=visual_mode,
     )
     rel_img = str(media.get("image_path") or "").strip()
     abs_img = (

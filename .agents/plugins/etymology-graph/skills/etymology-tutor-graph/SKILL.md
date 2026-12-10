@@ -72,16 +72,19 @@ Each **Linguist Subagent** MUST:
      - `media_search_query`: **2–3 concrete photographable English words** (e.g. `"track hurdle runner"` for `obstacle`)
      - `image_caption`: 1 vivid Vietnamese sentence connecting the visual anchor to the word's core meaning
 
-### Stage 2: **Media Curator Subagent — Bounded 1-Shot Visual Inspection (Zero-Loop Protocol)** (`status = "fetching_open_media"` / `"generating_ai_image"`)
-Never finalize `image_caption` blindly before inspecting downloaded open-source photos, and **NEVER loop/retry open searches**:
+### Stage 2: **Media Curator Subagent — Smart Concrete/Abstract Routing + Bounded 1-Shot Inspection** (`status = "fetching_open_media"` / `"generating_ai_image"`)
+Route each node by its linguistic concreteness BEFORE fetching media, never write blind captions, and **NEVER loop/retry open searches**:
 
-1. Call `etymology_fetch_open_media` for each new constituent morpheme and target word/phrase using a short 2–3 word concrete `media_search_query` (`max_open_attempts = 1`).
-2. **Case A — `spatial_svg` (`prefix`, `suffix`, `particle`)**: No `read_file` check needed; keep the spatial metaphor `image_caption`.
+1. **Smart Visual Routing (`visual_mode`)**:
+   - **`prefix`, `suffix`, `particle`** -> `visual_mode: "spatial_svg"` (instant high-contrast spatial SVG diagram).
+   - **Concrete Physical Nouns / Tangibles** (e.g., `conveyor`, `staircase`, `wheat`, `obstacle` -> physical hurdle) -> `visual_mode: "photo"` with a 2–3 word concrete object `search_query`.
+   - **Abstract Verbs, Adjectives, Adverbs, Bound Roots, Collocations & Idioms** (e.g., `receive`, `perceive`, `pertinent`, `nevertheless`, `intangible`, `-ceive`, `-sper-`, `at the expense of`) -> pass **`visual_mode: "ai_illustration"`** to `etymology_fetch_open_media` so it downloads UK/US pronunciation audio immediately while **skipping noisy stock-photo scraping** and routing straight to Case C (`image-generator`)!
+2. **Case A — `spatial_svg` (`prefix`, `suffix`, `particle`)**: Keep the spatial metaphor `image_caption`.
 3. **Case B — Open Photo Downloaded (`visual_verification_required == true`)**:
    - Call `read_file` on `vault_absolute_image_path` **AT MOST ONCE** (~260 tokens):
      - **PASS (crisp, clear mnemonic anchor):** Write/refine `image_caption` so it describes **the actual scene in that exact downloaded photo** and ties it to the node's core meaning.
      - **FAIL (blurry, text-heavy, literal hardware/event noise, or poor mnemonic quality):** **STOP open-media search immediately (`0 retries` — strictly prevents infinite loops!)** and proceed directly to Case C (`image-generator`).
-4. **Case C — AI Illustration (`needs_ai_image_fallback == true` or Case B failed 1-shot review)**:
+4. **Case C — AI Illustration (`visual_mode == "ai_illustration"`, `needs_ai_image_fallback == true`, or Case B failed 1-shot review)**:
    - Broadcast `status: "generating_ai_image"` (if queue tracking active).
    - Invoke `image-generator` subagent **once** with a vivid, clutter-free mnemonic illustration brief (no embedded text), copy the generated `.jpg`/`.png` file into `vault/assets/images/<node_id>.<ext>`, set `image: "assets/images/<node_id>.<ext>"`, and write `image_caption` matching that illustration.
 
