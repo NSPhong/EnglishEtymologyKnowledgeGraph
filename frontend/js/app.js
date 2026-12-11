@@ -303,6 +303,13 @@ function renderNodeDetailCard(node, components = {}, subgraph = {}) {
     span.textContent = posItem;
     posContainer.appendChild(span);
   }
+  if (Array.isArray(node.variants) && node.variants.length > 0) {
+    const varSpan = document.createElement('span');
+    varSpan.className = 'pos-pill';
+    varSpan.title = 'Các biến thể đồng hóa âm vị (Allomorphs) dùng chung Node chuẩn này';
+    varSpan.textContent = `Biến thể: ${node.variants.join(', ')}`;
+    posContainer.appendChild(varSpan);
+  }
 
   const filePill = document.getElementById('hero-file-pill');
   filePill.textContent = node.file_path ? `vault/${node.file_path}` : `${node.id}.md`;
@@ -485,6 +492,18 @@ function renderComponentsStrip(node, components, subgraph) {
   hint.textContent = `${orderedComponents.length} thành phần cấu tạo`;
   strip.innerHTML = '';
 
+  // Detect surface allomorph aliases used in `node.formula` (e.g. `[[prefix-in|im-]]` -> `im-`)
+  const formulaAliasMap = new Map();
+  const wlRegex = /\[\[([^\]|#]+)(?:#[^\]|]*)?\|([^\]]+)\]\]/g;
+  let wlMatch;
+  while ((wlMatch = wlRegex.exec(String(node.formula || ''))) !== null) {
+    const targetKey = wlMatch[1].trim();
+    const aliasLabel = wlMatch[2].trim();
+    if (targetKey && aliasLabel) {
+      formulaAliasMap.set(targetKey, aliasLabel);
+    }
+  }
+
   for (const comp of orderedComponents) {
     const cMeta = getTypeMeta(comp.type);
     const card = document.createElement('div');
@@ -500,11 +519,23 @@ function renderComponentsStrip(node, components, subgraph) {
     img.alt = comp.title || comp.id;
     attachSafeImage(img, comp);
 
+    const canonicalTitle = comp.title || comp.id;
+    const usedAlias = formulaAliasMap.get(comp.id);
+    const displayTitle =
+      usedAlias && normalizeTerm(usedAlias) !== normalizeTerm(canonicalTitle)
+        ? `${usedAlias} → ${canonicalTitle}`
+        : canonicalTitle;
+    const variantsHint =
+      Array.isArray(comp.variants) && comp.variants.length
+        ? `Biến thể: ${comp.variants.join(', ')}`
+        : '';
+
     const titleWrap = document.createElement('div');
     titleWrap.className = 'component-title-wrap';
     titleWrap.innerHTML = `
       <span class="type-badge" data-type="${escapeHtml(comp.type)}">${escapeHtml(cMeta.label)}</span>
-      <div class="component-title">${escapeHtml(comp.title || comp.id)}</div>
+      <div class="component-title">${escapeHtml(displayTitle)}</div>
+      ${variantsHint ? `<div class="component-origin">${escapeHtml(variantsHint)}</div>` : ''}
       ${comp.origin ? `<div class="component-origin">${escapeHtml(comp.origin)}</div>` : ''}
     `;
 
@@ -754,8 +785,14 @@ async function performInstantSearch(rawQuery, { autoNavigateOnExact = false, fro
     state.searchActiveIndex = results.length ? 0 : -1;
 
     const normQ = normalizeTerm(query);
+    const isMorphemeQuery = query.trim().startsWith('-') || query.trim().endsWith('-');
     const exactMatch = results.find(
-      (r) => normalizeTerm(r.title) === normQ || normalizeTerm(r.id) === normQ
+      (r) =>
+        normalizeTerm(r.title) === normQ ||
+        normalizeTerm(r.id) === normQ ||
+        (isMorphemeQuery &&
+          Array.isArray(r.variants) &&
+          r.variants.some((v) => normalizeTerm(v) === normQ))
     );
 
     if (fromVoice) {
@@ -818,6 +855,10 @@ function renderSearchDropdown(query, results, hasExactMatch) {
     attachSafeImage(thumb, item);
 
     const ipaDisplay = item.ipa_uk || item.ipa_us || '';
+    const variantsInline =
+      Array.isArray(item.variants) && item.variants.length
+        ? `(biến thể: ${item.variants.join(', ')})`
+        : '';
 
     const mainDiv = document.createElement('div');
     mainDiv.className = 'search-item-main';
@@ -825,6 +866,7 @@ function renderSearchDropdown(query, results, hasExactMatch) {
       <div class="search-item-top">
         <span class="type-badge" data-type="${escapeHtml(item.type)}">${escapeHtml(meta.label)}</span>
         <span class="search-item-title">${escapeHtml(item.title || item.id)}</span>
+        ${variantsInline ? `<span class="search-item-ipa">${escapeHtml(variantsInline)}</span>` : ''}
         ${ipaDisplay ? `<span class="search-item-ipa">${escapeHtml(ipaDisplay)}</span>` : ''}
       </div>
       <div class="search-item-meaning">${escapeHtml(item.core_meaning || item.origin || '')}</div>

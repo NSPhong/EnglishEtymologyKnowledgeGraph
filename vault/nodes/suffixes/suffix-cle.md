@@ -2,6 +2,7 @@
 id: "suffix-cle"
 type: "suffix"
 title: "-cle"
+variants: ["-acle", "-cule"]
 core_meaning: "Vật thể, công cụ hoặc phương tiện (từ Latin -culum)"
 origin: "Latin -culum (instrumental noun suffix)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/suffix-cle.svg"
 image_caption: "Biểu tượng khung vật thể/công cụ — đại diện cho hậu tố danh từ hóa phương tiện hoặc vật thể -cle / -acle."
 tags: ["suffix", "latin", "noun-forming"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # -cle

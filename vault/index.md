@@ -56,8 +56,7 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 - [[prefix-de|de-]] — Đi xuống, rời khỏi, làm giảm hoặc mất sạch
 - [[prefix-eu|eu-]] — Tốt đẹp, lành, thuận lợi
 - [[prefix-ex|ex-]] — Ra ngoài, xuất ra khỏi bên trong
-- [[prefix-im|im-]] — Vào trong, hướng vào bên trong (biến thể của in- trước b, m, p)
-- [[prefix-in|in-]] — 1) Không, chưa hề (phủ định) | 2) Vào trong, hướng vào
+- [[prefix-in|in-]] — 1) Không, chưa hề (phủ định) | 2) Vào trong, hướng vào (biến thể im-, il-, ir-)
 - [[prefix-never|never-]] — Không bao giờ, tuyệt nhiên không
 - [[prefix-ob|ob-]] — Đối diện, chắn trước, cản trở (biến thể oc-, of-, op-)
 - [[prefix-per|per-]] — Xuyên suốt, hoàn toàn, thấu đáo

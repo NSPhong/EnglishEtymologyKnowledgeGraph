@@ -318,5 +318,13 @@
     "term": "import",
     "status": "completed",
     "message": "Hoàn tất lưu node word-import (import) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796959536656-41",
+    "timestamp": "2026-12-11T10:25:36+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "prefix-im",
+    "status": "completed",
+    "message": "Đã xóa node prefix-im (cleanup_orphans=False)"
   }
 ]

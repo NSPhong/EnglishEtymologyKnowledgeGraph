@@ -2,6 +2,7 @@
 id: "prefix-ex"
 type: "prefix"
 title: "ex-"
+variants: ["ef-", "e-"]
 core_meaning: "Ra ngoài, xuất ra khỏi bên trong"
 origin: "Latin ex- / e- (out of, from within)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/prefix-ex.svg"
 image_caption: "Mũi tên bứt phá từ bên trong khung chứa ra ngoài không gian mở — ẩn dụ trực diện cho tiền tố ex-."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # ex-

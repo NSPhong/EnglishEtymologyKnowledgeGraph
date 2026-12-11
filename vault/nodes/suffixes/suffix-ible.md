@@ -2,6 +2,7 @@
 id: "suffix-ible"
 type: "suffix"
 title: "-ible"
+variants: ["-able"]
 core_meaning: "Có thể, mang khả năng (biến thể của -able)"
 origin: "Latin -ibilis (capable of, worthy of)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/suffix-ible.svg"
 image_caption: "Biểu tượng chìa khóa mở ra khả năng thực hiện — đại diện cho hậu tố tính từ -ible ('có thể')."
 tags: ["suffix", "latin", "adjective-forming"]
-updated_at: "2026-12-09T20:32:48+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # -ible

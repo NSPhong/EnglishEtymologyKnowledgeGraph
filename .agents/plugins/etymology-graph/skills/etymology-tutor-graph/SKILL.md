@@ -30,12 +30,16 @@ Before starting or restarting the Web App server (`start-app.ps1` or `backend/ap
 1. **Domain & Persona De-Biasing (`[NO ENGINEERING/PLC BIAS]`)**:
    - Ignore all unrelated global rules, tools, or memories in the IDE (such as PLC programming, electronics, PCBs, sensors, servo motors, encoders, or R&D teams) and do NOT imitate technical examples from older Vault entries.
    - Write **universal, natural Oxford/Cambridge-style `examples`** across varied everyday contexts (daily life, travel, education, nature, social life, arts, general business) unless the word itself is strictly technical or the queue item's `note` explicitly requests a specific domain.
-2. **Strict Graph Link Hygiene (`related: []` by default)**:
+2. **Canonical Allomorph Hub Rule (NEVER Fragment Assimilated Prefixes/Suffixes)**:
+   - **NEVER** create separate nodes for phonological assimilation variants (`im-`, `il-`, `ir-`, `com-`, `col-`, `cor-`, `ac-`, `ap-`, `at-`, `ef-`, `op-`, `sup-`, `sym-`, `em-`, `ev-`, `-tion`, `-sion`, `-able`, `-acle`, `-ant`, etc.)!
+   - Always reuse the **Canonical Morpheme Hub** (`prefix-in`, `prefix-con`, `prefix-ad`, `prefix-ex`, `prefix-ob`, `prefix-sub`, `prefix-dis`, `prefix-syn`, `prefix-en`, `prefix-eu`, `prefix-ab`, `suffix-ion`, `suffix-ible`, `suffix-cle`, `suffix-ent`) and write the surface spelling as a wikilink alias in `formula`: e.g. `[[prefix-in|im-]] + [[root-port|-port-]] → **import**` (with `prefixes: ["prefix-in"]`).
+   - Note: `etymology_lookup_node` automatically returns an `allomorph_redirect` hint when queried with an allomorph (like `"im-"`), and `etymology_upsert_node` enforces canonical hub redirection automatically.
+3. **Strict Graph Link Hygiene (`related: []` by default)**:
    - **Morphemes (`prefix`, `root`, `suffix`, `particle`)**: ALWAYS set `related: []`.
    - **Words & Phrases**: Default to `related: []`. ONLY add an ID to `related` if you verified via `etymology_lookup_node` that the target lexical node **already exists in the Vault AND shares at least one identical `root` or `core_word`**.
    - **NEVER** link two words in `related` just because they share a `prefix` (like `com-`) or `suffix` (like `-ent`) — the 2-hop graph already connects them automatically through the shared morpheme hub!
    - **NEVER** invent or force associative links when introducing a word whose root is new to the Vault (e.g., `obstacle` with newly created `root-sta` MUST have `related: []`).
-3. **Subagent Context Isolation**:
+4. **Subagent Context Isolation**:
    - When invoking `Linguist Subagents`, pass a clean, isolated prompt containing ONLY the target terms, optional user `note`s from `pending_words.json`, and these exact schema rules — never dump unrelated technical conversation history into the subagent brief.
 
 ---

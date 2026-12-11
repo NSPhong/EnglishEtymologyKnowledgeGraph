@@ -2,6 +2,7 @@
 id: "suffix-ion"
 type: "suffix"
 title: "-ion"
+variants: ["-tion", "-sion", "-ation", "-ition"]
 core_meaning: "Hành động, quá trình hoặc trạng thái kết quả (danh từ)"
 origin: "Latin -io / -ionem (noun of action or condition)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/suffix-ion.svg"
 image_caption: "Biểu tượng chu trình hành động kết tinh thành danh từ — đại diện cho hậu tố -ion."
 tags: ["suffix", "latin", "noun-forming"]
-updated_at: "2026-12-09T20:32:48+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # -ion

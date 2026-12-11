@@ -22,6 +22,11 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from backend.allomorphs import (  # noqa: E402
+    canonicalize_morpheme_id,
+    get_canonical_morpheme_info,
+    resolve_allomorph_query,
+)
 from mcp_server.media_fetcher import (  # noqa: E402
     ABSTRACT_MORPHEME_TYPES,
     fetch_node_media,
@@ -123,6 +128,7 @@ def _clean_link_ids(values: Any) -> list[str]:
         match = re.match(r"^\[\[([^\]|]+)(?:\|[^\]]*)?\]\]$", item)
         if match:
             item = match.group(1).strip()
+        item = canonicalize_morpheme_id(item)
         if item and item not in seen:
             seen.add(item)
             cleaned.append(item)
@@ -193,6 +199,15 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "title": {
                     "type": "string",
                     "description": "Display title (e.g. 'prosperity', 'pro-', '-sper-', '-ity', 'at the expense of').",
+                },
+                "variants": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": (
+                        "Optional surface allomorph variants stored on a canonical morpheme hub "
+                        "(e.g. ['im-', 'il-', 'ir-'] on 'prefix-in', or ['-cept-', '-cip-'] on a root). "
+                        "NEVER create separate nodes for assimilated prefix/suffix allomorphs."
+                    ),
                 },
                 "core_meaning": {
                     "type": "string",
@@ -511,6 +526,10 @@ def _tool_lookup_node(args: dict[str, Any]) -> dict[str, Any]:
         if slug_cand not in candidates_to_try:
             candidates_to_try.append(slug_cand)
 
+    allo = resolve_allomorph_query(query, node_type=node_type)
+    if allo and allo["canonical_id"] not in candidates_to_try:
+        candidates_to_try.append(allo["canonical_id"])
+
     exact_match = None
     for cand in candidates_to_try:
         if include_subgraph:
@@ -530,12 +549,28 @@ def _tool_lookup_node(args: dict[str, Any]) -> dict[str, Any]:
     results = search_res.get("results", []) if isinstance(search_res, dict) else []
     elapsed_ms = search_res.get("elapsed_ms", 0.0) if isinstance(search_res, dict) else 0.0
 
-    return {
+    payload: dict[str, Any] = {
         "found": exact_match is not None or len(results) > 0,
         "exact_match": exact_match,
         "search_results": results,
         "elapsed_ms": elapsed_ms,
     }
+    if allo:
+        payload["allomorph_redirect"] = {
+            "queried": query,
+            "variant_id": allo["variant_id"],
+            "variant_label": allo["variant_label"],
+            "canonical_id": allo["canonical_id"],
+            "canonical_title": allo["canonical_title"],
+            "all_variants": allo["all_variants"],
+            "recommended_wikilink": f"[[{allo['canonical_id']}|{allo['variant_label']}]]",
+            "instruction": (
+                f"'{allo['variant_label']}' is an assimilated allomorph of canonical '{allo['canonical_title']}' "
+                f"({allo['canonical_id']}). Do NOT create '{allo['variant_id']}'; reuse '{allo['canonical_id']}' "
+                f"and write [[{allo['canonical_id']}|{allo['variant_label']}]] in prefixes/suffixes and formula."
+            ),
+        }
+    return payload
 
 
 def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
@@ -555,6 +590,48 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("'core_meaning' is required.")
 
     node_id = str(args.get("id") or "").strip() or local_slugify_node_id(node_type, title)
+    allo = get_canonical_morpheme_info(node_id) if node_type in ("prefix", "suffix") else None
+    existing_canonical = mgr.get_node(allo["canonical_id"]) if allo else None
+
+    if allo and existing_canonical:
+        # Canonical hub already exists in Vault: delegate straight to mgr.upsert_node so we preserve
+        # the canonical hub's SVG/meaning without generating orphan variant SVG files.
+        saved_node = mgr.upsert_node(
+            {
+                "id": node_id,
+                "type": node_type,
+                "title": title,
+                "core_meaning": core_meaning,
+                "variants": args.get("variants") or [],
+            }
+        )
+        final_rel_img = str(saved_node.get("image") or "").strip()
+        return {
+            "status": "reused_canonical_allomorph_hub",
+            "node_id": saved_node["id"],
+            "canonicalized_from": allo["variant_id"],
+            "recommended_wikilink": f"[[{allo['canonical_id']}|{allo['variant_label']}]]",
+            "file_path": saved_node.get("file_path", ""),
+            "image": final_rel_img,
+            "image_source": "existing",
+            "vault_absolute_image_path": str((vault_dir / final_rel_img).resolve()) if final_rel_img else "",
+            "visual_verification_required": False,
+            "bounded_1shot_review_instruction": "",
+            "needs_ai_image_fallback": False,
+            "target_ai_image_path": f"assets/images/{saved_node['id']}.png",
+            "vault_absolute_ai_image_path": str((vault_dir / "assets" / "images" / f"{saved_node['id']}.png").resolve()),
+            "audio_uk": saved_node.get("audio_uk", ""),
+            "audio_us": saved_node.get("audio_us", ""),
+            "stripped_invalid_related": [],
+            "queue_completed": False,
+            "node": saved_node,
+        }
+
+    if allo and not existing_canonical:
+        # Redirect new morpheme creation to the canonical hub ID & title
+        node_id = allo["canonical_id"]
+        title = allo["canonical_title"]
+
     existing = mgr.get_node(node_id) or {}
 
     def _pick_str(key: str, default: str = "") -> str:
@@ -577,6 +654,7 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
         "id": node_id,
         "type": node_type,
         "title": title,
+        "variants": _pick_list("variants"),
         "core_meaning": core_meaning,
         "origin": _pick_str("origin"),
         "ipa_uk": _pick_str("ipa_uk"),
@@ -601,7 +679,7 @@ def _tool_upsert_node(args: dict[str, Any]) -> dict[str, Any]:
 
     clear_fields = {str(f).strip() for f in (args.get("clear_fields") or []) if str(f).strip()}
     for cf in clear_fields:
-        if cf in ("prefixes", "roots", "suffixes", "particles", "core_words", "related", "pos", "semantic_steps", "meanings_vi", "examples", "tags"):
+        if cf in ("prefixes", "roots", "suffixes", "particles", "core_words", "related", "pos", "variants", "semantic_steps", "meanings_vi", "examples", "tags"):
             node_data[cf] = []
         elif cf in ("origin", "ipa_uk", "ipa_us", "audio_uk", "audio_us", "image", "image_caption", "formula"):
             node_data[cf] = ""
@@ -755,6 +833,10 @@ def _tool_fetch_open_media(args: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("'title' is required.")
 
     node_id = str(args.get("node_id") or "").strip() or local_slugify_node_id(node_type, title)
+    allo = get_canonical_morpheme_info(node_id) if node_type in ("prefix", "suffix") else None
+    if allo:
+        node_id = allo["canonical_id"]
+        title = allo["canonical_title"]
     search_query = str(args.get("search_query") or "").strip()
     core_meaning = str(args.get("core_meaning") or "").strip()
     fetch_audio = bool(args.get("fetch_audio", True))
@@ -800,6 +882,10 @@ def _tool_fetch_open_media(args: dict[str, Any]) -> dict[str, Any]:
     media["vault_absolute_ai_image_path"] = str(
         (vault_dir / "assets" / "images" / f"{node_id}.png").resolve()
     )
+    if allo:
+        media["canonicalized_from"] = allo["variant_id"]
+        media["canonical_id"] = allo["canonical_id"]
+        media["recommended_wikilink"] = f"[[{allo['canonical_id']}|{allo['variant_label']}]]"
     return media
 
 

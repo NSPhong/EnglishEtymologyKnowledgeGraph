@@ -2,6 +2,7 @@
 id: "suffix-ent"
 type: "suffix"
 title: "-ent"
+variants: ["-ant"]
 core_meaning: "Đang thực hiện hoặc mang trạng thái tính chất (hiện tại phân từ Latin)"
 origin: "Latin -entem (present participle ending)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/suffix-ent.svg"
 image_caption: "Vòng xung lực đang hoạt hóa quanh gốc động từ — minh họa hậu tố tính từ phân từ -ent."
 tags: ["suffix", "latin", "adjective-forming"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # -ent

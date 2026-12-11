@@ -2,6 +2,7 @@
 id: "prefix-ob"
 type: "prefix"
 title: "ob-"
+variants: ["oc-", "of-", "op-"]
 core_meaning: "Đối diện, chắn trước, cản trở (biến thể oc-, of-, op-)"
 origin: "Latin ob- (in front of, against, toward)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/prefix-ob.svg"
 image_caption: "Tấm chắn dựng ngang đối diện luồng di chuyển — ẩn dụ không gian cho tiền tố ob- (chặn trước, đối nghịch)."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # ob-

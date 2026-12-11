@@ -2,6 +2,7 @@
 id: "prefix-con"
 type: "prefix"
 title: "con-"
+variants: ["com-", "col-", "cor-", "co-"]
 core_meaning: "Cùng nhau, hội tụ, trọn vẹn (biến thể com-)"
 origin: "Latin cum / com- / con- (together, with)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/prefix-con.svg"
 image_caption: "Các véc-tơ hội tụ về cùng một tâm điểm kết nối — biểu trưng cho tiền tố con- / com-."
 tags: ["prefix", "latin", "convergence"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # con-

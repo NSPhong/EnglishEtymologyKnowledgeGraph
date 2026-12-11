@@ -93,6 +93,8 @@ def test_search_speed_and_subgraph() -> None:
         ("thinh vuong", "word-prosperity"),
         ("at the expense", "collocation-at-the-expense-of"),
         ("sper", "root-sper"),
+        ("im-", "prefix-in"),  # Assimilated allomorph variant lookup
+        ("-tion", "suffix-ion"),  # Assimilated suffix variant lookup
         ("prosparity", "word-prosperity"),  # Fuzzy voice/spelling near-miss
     ]
     for q, expected_id in queries:
@@ -115,6 +117,13 @@ def test_search_speed_and_subgraph() -> None:
     assert sub_obs is not None
     obs_ids = {n["id"] for n in sub_obs["subgraph"]["nodes"]}
     assert obs_ids == {"word-obstacle", "prefix-ob", "root-sta", "suffix-cle"}, f"Contaminated obstacle subgraph: {obs_ids}"
+
+    # Verify `word-import` connects through canonical `prefix-in` to `word-intact` / `word-increase` (no split `prefix-im`)
+    sub_imp = mgr.get_node_with_subgraph("word-import", depth=2)
+    assert sub_imp is not None
+    imp_ids = {n["id"] for n in sub_imp["subgraph"]["nodes"]}
+    assert "prefix-in" in imp_ids and "word-intact" in imp_ids, f"word-import must connect via prefix-in: {imp_ids}"
+    assert "prefix-im" not in imp_ids, f"Split prefix-im must not exist in word-import subgraph: {imp_ids}"
 
     # Verify search precision: exact query 'obstacle' does NOT append fuzzy lookalikes
     exact_obs = mgr.search_nodes("obstacle")["results"]
@@ -171,7 +180,20 @@ def test_mcp_stdio_live() -> None:
         assert not lookup_res["result"].get("isError"), f"MCP lookup error: {lookup_res}"
         payload = json.loads(lookup_res["result"]["content"][0]["text"])
         assert payload["exact_match"]["node"]["id"] == "collocation-at-the-expense-of"
-        print(f"  -> PASS (All {len(tool_names)} MCP tools live & queried real Vault)")
+
+        # Verify MCP `etymology_lookup_node` canonical allomorph redirect (`im-` -> `prefix-in`)
+        allo_lookup = rpc({
+            "jsonrpc": "2.0",
+            "id": 4,
+            "method": "tools/call",
+            "params": {"name": "etymology_lookup_node", "arguments": {"query": "im-", "node_type": "prefix", "depth": 1}},
+        })
+        assert not allo_lookup["result"].get("isError"), f"MCP allomorph lookup error: {allo_lookup}"
+        allo_payload = json.loads(allo_lookup["result"]["content"][0]["text"])
+        assert allo_payload["exact_match"]["node"]["id"] == "prefix-in"
+        assert allo_payload["allomorph_redirect"]["canonical_id"] == "prefix-in"
+        assert allo_payload["allomorph_redirect"]["recommended_wikilink"] == "[[prefix-in|im-]]"
+        print(f"  -> PASS (All {len(tool_names)} MCP tools live, queried real Vault & verified allomorph redirect)")
     finally:
         proc.terminate()
         proc.wait(timeout=5)
@@ -223,7 +245,23 @@ def test_rest_api_watcher_and_smart_delete() -> None:
             assert r_grid["count"] >= 3 and len(r_grid["candidates"]) >= 3, f"Expected >= 3 grid candidates: {r_grid}"
             assert all(c["score"] > 0 and c.get("url") for c in r_grid["candidates"])
 
-            # 2. CREATE a new morpheme + new word sharing `root-sper` and exclusive `prefix-zztest`
+            # 1c. Canonical Allomorph Hub guardrail: trying to create `prefix-im` returns `prefix-in` without duplicate file
+            r_dup_im = sess.post(
+                f"{base}/api/nodes",
+                json={
+                    "type": "prefix",
+                    "title": "im-",
+                    "core_meaning": "Thử nghiệm cố tình tạo trùng biến thể im-",
+                },
+                timeout=5,
+            )
+            assert r_dup_im.status_code in (200, 201)
+            dup_im_data = r_dup_im.json()
+            dup_im_node = dup_im_data.get("node", dup_im_data)
+            assert dup_im_node["id"] == "prefix-in" and dup_im_node.get("canonicalized_from") == "prefix-im"
+            assert not (tmp_vault / "nodes" / "prefixes" / "prefix-im.md").exists()
+
+            # 2. CREATE a new morpheme + new word sharing `root-sper` and exclusive `prefix-zztest` (plus `[[prefix-im|im-]]` auto-rewrite)
             r_p = sess.post(
                 f"{base}/api/nodes",
                 json={
@@ -245,8 +283,9 @@ def test_rest_api_watcher_and_smart_delete() -> None:
                     "type": "word",
                     "title": "zzsper",
                     "core_meaning": "Từ thử nghiệm nối chung root-sper",
-                    "prefixes": ["prefix-zztest"],
+                    "prefixes": ["prefix-zztest", "[[prefix-im|im-]]"],
                     "roots": ["root-sper"],
+                    "formula": "[[prefix-im|im-]] + [[root-sper|-sper-]] → **zzsper**",
                     "image": img_rel,
                     "image_caption": "Ảnh từ thử nghiệm",
                     "meanings_vi": ["1. Nghĩa ban đầu trước khi sửa file .md"],
@@ -254,6 +293,9 @@ def test_rest_api_watcher_and_smart_delete() -> None:
                 timeout=5,
             )
             assert r_w.status_code in (200, 201)
+            zz_created = r_w.json().get("node", r_w.json())
+            assert "prefix-in" in zz_created["prefixes"] and "prefix-im" not in zz_created["prefixes"]
+            assert "[[prefix-in|im-]]" in zz_created["formula"]
 
             # 3. UPDATE directly on `.md` file in Notepad/Obsidian fashion -> verify 2-way File Watcher sync!
             md_file = tmp_vault / "nodes" / "words" / "word-zzsper.md"

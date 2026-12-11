@@ -2,6 +2,7 @@
 id: "prefix-eu"
 type: "prefix"
 title: "eu-"
+variants: ["ev-"]
 core_meaning: "Tốt đẹp, lành, thuận lợi"
 origin: "Greek eu- (good, well)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/prefix-eu.svg"
 image_caption: "Biểu tượng không gian cho tiền tố eu- (tốt đẹp, thuận lợi)."
 tags: ["prefix", "greek"]
-updated_at: "2026-12-11T10:01:59+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # eu-

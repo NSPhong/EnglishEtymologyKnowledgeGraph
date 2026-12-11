@@ -14,6 +14,12 @@ import re
 from typing import Any
 import unicodedata
 
+from .allomorphs import (
+    canonicalize_morpheme_id,
+    merge_canonical_variants,
+    rewrite_allomorph_wikilinks,
+)
+
 VALID_NODE_TYPES: tuple[str, ...] = (
     "word",
     "prefix",
@@ -202,8 +208,8 @@ def normalize_link_target(raw_item: Any, default_type: str = "word") -> str:
 
     inferred = infer_type_from_id(text)
     if inferred:
-        return slugify_node_id(inferred, text)
-    return slugify_node_id(default_type, text)
+        return canonicalize_morpheme_id(slugify_node_id(inferred, text))
+    return canonicalize_morpheme_id(slugify_node_id(default_type, text))
 
 
 def extract_wikilink_ids(text: str, default_type: str = "word") -> list[str]:
@@ -656,10 +662,20 @@ def parse_markdown_text(
     image = normalize_asset_path(fm.get("image") or parsed_body["fallback_image"] or "")
     image_caption = str(fm.get("image_caption") or parsed_body["fallback_caption"] or "").strip()
 
-    formula = parsed_body["formula"] or str(fm.get("formula") or "").strip()
-    semantic_steps = parsed_body["semantic_steps"] or _ensure_str_list(fm.get("semantic_steps"))
-    meanings_vi = parsed_body["meanings_vi"] or _ensure_str_list(fm.get("meanings_vi"))
-    examples = parsed_body["examples"] or _ensure_str_list(fm.get("examples"))
+    formula = rewrite_allomorph_wikilinks(parsed_body["formula"] or str(fm.get("formula") or "").strip())
+    semantic_steps = [
+        rewrite_allomorph_wikilinks(s)
+        for s in (parsed_body["semantic_steps"] or _ensure_str_list(fm.get("semantic_steps")))
+    ]
+    meanings_vi = [
+        rewrite_allomorph_wikilinks(m)
+        for m in (parsed_body["meanings_vi"] or _ensure_str_list(fm.get("meanings_vi")))
+    ]
+    examples = [
+        rewrite_allomorph_wikilinks(e)
+        for e in (parsed_body["examples"] or _ensure_str_list(fm.get("examples")))
+    ]
+    variants = merge_canonical_variants(node_id, _ensure_str_list(fm.get("variants")))
 
     updated_at = str(fm.get("updated_at") or "").strip() or now_iso()
 
@@ -667,6 +683,7 @@ def parse_markdown_text(
         "id": node_id,
         "type": node_type,
         "title": title,
+        "variants": variants,
         "core_meaning": core_meaning,
         "origin": str(fm.get("origin") or "").strip(),
         "ipa_uk": str(fm.get("ipa_uk") or "").strip(),
@@ -763,15 +780,17 @@ def normalize_node_dict(node: dict[str, Any], existing: dict[str, Any] | None = 
 
     raw_meanings = _ensure_str_list(merged.get("meanings_vi"))
     cleaned_meanings = [
-        re.sub(r"^\s*(?:\d+[\.\)]\s*)+", "", m).strip()
+        rewrite_allomorph_wikilinks(re.sub(r"^\s*(?:\d+[\.\)]\s*)+", "", m).strip())
         for m in raw_meanings
         if re.sub(r"^\s*(?:\d+[\.\)]\s*)+", "", m).strip()
     ]
+    variants = merge_canonical_variants(node_id, _ensure_str_list(merged.get("variants")))
 
     normalized: dict[str, Any] = {
         "id": node_id,
         "type": node_type,
         "title": title,
+        "variants": variants,
         "core_meaning": str(merged.get("core_meaning") or "").strip(),
         "origin": str(merged.get("origin") or "").strip(),
         "ipa_uk": str(merged.get("ipa_uk") or "").strip(),
@@ -787,10 +806,10 @@ def normalize_node_dict(node: dict[str, Any], existing: dict[str, Any] | None = 
         "related": related,
         "image": normalize_asset_path(merged.get("image") or ""),
         "image_caption": str(merged.get("image_caption") or "").strip(),
-        "formula": str(merged.get("formula") or "").strip(),
-        "semantic_steps": _ensure_str_list(merged.get("semantic_steps")),
+        "formula": rewrite_allomorph_wikilinks(str(merged.get("formula") or "").strip()),
+        "semantic_steps": [rewrite_allomorph_wikilinks(s) for s in _ensure_str_list(merged.get("semantic_steps"))],
         "meanings_vi": cleaned_meanings,
-        "examples": _ensure_str_list(merged.get("examples")),
+        "examples": [rewrite_allomorph_wikilinks(e) for e in _ensure_str_list(merged.get("examples"))],
         "tags": _ensure_str_list(merged.get("tags")),
         "file_path": file_path,
         "updated_at": str(node.get("updated_at") or now_iso()).strip(),
@@ -809,33 +828,50 @@ def render_node_markdown(
     lookup = dict(title_lookup or {})
     lookup.setdefault(clean["id"], clean["title"])
 
+    # Preserve surface allomorph aliases from `formula` (e.g. `[[prefix-in|im-]]`) in frontmatter link arrays
+    formula_aliases: dict[str, str] = dict(lookup)
+    for m in WIKILINK_RE.finditer(clean.get("formula") or ""):
+        raw_t = m.group(1).strip()
+        alias_t = m.group(2).strip() if m.group(2) else ""
+        if raw_t and alias_t:
+            inferred_t = infer_type_from_id(Path(raw_t.replace("\\", "/")).stem) or "word"
+            norm_t = normalize_link_target(raw_t, inferred_t)
+            if norm_t:
+                formula_aliases[norm_t] = alias_t
+
     def fmt_links(ids: list[str]) -> list[str]:
-        return [_format_wikilink(nid, lookup) for nid in ids if nid]
+        return [_format_wikilink(nid, formula_aliases) for nid in ids if nid]
 
     fm_lines = [
         "---",
         f"id: {_dump_yaml_scalar(clean['id'])}",
         f"type: {_dump_yaml_scalar(clean['type'])}",
         f"title: {_dump_yaml_scalar(clean['title'])}",
-        f"core_meaning: {_dump_yaml_scalar(clean['core_meaning'])}",
-        f"origin: {_dump_yaml_scalar(clean['origin'])}",
-        f"ipa_uk: {_dump_yaml_scalar(clean['ipa_uk'])}",
-        f"ipa_us: {_dump_yaml_scalar(clean['ipa_us'])}",
-        f"audio_uk: {_dump_yaml_scalar(clean['audio_uk'])}",
-        f"audio_us: {_dump_yaml_scalar(clean['audio_us'])}",
-        f"pos: {_dump_yaml_list(clean['pos'])}",
-        f"prefixes: {_dump_yaml_list(fmt_links(clean['prefixes']))}",
-        f"roots: {_dump_yaml_list(fmt_links(clean['roots']))}",
-        f"suffixes: {_dump_yaml_list(fmt_links(clean['suffixes']))}",
-        f"particles: {_dump_yaml_list(fmt_links(clean['particles']))}",
-        f"core_words: {_dump_yaml_list(fmt_links(clean['core_words']))}",
-        f"related: {_dump_yaml_list(fmt_links(clean['related']))}",
-        f"image: {_dump_yaml_scalar(clean['image'])}",
-        f"image_caption: {_dump_yaml_scalar(clean['image_caption'])}",
-        f"tags: {_dump_yaml_list(clean['tags'])}",
-        f"updated_at: {_dump_yaml_scalar(clean['updated_at'])}",
-        "---",
     ]
+    if clean.get("variants"):
+        fm_lines.append(f"variants: {_dump_yaml_list(clean['variants'])}")
+    fm_lines.extend(
+        [
+            f"core_meaning: {_dump_yaml_scalar(clean['core_meaning'])}",
+            f"origin: {_dump_yaml_scalar(clean['origin'])}",
+            f"ipa_uk: {_dump_yaml_scalar(clean['ipa_uk'])}",
+            f"ipa_us: {_dump_yaml_scalar(clean['ipa_us'])}",
+            f"audio_uk: {_dump_yaml_scalar(clean['audio_uk'])}",
+            f"audio_us: {_dump_yaml_scalar(clean['audio_us'])}",
+            f"pos: {_dump_yaml_list(clean['pos'])}",
+            f"prefixes: {_dump_yaml_list(fmt_links(clean['prefixes']))}",
+            f"roots: {_dump_yaml_list(fmt_links(clean['roots']))}",
+            f"suffixes: {_dump_yaml_list(fmt_links(clean['suffixes']))}",
+            f"particles: {_dump_yaml_list(fmt_links(clean['particles']))}",
+            f"core_words: {_dump_yaml_list(fmt_links(clean['core_words']))}",
+            f"related: {_dump_yaml_list(fmt_links(clean['related']))}",
+            f"image: {_dump_yaml_scalar(clean['image'])}",
+            f"image_caption: {_dump_yaml_scalar(clean['image_caption'])}",
+            f"tags: {_dump_yaml_list(clean['tags'])}",
+            f"updated_at: {_dump_yaml_scalar(clean['updated_at'])}",
+            "---",
+        ]
+    )
 
     body_lines: list[str] = [f"# {clean['title']}", ""]
 

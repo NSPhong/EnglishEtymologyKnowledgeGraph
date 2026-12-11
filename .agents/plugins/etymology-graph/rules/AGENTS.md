@@ -11,8 +11,18 @@ When looking up, adding, updating, deleting, or batch-processing English words, 
    - Do **NOT** mimic engineering/PLC/sensor examples found in legacy seed files.
    - All `examples` and `meanings_vi` MUST follow **universal, domain-neutral dictionary standards (Oxford / Cambridge / Longman / IELTS)** spanning diverse everyday life, communication, education, travel, nature, culture, health, and general commerce. Only use specialized engineering contexts if the target English term itself is strictly a technical term or if the user explicitly requests a domain in the queue `note`.
 
-3. **Zero-Hallucination Graph Hygiene (`related` & Morpheme Deduplication)**:
+3. **Zero-Hallucination Graph Hygiene (`related`, Morpheme Deduplication & Canonical Allomorph Hubs)**:
    - Always call `etymology_lookup_node` before creating a `prefix`, `root`, `suffix`, `particle`, or core `word`, and upsert constituent morphemes **before** upserting the target word/phrase.
+   - **Canonical Allomorph Hub Rule (NEVER Split Assimilated Variants)**:
+     - **NEVER** create separate morpheme nodes for phonological assimilation variants (allomorphs)! Always link words to the **single canonical morpheme hub** using aliased wikilinks `[[<canonical-id>|<surface-variant>]]` so the formula displays the exact spelling while the graph connects the entire word family:
+       - `prefix-in` (`in-`) ← `im-`, `il-`, `ir-` (e.g., `import` uses `prefixes: ["prefix-in"]` and `formula: "[[prefix-in|im-]] + [[root-port|-port-]] → **import**"`)
+       - `prefix-con` (`con-`) ← `com-`, `col-`, `cor-`, `co-` (e.g., `[[prefix-con|com-]]`)
+       - `prefix-ad` (`ad-`) ← `ac-`, `af-`, `ag-`, `al-`, `ap-`, `ar-`, `as-`, `at-`
+       - `prefix-ex` (`ex-`) ← `ef-`, `e-` | `prefix-ob` (`ob-`) ← `oc-`, `of-`, `op-`
+       - `prefix-sub` (`sub-`) ← `suc-`, `suf-`, `sug-`, `sup-`, `sus-` | `prefix-dis` (`dis-`) ← `dif-`
+       - `prefix-syn` (`syn-`) ← `sym-`, `syl-`, `sys-` | `prefix-en` (`en-`) ← `em-` | `prefix-eu` (`eu-`) ← `ev-` | `prefix-ab` (`ab-`) ← `abs-`
+       - `suffix-ion` (`-ion`) ← `-tion`, `-sion`, `-ation`, `-ition` | `suffix-ible` (`-ible`) ← `-able` | `suffix-cle` (`-cle`) ← `-acle`, `-cule` | `suffix-ent` (`-ent`) ← `-ant`
+     - Record surface variants in the canonical hub's `variants` array (e.g., `variants: ["im-", "il-", "ir-"]`).
    - **Strict `related` Rule (Default `[]`)**:
      - For `prefix`, `root`, `suffix`, and `particle` nodes: ALWAYS set `related: []` (words connect to them automatically via structural `HAS_PREFIX` / `HAS_ROOT` / `HAS_SUFFIX` / `USES_PARTICLE` edges).
      - For `word`, `phrasal_verb`, `collocation`, and `idiom` nodes: **default to `related: []`**. ONLY include an existing Vault lexical node ID in `related` if both nodes **provably share at least one identical `root` or `core_word`** (e.g., `word-prosper` <-> `word-despair` via `root-sper`).

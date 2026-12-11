@@ -19,6 +19,11 @@ import threading
 import time
 from typing import Any, Callable
 
+from .allomorphs import (
+    get_canonical_morpheme_info,
+    merge_canonical_variants,
+    resolve_allomorph_query,
+)
 from .vault_parser import (
     MORPHEME_TYPES,
     NODE_TYPE_FOLDERS,
@@ -294,6 +299,7 @@ class VaultGraphManager:
                     meanings_json TEXT NOT NULL DEFAULT '[]',
                     examples_json TEXT NOT NULL DEFAULT '[]',
                     tags_json TEXT NOT NULL DEFAULT '[]',
+                    variants_json TEXT NOT NULL DEFAULT '[]',
                     data_json TEXT NOT NULL
                 );
 
@@ -323,6 +329,12 @@ class VaultGraphManager:
                 );
                 """
             )
+            existing_cols = {
+                str(r["name"]).lower()
+                for r in cur.execute("PRAGMA table_info(nodes)").fetchall()
+            }
+            if "variants_json" not in existing_cols:
+                cur.execute("ALTER TABLE nodes ADD COLUMN variants_json TEXT NOT NULL DEFAULT '[]'")
             self._conn.commit()
 
     # ------------------------------------------------------------------
@@ -448,6 +460,9 @@ class VaultGraphManager:
         cur.execute("DELETE FROM nodes_fts WHERE id = ?", (nid,))
         cur.execute("DELETE FROM edges WHERE source = ?", (nid,))
 
+        variants = merge_canonical_variants(nid, node.get("variants") or [])
+        node["variants"] = variants
+
         data_json = json.dumps(node, ensure_ascii=False)
         cur.execute(
             """
@@ -456,8 +471,8 @@ class VaultGraphManager:
                 image, image_caption, file_path, updated_at,
                 prefixes_json, roots_json, suffixes_json, particles_json,
                 core_words_json, related_json, meanings_json, examples_json,
-                tags_json, data_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                tags_json, variants_json, data_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 nid,
@@ -480,12 +495,21 @@ class VaultGraphManager:
                 json.dumps(node.get("meanings_vi") or [], ensure_ascii=False),
                 json.dumps(node.get("examples") or [], ensure_ascii=False),
                 json.dumps(node.get("tags") or [], ensure_ascii=False),
+                json.dumps(variants, ensure_ascii=False),
                 data_json,
             ),
         )
 
         meanings_text = " \n ".join(node.get("meanings_vi") or [])
-        tags_text = " ".join(node.get("tags") or [])
+        variant_fts_tokens: list[str] = []
+        for v in variants:
+            v_clean = str(v or "").strip()
+            if v_clean:
+                variant_fts_tokens.append(v_clean)
+                v_stripped = v_clean.strip("-")
+                if v_stripped and v_stripped != v_clean:
+                    variant_fts_tokens.append(v_stripped)
+        tags_text = " ".join([*(node.get("tags") or []), *variant_fts_tokens])
         cur.execute(
             """
             INSERT INTO nodes_fts (id, title, core_meaning, meanings_text, origin, formula, tags_text)
@@ -791,6 +815,41 @@ class VaultGraphManager:
                     score = 68.0
                 scores[nid] = max(scores.get(nid, 0.0), score)
 
+            # 1b. Canonical Allomorph & `variants` match (e.g. searching "im-", "il-", "-tion", "-able")
+            allo_hit = resolve_allomorph_query(
+                q_raw,
+                node_type=ntype_filter if (ntype_filter and ntype_filter != "__phrases__") else None,
+            )
+            if allo_hit:
+                cid = allo_hit["canonical_id"]
+                c_row = self._conn.execute("SELECT id, type FROM nodes WHERE id = ?", (cid,)).fetchone()
+                if c_row and _matches_type(c_row["type"]):
+                    scores[cid] = max(scores.get(cid, 0.0), 118.0)
+
+            if q_stripped_morpheme:
+                variant_rows = self._conn.execute(
+                    "SELECT id, type, variants_json FROM nodes WHERE variants_json != '[]'"
+                ).fetchall()
+                for vr in variant_rows:
+                    if not _matches_type(vr["type"]):
+                        continue
+                    vid = vr["id"]
+                    try:
+                        vlist = json.loads(vr["variants_json"] or "[]")
+                    except json.JSONDecodeError:
+                        vlist = []
+                    for v_item in vlist:
+                        vl = str(v_item or "").strip().lower()
+                        vl_clean = vl.strip("-")
+                        if not vl_clean:
+                            continue
+                        if vl == q_low:
+                            scores[vid] = max(scores.get(vid, 0.0), 118.0)
+                        elif vl_clean == q_stripped_morpheme and len(q_stripped_morpheme) >= 2:
+                            scores[vid] = max(scores.get(vid, 0.0), 108.0)
+                        elif len(q_stripped_morpheme) >= 2 and vl_clean.startswith(q_stripped_morpheme):
+                            scores[vid] = max(scores.get(vid, 0.0), 88.0)
+
             # 2. FTS5 full-text prefix match across title, Vietnamese meanings, origin, formula, tags
             tokens = re.findall(r"\w+", q_raw, flags=re.UNICODE)
             if tokens:
@@ -911,7 +970,11 @@ class VaultGraphManager:
             stats = self._get_stats_unlocked(degrees=degrees, valid_edges_count=len(edges))
             return {"nodes": nodes, "edges": edges, "stats": stats}
 
-    def _resolve_node_row_unlocked(self, node_id_or_title: str) -> dict[str, Any] | None:
+    def _resolve_node_row_unlocked(
+        self,
+        node_id_or_title: str,
+        allow_allomorph_fallback: bool = True,
+    ) -> dict[str, Any] | None:
         key = str(node_id_or_title or "").strip()
         if not key:
             return None
@@ -950,6 +1013,17 @@ class VaultGraphManager:
             for cand in candidates:
                 if cand in by_id:
                     return by_id[cand]
+
+        # 4. Canonical Allomorph resolution (`prefix-im` / `im-` -> `prefix-in`, `-tion` -> `suffix-ion`)
+        if allow_allomorph_fallback:
+            allo = resolve_allomorph_query(key)
+            if allo:
+                c_row = self._conn.execute(
+                    "SELECT data_json FROM nodes WHERE LOWER(id) = ?",
+                    (allo["canonical_id"].lower(),),
+                ).fetchone()
+                if c_row:
+                    return json.loads(c_row["data_json"])
 
         return None
 
@@ -1088,13 +1162,83 @@ class VaultGraphManager:
             raise ValueError("node_data must be a dictionary")
 
         with self._lock:
+            # Intercept non-canonical allomorph creation (e.g. `type="prefix", title="im-"` -> `prefix-in`)
+            raw_type_hint = normalize_node_type(
+                str(node_data.get("type") or infer_type_from_id(str(node_data.get("id") or "")) or "word")
+            )
+            raw_id_hint = str(node_data.get("id") or "").strip()
+            raw_title_hint = str(node_data.get("title") or "").strip()
+            cand_check_id = (
+                slugify_node_id(raw_type_hint, raw_id_hint or raw_title_hint)
+                if (raw_id_hint or raw_title_hint)
+                else ""
+            )
+            allo_info = (
+                get_canonical_morpheme_info(cand_check_id)
+                if raw_type_hint in ("prefix", "suffix") and cand_check_id
+                else None
+            )
+            canonicalized_from = ""
+            recommended_wikilink = ""
+
+            if allo_info:
+                canonicalized_from = allo_info["variant_id"]
+                recommended_wikilink = f"[[{allo_info['canonical_id']}|{allo_info['variant_label']}]]"
+                existing_canonical_row = self._conn.execute(
+                    "SELECT data_json FROM nodes WHERE id = ?",
+                    (allo_info["canonical_id"],),
+                ).fetchone()
+                if existing_canonical_row:
+                    # Canonical hub already exists: preserve its canonical title/meaning/image,
+                    # ensure the variant is listed in `variants`, and return it without creating a duplicate node.
+                    existing_canonical = json.loads(existing_canonical_row["data_json"])
+                    updated_variants = merge_canonical_variants(
+                        allo_info["canonical_id"],
+                        [*(existing_canonical.get("variants") or []), allo_info["variant_label"]],
+                    )
+                    if updated_variants != (existing_canonical.get("variants") or []):
+                        existing_canonical["variants"] = updated_variants
+                        existing_canonical["updated_at"] = now_iso()
+                        title_lookup = self._get_title_lookup_unlocked()
+                        rendered_md = render_node_markdown(existing_canonical, title_lookup=title_lookup)
+                        existing_canonical["raw_markdown"] = rendered_md
+                        self._atomic_write_text(self.vault_dir / existing_canonical["file_path"], rendered_md)
+                        cur = self._conn.cursor()
+                        self._store_node_in_db(cur, existing_canonical)
+                        self._conn.commit()
+                        self._refresh_vault_catalog_unlocked()
+                    degrees = self._compute_degrees_unlocked()
+                    out = _public_node(existing_canonical, include_raw=True)
+                    out["degree"] = degrees.get(out["id"], 0)
+                    out["canonicalized_from"] = canonicalized_from
+                    out["recommended_wikilink"] = recommended_wikilink
+                    return out
+
+                # Canonical hub does not exist yet: redirect creation to canonical ID & title
+                node_data = dict(node_data)
+                node_data["id"] = allo_info["canonical_id"]
+                node_data["type"] = allo_info["node_type"]
+                node_data["title"] = allo_info["canonical_title"]
+                node_data["variants"] = merge_canonical_variants(
+                    allo_info["canonical_id"],
+                    [*(node_data.get("variants") or []), allo_info["variant_label"]],
+                )
+
             existing: dict[str, Any] | None = None
             lookup_key = str(node_data.get("id") or "").strip()
             if lookup_key:
-                existing = self._resolve_node_row_unlocked(lookup_key)
+                row_exact = self._conn.execute(
+                    "SELECT data_json FROM nodes WHERE LOWER(id) = ?",
+                    (lookup_key.lower(),),
+                ).fetchone()
+                existing = json.loads(row_exact["data_json"]) if row_exact else self._resolve_node_row_unlocked(lookup_key)
             elif node_data.get("title") and node_data.get("type"):
                 cand_id = slugify_node_id(str(node_data["type"]), str(node_data["title"]))
-                existing = self._resolve_node_row_unlocked(cand_id)
+                row_exact = self._conn.execute(
+                    "SELECT data_json FROM nodes WHERE LOWER(id) = ?",
+                    (cand_id.lower(),),
+                ).fetchone()
+                existing = json.loads(row_exact["data_json"]) if row_exact else None
 
             normalized = normalize_node_dict(node_data, existing=existing)
             kept_related, stripped_related = self._sanitize_related_links_unlocked(normalized)
@@ -1123,6 +1267,9 @@ class VaultGraphManager:
 
         out = _public_node(normalized, include_raw=True)
         out["degree"] = degrees.get(out["id"], 0)
+        if canonicalized_from:
+            out["canonicalized_from"] = canonicalized_from
+            out["recommended_wikilink"] = recommended_wikilink
         if stripped_related:
             out["stripped_invalid_related"] = stripped_related
         self._emit_event("node_updated", {"node_id": out["id"], "title": out["title"], "type": out["type"]})
@@ -1134,7 +1281,7 @@ class VaultGraphManager:
             raise ValueError("raw_markdown must be a non-empty string")
 
         with self._lock:
-            existing = self._resolve_node_row_unlocked(node_id)
+            existing = self._resolve_node_row_unlocked(node_id, allow_allomorph_fallback=False)
             if existing:
                 rel_path = existing["file_path"]
                 fallback_stem = existing["id"]
@@ -1244,7 +1391,7 @@ class VaultGraphManager:
     def delete_node(self, node_id: str, cleanup_orphans: bool = False) -> dict[str, Any]:
         """Smart Graph-Safe Delete: removes node, strips dead wikilinks, preserves shared morphemes, and handles orphans."""
         with self._lock:
-            target = self._resolve_node_row_unlocked(node_id)
+            target = self._resolve_node_row_unlocked(node_id, allow_allomorph_fallback=False)
             if not target:
                 raise KeyError(f"Node not found: {node_id}")
 

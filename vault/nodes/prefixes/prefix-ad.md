@@ -2,6 +2,7 @@
 id: "prefix-ad"
 type: "prefix"
 title: "ad-"
+variants: ["ac-", "af-", "ag-", "al-", "ap-", "ar-", "as-", "at-"]
 core_meaning: "Hướng tới, tiến sát đến (biến thể ac-, at-)"
 origin: "Latin ad- (to, toward)"
 ipa_uk: ""
@@ -18,7 +19,7 @@ related: []
 image: "assets/images/prefix-ad.svg"
 image_caption: "Mũi tên định hướng hội tụ chính xác vào tâm bia — minh họa tiền tố ad- / ac-."
 tags: ["prefix", "latin", "spatial"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-11T10:25:36+07:00"
 ---
 
 # ad-
