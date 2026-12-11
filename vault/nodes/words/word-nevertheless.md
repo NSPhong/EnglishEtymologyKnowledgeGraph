@@ -16,17 +16,17 @@ particles: []
 core_words: []
 related: []
 image: "assets/images/word-nevertheless.jpg"
-image_caption: "Ngọn hải đăng sừng sững tỏa tia sáng vàng ấm giữa sóng bão dữ dội trên vách đá đêm — hình ảnh trực quan cho tinh thần 'không vì thế mà suy giảm' của nevertheless."
+image_caption: "Ngọn hải đăng sừng sững trên vách đá, tỏa luồng sáng vàng rực xuyên qua mây bão và sóng dữ — hình ảnh trực quan cho tinh thần kiên định 'không vì thế mà suy giảm' của nevertheless."
 tags: ["etymology", "old-english", "seed-11", "connector"]
-updated_at: "2026-12-10T19:38:41+07:00"
+updated_at: "2026-12-11T10:01:52+07:00"
 ---
 
 # nevertheless
 
 **Core Meaning:** Tuy nhiên, dẫu vậy, bất chấp điều đó | **Origin:** Middle English never the lesse (never + þy 'vì điều đó' + læs 'ít hơn')
 
-![Ngọn hải đăng sừng sững tỏa tia sáng vàng ấm giữa sóng bão dữ dội trên vách đá đêm — hình ảnh trực quan cho tinh thần 'không vì thế mà suy giảm' của nevertheless.](../../assets/images/word-nevertheless.jpg)
-*Ngọn hải đăng sừng sững tỏa tia sáng vàng ấm giữa sóng bão dữ dội trên vách đá đêm — hình ảnh trực quan cho tinh thần 'không vì thế mà suy giảm' của nevertheless.*
+![Ngọn hải đăng sừng sững trên vách đá, tỏa luồng sáng vàng rực xuyên qua mây bão và sóng dữ — hình ảnh trực quan cho tinh thần kiên định 'không vì thế mà suy giảm' của nevertheless.](../../assets/images/word-nevertheless.jpg)
+*Ngọn hải đăng sừng sững trên vách đá, tỏa luồng sáng vàng rực xuyên qua mây bão và sóng dữ — hình ảnh trực quan cho tinh thần kiên định 'không vì thế mà suy giảm' của nevertheless.*
 
 ## Logic Hình Thành Ngữ Nghĩa (Semantic Combination Logic)
 - **Công thức:** [[prefix-never|never-]] *(không bao giờ)* + [[root-the|-the-]] *(vì điều đó)* + [[suffix-less|-less]] *(ít đi)* → **nevertheless**

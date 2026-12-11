@@ -270,5 +270,53 @@
     "term": "evangelist",
     "status": "queued",
     "message": "Đã thêm 'evangelist' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796957936231-35",
+    "timestamp": "2026-12-11T09:58:56+07:00",
+    "agent_name": "Queue Manager",
+    "term": "import",
+    "status": "queued",
+    "message": "Đã thêm 'import' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796958114186-36",
+    "timestamp": "2026-12-11T10:01:54+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "pay off",
+    "status": "completed",
+    "message": "Đã vẽ lại & cập nhật hình ảnh cho node phrasal_verb-pay-off (pay off)"
+  },
+  {
+    "id": "act-1796958186055-37",
+    "timestamp": "2026-12-11T10:03:06+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "recruit",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-recruit (recruit) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796958186901-38",
+    "timestamp": "2026-12-11T10:03:06+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "refine",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-refine (refine) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796958187656-39",
+    "timestamp": "2026-12-11T10:03:07+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "evangelist",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-evangelist (evangelist) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796958187682-40",
+    "timestamp": "2026-12-11T10:03:07+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "import",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-import (import) vào Vault & Graph DB"
   }
 ]

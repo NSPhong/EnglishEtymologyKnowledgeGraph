@@ -16,17 +16,17 @@ particles: []
 core_words: []
 related: ["[[word-inferior|inferior]]"]
 image: "assets/images/word-inferiority.jpg"
-image_caption: "Quân tốt gỗ nhỏ bé đứng lọt thỏm trong cái bóng khổng lồ của quân vua vàng — khắc họa trực quan trạng thái vị thế thấp hơn và mặc cảm tự ti (inferiority)."
+image_caption: "Quân tốt nhỏ bé đứng lẻ loi dưới cái bóng khổng lồ của quân vua uy nghi trên bàn cờ — biểu đạt trạng thái tâm lý tự ti và vị thế thấp hơn của inferiority."
 tags: ["etymology", "latin"]
-updated_at: "2026-12-10T19:38:41+07:00"
+updated_at: "2026-12-11T10:01:53+07:00"
 ---
 
 # inferiority
 
 **Core Meaning:** Sự thấp kém hơn; mặc cảm tự ti | **Origin:** inferior + -ity
 
-![Quân tốt gỗ nhỏ bé đứng lọt thỏm trong cái bóng khổng lồ của quân vua vàng — khắc họa trực quan trạng thái vị thế thấp hơn và mặc cảm tự ti (inferiority).](../../assets/images/word-inferiority.jpg)
-*Quân tốt gỗ nhỏ bé đứng lọt thỏm trong cái bóng khổng lồ của quân vua vàng — khắc họa trực quan trạng thái vị thế thấp hơn và mặc cảm tự ti (inferiority).*
+![Quân tốt nhỏ bé đứng lẻ loi dưới cái bóng khổng lồ của quân vua uy nghi trên bàn cờ — biểu đạt trạng thái tâm lý tự ti và vị thế thấp hơn của inferiority.](../../assets/images/word-inferiority.jpg)
+*Quân tốt nhỏ bé đứng lẻ loi dưới cái bóng khổng lồ của quân vua uy nghi trên bàn cờ — biểu đạt trạng thái tâm lý tự ti và vị thế thấp hơn của inferiority.*
 
 ## Logic Hình Thành Ngữ Nghĩa (Semantic Combination Logic)
 - **Công thức:** [[root-infer|infer-]] *(bên dưới)* + [[suffix-ior|-ior]] *(hơn)* + [[suffix-ity|-ity]] *(trạng thái)* → **inferiority**

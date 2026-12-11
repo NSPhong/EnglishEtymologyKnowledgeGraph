@@ -2,42 +2,43 @@
 id: "word-recruit"
 type: "word"
 title: "recruit"
-core_meaning: "Tuyển dụng, chiêu mộ; lính mới, thành viên mới"
-origin: "French recruter < recrue ('lớp mọc thêm mới') < Latin re- + crescere"
+core_meaning: "Tuyển dụng, chiêu mộ, bổ sung thành viên mới cho đội ngũ hoặc tổ chức"
+origin: "French recruter < Latin recrescere (re- 'again' + crescere 'to grow')"
 ipa_uk: "/rɪˈkruːt/"
 ipa_us: "/rɪˈkruːt/"
 audio_uk: ""
 audio_us: ""
-pos: ["Verb (transitive/intransitive)", "Noun (countable)"]
+pos: ["Verb (transitive)", "Noun (countable)"]
 prefixes: ["[[prefix-re|re-]]"]
 roots: ["[[root-cresc|-cresc-]]"]
 suffixes: []
 particles: []
 core_words: []
-related: ["[[word-increase|increase]]", "[[word-decrease|decrease]]"]
+related: []
 image: "assets/images/word-recruit.jpg"
-image_caption: "Cái bắt tay chào đón thành viên mới gia nhập đội ngũ — hiện thân hiện đại của việc 'bổ sung cho tổ chức lớn mạnh thêm' (re- + cresc-)."
-tags: ["etymology", "latin", "french", "seed-11", "hr"]
-updated_at: "2026-12-09T19:54:57+07:00"
+image_caption: "Cái bắt tay ấm áp chào đón thành viên mới gia nhập đội ngũ quanh bàn họp — hiện thân hiện đại của việc bổ sung để tổ chức lớn mạnh thêm (re- + cresc-)."
+tags: ["etymology", "latin", "general"]
+updated_at: "2026-12-11T10:03:06+07:00"
 ---
 
 # recruit
 
-**Core Meaning:** Tuyển dụng, chiêu mộ; lính mới, thành viên mới | **Origin:** French recruter < recrue ('lớp mọc thêm mới') < Latin re- + crescere
+**Core Meaning:** Tuyển dụng, chiêu mộ, bổ sung thành viên mới cho đội ngũ hoặc tổ chức | **Origin:** French recruter < Latin recrescere (re- 'again' + crescere 'to grow')
 
-![Cái bắt tay chào đón thành viên mới gia nhập đội ngũ — hiện thân hiện đại của việc 'bổ sung cho tổ chức lớn mạnh thêm' (re- + cresc-).](../../assets/images/word-recruit.jpg)
-*Cái bắt tay chào đón thành viên mới gia nhập đội ngũ — hiện thân hiện đại của việc 'bổ sung cho tổ chức lớn mạnh thêm' (re- + cresc-).*
+![Cái bắt tay ấm áp chào đón thành viên mới gia nhập đội ngũ quanh bàn họp — hiện thân hiện đại của việc bổ sung để tổ chức lớn mạnh thêm (re- + cresc-).](../../assets/images/word-recruit.jpg)
+*Cái bắt tay ấm áp chào đón thành viên mới gia nhập đội ngũ quanh bàn họp — hiện thân hiện đại của việc bổ sung để tổ chức lớn mạnh thêm (re- + cresc-).*
 
 ## Logic Hình Thành Ngữ Nghĩa (Semantic Combination Logic)
-- **Công thức:** [[prefix-re|re-]] *(lại, thêm lần nữa)* + [[root-cresc|-cresc-]] *(lớn lên, mọc thêm)* → **recruit**
-- Bước 1 (Nghĩa gốc): Gốc Latin crescere ('lớn lên, mọc lên') ghép với re- mang nghĩa đen là 'mọc bù lại, làm cho lớn thêm lần nữa'.
-- Bước 2 (Chuyển nghĩa lịch sử): Trong quân sự Pháp thế kỷ 17 (recruter), từ này chỉ việc bổ sung tân binh để khôi phục quân số bị hao hụt.
-- Bước 3 (Nghĩa hiện đại): Mở rộng thành hành động tuyển mộ nhân tài mới cho bất kỳ công ty, tổ chức nào (Verb) hoặc người mới được tuyển (Noun).
+- **Công thức:** [[prefix-re|re-]] *(lại, thêm lần nữa)* + [[root-cresc|-cresc-]] *(lớn lên, tăng thêm)* → **recruit**
+- Bước 1 (Nghĩa gốc): Động từ Latin recrescere nghĩa đen là 'mọc lại, lớn thêm lên một lần nữa'.
+- Bước 2 (Chuyển nghĩa lịch sử): Trong tiếng Pháp cổ, từ này chuyển sang chỉ lực lượng bổ sung để bù đắp quân số và giúp đội ngũ vững mạnh trở lại.
+- Bước 3 (Nghĩa hiện đại): Chỉ hành động tuyển dụng nhân sự, chiêu mộ thành viên mới hoặc người mới gia nhập tổ chức.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. (Verb): Tuyển dụng, chiêu mộ (tìm kiếm và thu nạp thêm người vào tổ chức, công ty, quân đội).
-2. (Noun): Lính mới, nhân viên mới, thành viên mới gia nhập.
+1. (Verb - transitive): Tuyển dụng, chiêu mộ (nhân viên, tình nguyện viên, thành viên mới).
+2. (Noun - countable): Tân binh, người mới gia nhập một tổ chức hoặc đội nhóm.
 
 ## Câu Ví Dụ (Example Sentences)
-- Major corporations frequently visit universities to **recruit** top-tier talent for their management programs.
-- The sergeant warmly welcomed each **recruit** as they arrived at the training camp.
+- The community center hopes to **recruit** more volunteers for the weekend charity event.
+- Many universities **recruit** international students from all over the world.
+- As a new **recruit** to the team, she quickly learned how the studio operated.

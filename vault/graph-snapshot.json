@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-10T19:56:34+07:00",
+  "generated_at": "2026-12-11T10:03:08+07:00",
   "stats": {
-    "total_nodes": 88,
-    "total_edges": 168,
+    "total_nodes": 95,
+    "total_edges": 169,
     "by_type": {
-      "word": 38,
-      "prefix": 12,
-      "root": 18,
-      "suffix": 13,
+      "word": 40,
+      "prefix": 14,
+      "root": 20,
+      "suffix": 14,
       "particle": 3,
       "phrasal_verb": 2,
       "collocation": 1,
@@ -57,6 +57,47 @@
       ],
       "file_path": "nodes/suffixes/suffix-al.md",
       "updated_at": "2026-12-09T20:32:48+07:00",
+      "degree": 1
+    },
+    {
+      "id": "root-angel",
+      "type": "root",
+      "title": "-angel-",
+      "core_meaning": "Sứ giả, người đưa tin, thông điệp",
+      "origin": "Greek angelos (messenger, envoy)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Root"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/root-angel.jpg",
+      "image_caption": "Sứ giả có cánh Hy Lạp cổ đại mang theo cuộn giấy thông điệp — hình ảnh trực quan cho gốc từ angelos (người đưa tin).",
+      "formula": "**-angel-** *(sứ giả, người đưa tin)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Danh từ Hy Lạp angelos chỉ người chạy tin hoặc sứ giả truyền đạt thông điệp.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Trong văn hóa tôn giáo, từ này chỉ thiên sứ — sứ giả của thần linh mang tin tức xuống trần gian.",
+        "Bước 3 (Nghĩa hiện đại): Tạo nên các từ chỉ người đưa tin lành hoặc người truyền bá nhiệt huyết (angel, evangelist)."
+      ],
+      "meanings_vi": [
+        "Gốc từ Hy Lạp mang nghĩa sứ giả, người truyền tin hoặc thông điệp."
+      ],
+      "examples": [
+        "An **evangelist** enthusiastically spreads good news or new ideas to others."
+      ],
+      "tags": [
+        "root",
+        "greek"
+      ],
+      "file_path": "nodes/roots/root-angel.md",
+      "updated_at": "2026-12-11T10:02:50+07:00",
       "degree": 1
     },
     {
@@ -477,6 +518,47 @@
       "degree": 2
     },
     {
+      "id": "suffix-ist",
+      "type": "suffix",
+      "title": "-ist",
+      "core_meaning": "Người thực hành, người ủng hộ hoặc chuyên gia về một lĩnh vực",
+      "origin": "Greek -istes (agent noun suffix)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Suffix"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/suffix-ist.svg",
+      "image_caption": "Biểu tượng không gian cho hậu tố -ist (người thực hành, người theo đuổi).",
+      "formula": "**-ist** *(người làm nghề, người theo đuổi)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Hậu tố danh từ chỉ tác nhân -istes trong tiếng Hy Lạp cổ.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Du nhập qua tiếng Latin (-ista) và tiếng Pháp (-iste) vào tiếng Anh.",
+        "Bước 3 (Nghĩa hiện đại): Gắn vào danh từ hoặc động từ để chỉ người chuyên môn hoặc người truyền bá (artist, scientist, evangelist)."
+      ],
+      "meanings_vi": [
+        "Hậu tố chỉ người làm một nghề nghiệp, chơi một nhạc cụ hoặc theo đuổi một lý tưởng/học thuyết."
+      ],
+      "examples": [
+        "A **pianist** plays the piano, and a **journalist** writes news stories."
+      ],
+      "tags": [
+        "suffix",
+        "greek"
+      ],
+      "file_path": "nodes/suffixes/suffix-ist.md",
+      "updated_at": "2026-12-11T10:01:59+07:00",
+      "degree": 1
+    },
+    {
       "id": "suffix-ity",
       "type": "suffix",
       "title": "-ity",
@@ -766,6 +848,47 @@
       ],
       "file_path": "nodes/roots/root-pon.md",
       "updated_at": "2026-12-09T19:54:57+07:00",
+      "degree": 1
+    },
+    {
+      "id": "root-port",
+      "type": "root",
+      "title": "-port-",
+      "core_meaning": "Mang vác, chuyên chở, vận chuyển; cảng biển",
+      "origin": "Latin portare (to carry, bear) & portus (harbor)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Root"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/root-port.jpg",
+      "image_caption": "Công nhân bến cảng vác thùng hàng và du khách xách hành lý trên cầu cảng nắng ấm — biểu tượng cho gốc từ portare (mang vác, chuyên chở).",
+      "formula": "**-port-** *(mang, vác, chuyên chở)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Động từ Latin portare nghĩa đen là 'mang, vác, khuân chở' vật nặng trên vai hoặc bằng tàu xe.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Gắn liền với cảng biển (portus) — nơi tàu thuyền ra vào chở hàng hóa xuyên biên giới.",
+        "Bước 3 (Nghĩa hiện đại): Tạo nên nhóm từ vựng về giao thương, di chuyển và hành lý (import, export, transport, portable)."
+      ],
+      "meanings_vi": [
+        "Gốc từ Latin chỉ hành động mang vác, chuyên chở hàng hóa hoặc di chuyển qua lại."
+      ],
+      "examples": [
+        "Many countries **import** coffee beans and **export** finished goods."
+      ],
+      "tags": [
+        "root",
+        "latin"
+      ],
+      "file_path": "nodes/roots/root-port.md",
+      "updated_at": "2026-12-11T10:02:50+07:00",
       "degree": 1
     },
     {
@@ -1604,7 +1727,7 @@
         "word-recruit"
       ],
       "image": "assets/images/word-decrease.jpg",
-      "image_caption": "Năm chiếc lá thu nhỏ dần từ trái sang phải dưới đường mũi tên đi xuống — minh họa trực quan cho gốc sinh trưởng -cresc- kết hợp tiền tố hạ xuống de- (decrease).",
+      "image_caption": "Ba giọt nước pha lê mang họa tiết lá thu nhỏ dần từ trái sang phải dọc theo mũi tên cong đi xuống và lắng dịu ở đáy — biểu tượng cho sự suy giảm dần đều (de- + -cresc-).",
       "formula": "[[prefix-de|de-]] *(đi xuống)* + [[root-cresc|-cresc-]] *(mức tăng trưởng)* → **decrease**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Động từ Latin decrescere ban đầu mô tả mặt trăng khuyết dần sau ngày rằm ('lớn ngược xuống').",
@@ -1623,7 +1746,7 @@
         "latin"
       ],
       "file_path": "nodes/words/word-decrease.md",
-      "updated_at": "2026-12-10T19:38:42+07:00",
+      "updated_at": "2026-12-11T10:01:53+07:00",
       "degree": 4
     },
     {
@@ -1726,6 +1849,97 @@
       "file_path": "nodes/words/word-despair.md",
       "updated_at": "2026-12-09T20:55:22+07:00",
       "degree": 4
+    },
+    {
+      "id": "prefix-eu",
+      "type": "prefix",
+      "title": "eu-",
+      "core_meaning": "Tốt đẹp, lành, thuận lợi",
+      "origin": "Greek eu- (good, well)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Prefix"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/prefix-eu.svg",
+      "image_caption": "Biểu tượng không gian cho tiền tố eu- (tốt đẹp, thuận lợi).",
+      "formula": "**eu- / ev-** *(tốt, đẹp, lành)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Trạng từ Hy Lạp eu nghĩa là 'tốt, hay, đúng đắn'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Khi đứng trước nguyên âm, eu- biến âm thành ev- (eu- + angelos -> evangelist).",
+        "Bước 3 (Nghĩa hiện đại): Tạo nên các từ mang sắc thái tích cực, tốt đẹp (eulogy, euphoria, evangelist)."
+      ],
+      "meanings_vi": [
+        "Tiền tố Hy Lạp mang nghĩa tốt, đẹp, dễ chịu, lành (biến thể ev- trước nguyên âm)."
+      ],
+      "examples": [
+        "An **evangelist** shares good news, and a **eulogy** praises someone well."
+      ],
+      "tags": [
+        "prefix",
+        "greek"
+      ],
+      "file_path": "nodes/prefixes/prefix-eu.md",
+      "updated_at": "2026-12-11T10:01:59+07:00",
+      "degree": 1
+    },
+    {
+      "id": "word-evangelist",
+      "type": "word",
+      "title": "evangelist",
+      "core_meaning": "Người truyền bá nhiệt huyết; nhà truyền giáo, người mang tin lành",
+      "origin": "Greek euangelistes (eu- 'good' + angelos 'messenger' + -istes)",
+      "ipa_uk": "/ɪˈvændʒəlɪst/",
+      "ipa_us": "/ɪˈvændʒəlɪst/",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Noun (countable)"
+      ],
+      "prefixes": [
+        "prefix-eu"
+      ],
+      "roots": [
+        "root-angel"
+      ],
+      "suffixes": [
+        "suffix-ist"
+      ],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/word-evangelist.jpg",
+      "image_caption": "Diễn giả nhiệt huyết trên sân khấu tỏa ánh sáng ấm áp, truyền cảm hứng và ý tưởng mới đến đám đông — biểu tượng cho người mang tin tốt lành (evangelist).",
+      "formula": "[[prefix-eu|ev- (eu-)]] *(tốt đẹp, lành)* + [[root-angel|-angel-]] *(người đưa tin)* + [[suffix-ist|-ist]] *(người thực hành)* → **evangelist**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Ghép từ Hy Lạp eu- (tốt đẹp) và angelos (người đưa tin) thành 'người mang tin lành'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Dùng trong truyền thống Cơ Đốc giáo để chỉ những người viết sách Phúc Âm và các nhà truyền giáo.",
+        "Bước 3 (Nghĩa hiện đại): Mở rộng sang đời sống thường ngày để chỉ bất kỳ ai quảng bá đầy nhiệt huyết cho một ý tưởng, nghệ thuật hay phong trào."
+      ],
+      "meanings_vi": [
+        "(Noun - countable): Người truyền bá nhiệt huyết cho một ý tưởng, phong trào hoặc lối sống tích cực.",
+        "(Noun - countable): Nhà truyền giáo, người giảng Phúc Âm (trong tôn giáo)."
+      ],
+      "examples": [
+        "He became a passionate **evangelist** for sustainable living and zero-waste habits.",
+        "The author spoke like an **evangelist**, inspiring the audience to read more classic literature."
+      ],
+      "tags": [
+        "etymology",
+        "greek",
+        "general"
+      ],
+      "file_path": "nodes/words/word-evangelist.md",
+      "updated_at": "2026-12-11T10:03:07+07:00",
+      "degree": 3
     },
     {
       "id": "prefix-ex",
@@ -2007,6 +2221,97 @@
       "degree": 6
     },
     {
+      "id": "prefix-im",
+      "type": "prefix",
+      "title": "im-",
+      "core_meaning": "Vào trong, hướng vào bên trong (biến thể của in- trước b, m, p)",
+      "origin": "Latin in- (in, into, upon)",
+      "ipa_uk": "",
+      "ipa_us": "",
+      "audio_uk": "",
+      "audio_us": "",
+      "pos": [
+        "Prefix"
+      ],
+      "prefixes": [],
+      "roots": [],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/prefix-im.svg",
+      "image_caption": "Biểu tượng không gian cho tiền tố im- (hướng vào bên trong).",
+      "formula": "**im-** *(vào trong)*",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Giới từ Latin in chỉ vị trí bên trong hoặc chuyển động hướng vào.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Biến âm thành im- trước các phụ âm môi p, b, m để dễ phát âm (in- + portare -> importare).",
+        "Bước 3 (Nghĩa hiện đại): Tạo các từ chỉ sự đưa vào, nhập vào (import, immerse, migrate)."
+      ],
+      "meanings_vi": [
+        "Tiền tố Latin chỉ hướng chuyển động đi vào bên trong (biến thể đồng hóa của in- trước p, b, m)."
+      ],
+      "examples": [
+        "We **import** fresh fruit from tropical countries into local markets."
+      ],
+      "tags": [
+        "prefix",
+        "latin"
+      ],
+      "file_path": "nodes/prefixes/prefix-im.md",
+      "updated_at": "2026-12-11T10:01:59+07:00",
+      "degree": 1
+    },
+    {
+      "id": "word-import",
+      "type": "word",
+      "title": "import",
+      "core_meaning": "Nhập khẩu, đưa hàng hóa hoặc ý tưởng từ nước ngoài vào trong nước",
+      "origin": "Latin importare (in- 'into' + portare 'to carry')",
+      "ipa_uk": "/ˈɪm.pɔːt/",
+      "ipa_us": "/ˈɪm.pɔːrt/",
+      "audio_uk": "",
+      "audio_us": "assets/audio/word-import-us.ogg",
+      "pos": [
+        "Verb (transitive)",
+        "Noun (countable)"
+      ],
+      "prefixes": [
+        "prefix-im"
+      ],
+      "roots": [
+        "root-port"
+      ],
+      "suffixes": [],
+      "particles": [],
+      "core_words": [],
+      "related": [],
+      "image": "assets/images/word-import.jpg",
+      "image_caption": "Tàu chở hàng cập cảng với cần trục đang nhấc các container hàng hóa từ ngoài khơi đưa vào bến nội địa — minh họa trực quan cho nghĩa gốc 'chở vào trong' (im- + portare).",
+      "formula": "[[prefix-im|im-]] *(vào trong)* + [[root-port|-port-]] *(mang, chuyên chở)* → **import**",
+      "semantic_steps": [
+        "Bước 1 (Nghĩa gốc): Động từ Latin importare nghĩa đen là 'mang vào, chuyên chở vào bên trong'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Gắn liền với hoạt động thương mại hàng hải khi tàu thuyền chở hàng từ nước ngoài cập cảng nội địa.",
+        "Bước 3 (Nghĩa hiện đại): Chỉ việc nhập khẩu hàng hóa thương mại hoặc du nhập văn hóa, phong cách mới từ bên ngoài."
+      ],
+      "meanings_vi": [
+        "(Verb - transitive): Nhập khẩu (hàng hóa, sản phẩm từ nước ngoài); du nhập (ý tưởng, phong cách).",
+        "(Noun - countable/uncountable): Hàng nhập khẩu; sự nhập khẩu."
+      ],
+      "examples": [
+        "Many European countries **import** tropical fruits such as bananas and mangoes.",
+        "The government reduced taxes on **imports** to lower food prices for consumers.",
+        "The museum exhibition shows how local artists began to **import** new painting styles from abroad."
+      ],
+      "tags": [
+        "etymology",
+        "latin",
+        "general"
+      ],
+      "file_path": "nodes/words/word-import.md",
+      "updated_at": "2026-12-11T10:03:07+07:00",
+      "degree": 2
+    },
+    {
       "id": "prefix-in",
       "type": "prefix",
       "title": "in-",
@@ -2221,7 +2526,7 @@
         "word-inferior"
       ],
       "image": "assets/images/word-inferiority.jpg",
-      "image_caption": "Quân tốt gỗ nhỏ bé đứng lọt thỏm trong cái bóng khổng lồ của quân vua vàng — khắc họa trực quan trạng thái vị thế thấp hơn và mặc cảm tự ti (inferiority).",
+      "image_caption": "Quân tốt nhỏ bé đứng lẻ loi dưới cái bóng khổng lồ của quân vua uy nghi trên bàn cờ — biểu đạt trạng thái tâm lý tự ti và vị thế thấp hơn của inferiority.",
       "formula": "[[root-infer|infer-]] *(bên dưới)* + [[suffix-ior|-ior]] *(hơn)* + [[suffix-ity|-ity]] *(trạng thái)* → **inferiority**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Đóng gói tính từ so sánh inferior bằng hậu tố danh từ trạng thái -ity.",
@@ -2240,7 +2545,7 @@
         "latin"
       ],
       "file_path": "nodes/words/word-inferiority.md",
-      "updated_at": "2026-12-10T19:38:41+07:00",
+      "updated_at": "2026-12-11T10:01:53+07:00",
       "degree": 4
     },
     {
@@ -2517,7 +2822,7 @@
       "core_words": [],
       "related": [],
       "image": "assets/images/word-nevertheless.jpg",
-      "image_caption": "Ngọn hải đăng sừng sững tỏa tia sáng vàng ấm giữa sóng bão dữ dội trên vách đá đêm — hình ảnh trực quan cho tinh thần 'không vì thế mà suy giảm' của nevertheless.",
+      "image_caption": "Ngọn hải đăng sừng sững trên vách đá, tỏa luồng sáng vàng rực xuyên qua mây bão và sóng dữ — hình ảnh trực quan cho tinh thần kiên định 'không vì thế mà suy giảm' của nevertheless.",
       "formula": "[[prefix-never|never-]] *(không bao giờ)* + [[root-the|-the-]] *(vì điều đó)* + [[suffix-less|-less]] *(ít đi)* → **nevertheless**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Ghép từ ba từ tiếng Anh trung đại: never ('không bao giờ') + the (công cụ cách þy: 'bởi điều vừa nêu') + less ('ít hơn').",
@@ -2538,7 +2843,7 @@
         "connector"
       ],
       "file_path": "nodes/words/word-nevertheless.md",
-      "updated_at": "2026-12-10T19:38:41+07:00",
+      "updated_at": "2026-12-11T10:01:52+07:00",
       "degree": 3
     },
     {
@@ -2848,7 +3153,7 @@
         "word-compensate"
       ],
       "image": "assets/images/phrasal_verb-pay-off.jpg",
-      "image_caption": "Mùa quả chín ngọt ngào đền đáp trọn vẹn cho chi phí và công sức đầu tư ban đầu (pay off).",
+      "image_caption": "Cây ăn quả sai trĩu quả chín vàng đỏ dưới nắng ấm cùng bình tưới và xẻng nhỏ dưới gốc — hình ảnh mùa thu hoạch đền đáp trọn vẹn cho công sức và chi phí đầu tư ban đầu (pay off).",
       "formula": "**pay** *(chi trả)* + [[particle-off|off]] *(tách bỏ dứt điểm nợ nần)* → **pay off**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Thanh toán sạch toàn bộ khoản nợ để 'cắt đứt' (off) nghĩa vụ tài chính còn treo lơ lửng.",
@@ -2868,7 +3173,7 @@
         "finance"
       ],
       "file_path": "nodes/phrases/phrasal_verb-pay-off.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-11T10:01:54+07:00",
       "degree": 5
     },
     {
@@ -3259,14 +3564,14 @@
       "id": "word-recruit",
       "type": "word",
       "title": "recruit",
-      "core_meaning": "Tuyển dụng, chiêu mộ; lính mới, thành viên mới",
-      "origin": "French recruter < recrue ('lớp mọc thêm mới') < Latin re- + crescere",
+      "core_meaning": "Tuyển dụng, chiêu mộ, bổ sung thành viên mới cho đội ngũ hoặc tổ chức",
+      "origin": "French recruter < Latin recrescere (re- 'again' + crescere 'to grow')",
       "ipa_uk": "/rɪˈkruːt/",
       "ipa_us": "/rɪˈkruːt/",
       "audio_uk": "",
       "audio_us": "",
       "pos": [
-        "Verb (transitive/intransitive)",
+        "Verb (transitive)",
         "Noun (countable)"
       ],
       "prefixes": [
@@ -3278,43 +3583,39 @@
       "suffixes": [],
       "particles": [],
       "core_words": [],
-      "related": [
-        "word-increase",
-        "word-decrease"
-      ],
+      "related": [],
       "image": "assets/images/word-recruit.jpg",
-      "image_caption": "Cái bắt tay chào đón thành viên mới gia nhập đội ngũ — hiện thân hiện đại của việc 'bổ sung cho tổ chức lớn mạnh thêm' (re- + cresc-).",
-      "formula": "[[prefix-re|re-]] *(lại, thêm lần nữa)* + [[root-cresc|-cresc-]] *(lớn lên, mọc thêm)* → **recruit**",
+      "image_caption": "Cái bắt tay ấm áp chào đón thành viên mới gia nhập đội ngũ quanh bàn họp — hiện thân hiện đại của việc bổ sung để tổ chức lớn mạnh thêm (re- + cresc-).",
+      "formula": "[[prefix-re|re-]] *(lại, thêm lần nữa)* + [[root-cresc|-cresc-]] *(lớn lên, tăng thêm)* → **recruit**",
       "semantic_steps": [
-        "Bước 1 (Nghĩa gốc): Gốc Latin crescere ('lớn lên, mọc lên') ghép với re- mang nghĩa đen là 'mọc bù lại, làm cho lớn thêm lần nữa'.",
-        "Bước 2 (Chuyển nghĩa lịch sử): Trong quân sự Pháp thế kỷ 17 (recruter), từ này chỉ việc bổ sung tân binh để khôi phục quân số bị hao hụt.",
-        "Bước 3 (Nghĩa hiện đại): Mở rộng thành hành động tuyển mộ nhân tài mới cho bất kỳ công ty, tổ chức nào (Verb) hoặc người mới được tuyển (Noun)."
+        "Bước 1 (Nghĩa gốc): Động từ Latin recrescere nghĩa đen là 'mọc lại, lớn thêm lên một lần nữa'.",
+        "Bước 2 (Chuyển nghĩa lịch sử): Trong tiếng Pháp cổ, từ này chuyển sang chỉ lực lượng bổ sung để bù đắp quân số và giúp đội ngũ vững mạnh trở lại.",
+        "Bước 3 (Nghĩa hiện đại): Chỉ hành động tuyển dụng nhân sự, chiêu mộ thành viên mới hoặc người mới gia nhập tổ chức."
       ],
       "meanings_vi": [
-        "(Verb): Tuyển dụng, chiêu mộ (tìm kiếm và thu nạp thêm người vào tổ chức, công ty, quân đội).",
-        "(Noun): Lính mới, nhân viên mới, thành viên mới gia nhập."
+        "(Verb - transitive): Tuyển dụng, chiêu mộ (nhân viên, tình nguyện viên, thành viên mới).",
+        "(Noun - countable): Tân binh, người mới gia nhập một tổ chức hoặc đội nhóm."
       ],
       "examples": [
-        "Major corporations frequently visit universities to **recruit** top-tier talent for their management programs.",
-        "The sergeant warmly welcomed each **recruit** as they arrived at the training camp."
+        "The community center hopes to **recruit** more volunteers for the weekend charity event.",
+        "Many universities **recruit** international students from all over the world.",
+        "As a new **recruit** to the team, she quickly learned how the studio operated."
       ],
       "tags": [
         "etymology",
         "latin",
-        "french",
-        "seed-11",
-        "hr"
+        "general"
       ],
       "file_path": "nodes/words/word-recruit.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-11T10:03:06+07:00",
       "degree": 4
     },
     {
       "id": "word-refine",
       "type": "word",
       "title": "refine",
-      "core_meaning": "Tinh chế, lọc sạch tạp chất, trau chuốt tối ưu",
-      "origin": "re- ('lại, thêm nữa') + fine (< Latin finis 'độ hoàn thiện')",
+      "core_meaning": "Tinh luyện, lọc sạch tạp chất; trau dồi, cải tiến cho hoàn hảo hơn",
+      "origin": "re- (thoroughly) + fine (pure, finished < Latin finis 'end, limit')",
       "ipa_uk": "/rɪˈfaɪn/",
       "ipa_us": "/rɪˈfaɪn/",
       "audio_uk": "",
@@ -3331,32 +3632,31 @@
       "suffixes": [],
       "particles": [],
       "core_words": [],
-      "related": [
-        "word-finest",
-        "word-infinite"
-      ],
+      "related": [],
       "image": "assets/images/word-refine.jpg",
-      "image_caption": "Kim loại quý được nung luyện loại bỏ mọi tạp chất — minh họa sống động cho quá trình tinh luyện (refine).",
-      "formula": "[[prefix-re|re-]] *(làm kỹ lại)* + [[root-fin|fin-]] *(hoàn thiện tinh khiết)* → **refine**",
+      "image_caption": "Kim loại quý nóng chảy được rót ra thành thỏi vàng ròng sáng bóng, tách biệt hoàn toàn khỏi lớp tạp chất — minh họa sống động cho quá trình tinh luyện (refine).",
+      "formula": "[[prefix-re|re-]] *(lặp lại, làm kỹ hơn)* + [[root-fin|-fin-]] *(điểm kết thúc, sự hoàn tất)* → **refine**",
       "semantic_steps": [
-        "Bước 1 (Nghĩa gốc): Làm lại nhiều lần để đưa nguyên liệu tiến sát tới đích hoàn hảo (fine).",
-        "Bước 2 (Chuyển nghĩa lịch sử): Dùng trong luyện kim, lọc dầu để loại bỏ tạp chất.",
-        "Bước 3 (Nghĩa hiện đại): Tinh chỉnh thuật toán điều khiển, quy trình hoặc kỹ năng ngày càng sắc bén."
+        "Bước 1 (Nghĩa gốc): Kết hợp re- (làm kỹ lại) với fine (đạt đến độ thuần khiết, hoàn tất).",
+        "Bước 2 (Chuyển nghĩa lịch sử): Ban đầu dùng trong nghề luyện kim để chỉ việc nung nấu nhiều lần nhằm loại bỏ tạp chất.",
+        "Bước 3 (Nghĩa hiện đại): Mở rộng sang việc trau dồi kỹ năng, chỉnh sửa bản thảo hoặc cải tiến một ý tưởng cho sắc bén hơn."
       ],
       "meanings_vi": [
-        "(Verb): Tinh chế, lọc sạch (dầu, kim loại).",
-        "(Verb): Cải tiến, trau chuốt, tinh chỉnh (thuật toán, phương pháp)."
+        "(Verb - transitive): Tinh chế, tinh luyện, lọc sạch tạp chất (kim loại, đường, dầu).",
+        "(Verb - transitive): Trau dồi, cải tiến, làm cho tinh tế và hoàn thiện hơn (kỹ năng, ý tưởng, phong cách)."
       ],
       "examples": [
-        "Engineers spent months trying to **refine** the control algorithm to eliminate steady-state error."
+        "She spent several weeks trying to **refine** her essay before submitting it to the journal.",
+        "Sugar cane must be processed to **refine** it into white crystal sugar.",
+        "Regular practice helped him **refine** his pronunciation and speak more naturally."
       ],
       "tags": [
         "etymology",
         "latin",
-        "engineering"
+        "general"
       ],
       "file_path": "nodes/words/word-refine.md",
-      "updated_at": "2026-12-09T19:54:57+07:00",
+      "updated_at": "2026-12-11T10:03:06+07:00",
       "degree": 4
     },
     {
@@ -3489,12 +3789,12 @@
         "word-maintain"
       ],
       "image": "assets/images/word-retain.jpg",
-      "image_caption": "Đôi bàn tay khum chặt giữ lại nắm cát ẩm trên mặt nước không để trôi tuột — hình ảnh trực quan cho nghĩa gốc 'giữ chặt lại không để thất thoát' (re- + tenere) của retain.",
+      "image_caption": "Đôi bàn tay khum chặt giữ lại làn nước trong vắt cùng mầm lá xanh non không để trôi mất — hình ảnh trực quan cho nghĩa gốc 'giữ chặt lại không để thất thoát' (re- + tenere) của retain.",
       "formula": "[[prefix-re|re-]] *(ngược lại, giữ lại)* + [[root-tin|-tain (-tin-)]] *(nắm giữ)* → **retain**",
       "semantic_steps": [
         "Bước 1 (Nghĩa gốc): Nắm chặt lại ở phía sau để vật không trôi tuột hay thất thoát đi mất.",
         "Bước 2 (Chuyển nghĩa lịch sử): Mở rộng sang việc lưu giữ quyền sở hữu, nhân sự hoặc ký ức.",
-        "Bước 3 (Nghĩa hiện đại): Lưu giữ dữ liệu trong bộ nhớ khi mất điện, giữ nhiệt, giữ chân nhân tài."
+        "Bước 3 (Nghĩa hiện đại): Lưu giữ độ ẩm, giữ nhiệt, ghi nhớ kiến thức hoặc giữ chân nhân sự lâu dài."
       ],
       "meanings_vi": [
         "(Verb - transitive): Giữ lại, lưu giữ, không để mất đi (giữ nước, giữ nhiệt, giữ ký ức, giữ chân nhân sự hoặc quyền lợi).",
@@ -3511,7 +3811,7 @@
         "general"
       ],
       "file_path": "nodes/words/word-retain.md",
-      "updated_at": "2026-12-10T19:56:34+07:00",
+      "updated_at": "2026-12-11T10:03:06+07:00",
       "degree": 4
     },
     {
@@ -4347,6 +4647,21 @@
       "relation": "RELATED_TO"
     },
     {
+      "source": "word-evangelist",
+      "target": "prefix-eu",
+      "relation": "HAS_PREFIX"
+    },
+    {
+      "source": "word-evangelist",
+      "target": "root-angel",
+      "relation": "HAS_ROOT"
+    },
+    {
+      "source": "word-evangelist",
+      "target": "suffix-ist",
+      "relation": "HAS_SUFFIX"
+    },
+    {
       "source": "word-expense",
       "target": "prefix-ex",
       "relation": "HAS_PREFIX"
@@ -4415,6 +4730,16 @@
       "source": "word-gradually",
       "target": "word-upgrade",
       "relation": "RELATED_TO"
+    },
+    {
+      "source": "word-import",
+      "target": "prefix-im",
+      "relation": "HAS_PREFIX"
+    },
+    {
+      "source": "word-import",
+      "target": "root-port",
+      "relation": "HAS_ROOT"
     },
     {
       "source": "word-increase",
@@ -4712,16 +5037,6 @@
       "relation": "HAS_ROOT"
     },
     {
-      "source": "word-recruit",
-      "target": "word-decrease",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "word-recruit",
-      "target": "word-increase",
-      "relation": "RELATED_TO"
-    },
-    {
       "source": "word-refine",
       "target": "prefix-re",
       "relation": "HAS_PREFIX"
@@ -4730,16 +5045,6 @@
       "source": "word-refine",
       "target": "root-fin",
       "relation": "HAS_ROOT"
-    },
-    {
-      "source": "word-refine",
-      "target": "word-finest",
-      "relation": "RELATED_TO"
-    },
-    {
-      "source": "word-refine",
-      "target": "word-infinite",
-      "relation": "RELATED_TO"
     },
     {
       "source": "word-relate",

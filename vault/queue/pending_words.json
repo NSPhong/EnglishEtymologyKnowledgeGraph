@@ -152,36 +152,36 @@
     "task_type": "redraw_image",
     "note": "Mô tả mong muốn: Mùa quả chín ngọt ngào đền đáp trọn vẹn cho chi phí và công sức đầu tư ban đầu (pay off).",
     "source": "web",
-    "status": "error",
-    "agent_name": "Media Curator Subagent",
-    "stage_message": "Máy chủ sinh ảnh AI (gemini-nano-banana-3) đang quá tải HTTP 503 — vui lòng thử lại sau ít phút.",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Đã vẽ lại & cập nhật hình ảnh cho node phrasal_verb-pay-off (pay off)",
     "node_id": "phrasal_verb-pay-off",
     "created_at": "2026-12-10T19:30:39+07:00",
-    "updated_at": "2026-12-10T19:38:42+07:00"
+    "updated_at": "2026-12-11T10:01:54+07:00"
   },
   {
     "id": "q-1796907088-recruit",
     "term": "recruit",
     "note": "Mô tả mong muốn: Cái bắt tay chào đón thành viên mới gia nhập đội ngũ — hiện thân hiện đại của việc 'bổ sung cho tổ chức lớn mạnh thêm' (re- + cresc-).",
     "source": "web",
-    "status": "error",
-    "agent_name": "Media Curator Subagent",
-    "stage_message": "Máy chủ sinh ảnh AI (gemini-nano-banana-3) đang quá tải HTTP 503 — vui lòng thử lại sau ít phút.",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-recruit (recruit) vào Vault & Graph DB",
     "node_id": "word-recruit",
     "created_at": "2026-12-10T19:51:28+07:00",
-    "updated_at": "2026-12-10T19:56:34+07:00"
+    "updated_at": "2026-12-11T10:03:06+07:00"
   },
   {
     "id": "q-1796907128-refine",
     "term": "refine",
     "note": "Mô tả mong muốn: Kim loại quý được nung luyện loại bỏ mọi tạp chất — minh họa sống động cho quá trình tinh luyện (refine).",
     "source": "web",
-    "status": "error",
-    "agent_name": "Media Curator Subagent",
-    "stage_message": "Máy chủ sinh ảnh AI (gemini-nano-banana-3) đang quá tải HTTP 503 — vui lòng thử lại sau ít phút.",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-refine (refine) vào Vault & Graph DB",
     "node_id": "word-refine",
     "created_at": "2026-12-10T19:52:08+07:00",
-    "updated_at": "2026-12-10T19:56:34+07:00"
+    "updated_at": "2026-12-11T10:03:06+07:00"
   },
   {
     "id": "q-1796907251-retain",
@@ -202,11 +202,25 @@
     "feedback_category": "",
     "note": "",
     "source": "web",
-    "status": "queued",
-    "agent_name": "Pending",
-    "stage_message": "Đang chờ AI Agent xử lý",
-    "node_id": null,
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-evangelist (evangelist) vào Vault & Graph DB",
+    "node_id": "word-evangelist",
     "created_at": "2026-12-11T08:23:59+07:00",
-    "updated_at": "2026-12-11T08:23:59+07:00"
+    "updated_at": "2026-12-11T10:03:07+07:00"
+  },
+  {
+    "id": "q-1796957936-import",
+    "term": "import",
+    "task_type": "create_node",
+    "feedback_category": "",
+    "note": "",
+    "source": "web",
+    "status": "completed",
+    "agent_name": "Graph Linker Subagent",
+    "stage_message": "Hoàn tất lưu node word-import (import) vào Vault & Graph DB",
+    "node_id": "word-import",
+    "created_at": "2026-12-11T09:58:56+07:00",
+    "updated_at": "2026-12-11T10:03:07+07:00"
   }
 ]

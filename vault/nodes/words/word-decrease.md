@@ -16,17 +16,17 @@ particles: []
 core_words: []
 related: ["[[word-increase|increase]]", "[[word-recruit|recruit]]"]
 image: "assets/images/word-decrease.jpg"
-image_caption: "Năm chiếc lá thu nhỏ dần từ trái sang phải dưới đường mũi tên đi xuống — minh họa trực quan cho gốc sinh trưởng -cresc- kết hợp tiền tố hạ xuống de- (decrease)."
+image_caption: "Ba giọt nước pha lê mang họa tiết lá thu nhỏ dần từ trái sang phải dọc theo mũi tên cong đi xuống và lắng dịu ở đáy — biểu tượng cho sự suy giảm dần đều (de- + -cresc-)."
 tags: ["etymology", "latin"]
-updated_at: "2026-12-10T19:38:42+07:00"
+updated_at: "2026-12-11T10:01:53+07:00"
 ---
 
 # decrease
 
 **Core Meaning:** Giảm đi, suy giảm; sự sụt giảm | **Origin:** Latin decrescere (de- 'đi xuống' + crescere 'lớn lên')
 
-![Năm chiếc lá thu nhỏ dần từ trái sang phải dưới đường mũi tên đi xuống — minh họa trực quan cho gốc sinh trưởng -cresc- kết hợp tiền tố hạ xuống de- (decrease).](../../assets/images/word-decrease.jpg)
-*Năm chiếc lá thu nhỏ dần từ trái sang phải dưới đường mũi tên đi xuống — minh họa trực quan cho gốc sinh trưởng -cresc- kết hợp tiền tố hạ xuống de- (decrease).*
+![Ba giọt nước pha lê mang họa tiết lá thu nhỏ dần từ trái sang phải dọc theo mũi tên cong đi xuống và lắng dịu ở đáy — biểu tượng cho sự suy giảm dần đều (de- + -cresc-).](../../assets/images/word-decrease.jpg)
+*Ba giọt nước pha lê mang họa tiết lá thu nhỏ dần từ trái sang phải dọc theo mũi tên cong đi xuống và lắng dịu ở đáy — biểu tượng cho sự suy giảm dần đều (de- + -cresc-).*
 
 ## Logic Hình Thành Ngữ Nghĩa (Semantic Combination Logic)
 - **Công thức:** [[prefix-de|de-]] *(đi xuống)* + [[root-cresc|-cresc-]] *(mức tăng trưởng)* → **decrease**

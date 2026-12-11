@@ -11,9 +11,11 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 - [[word-decrease|decrease]] — Giảm đi, suy giảm; sự sụt giảm
 - [[word-degrade|degrade]] — Làm suy thoái, giảm sút chất lượng, hạ cấp
 - [[word-despair|despair]] — Sự tuyệt vọng; rơi vào tuyệt vọng (đối cực cùng gốc với prosper)
+- [[word-evangelist|evangelist]] — Người truyền bá nhiệt huyết; nhà truyền giáo, người mang tin lành
 - [[word-expense|expense]] — Chi phí, phí tổn, khoản tiền bỏ ra
 - [[word-finest|finest]] — Tốt nhất, thượng hạng, tinh xảo nhất; những người ưu tú nhất
 - [[word-gradually|gradually]] — Dần dần, từ từ, từng bước một
+- [[word-import|import]] — Nhập khẩu, đưa hàng hóa hoặc ý tưởng từ nước ngoài vào trong nước
 - [[word-increase|increase]] — Tăng lên, gia tăng; sự gia tăng
 - [[word-inferior|inferior]] — Thấp kém hơn (về chất lượng/cấp bậc); người cấp dưới
 - [[word-inferiority|inferiority]] — Sự thấp kém hơn; mặc cảm tự ti
@@ -29,8 +31,8 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 - [[word-prosper|prosper]] — Thịnh vượng, làm ăn phát đạt
 - [[word-prosperity|prosperity]] — Sự thịnh vượng, phồn vinh, sung túc
 - [[word-receive|receive]] — Nhận được, tiếp nhận, đón nhận
-- [[word-recruit|recruit]] — Tuyển dụng, chiêu mộ; lính mới, thành viên mới
-- [[word-refine|refine]] — Tinh chế, lọc sạch tạp chất, trau chuốt tối ưu
+- [[word-recruit|recruit]] — Tuyển dụng, chiêu mộ, bổ sung thành viên mới cho đội ngũ hoặc tổ chức
+- [[word-refine|refine]] — Tinh luyện, lọc sạch tạp chất; trau dồi, cải tiến cho hoàn hảo hơn
 - [[word-relate|relate]] — Liên hệ, kết nối; thuật lại câu chuyện; đồng cảm với ai đó
 - [[word-relationship|relationship]] — Mối quan hệ, sự gắn kết giữa con người, gia đình hoặc các sự vật
 - [[word-retain|retain]] — Giữ lại, lưu giữ, duy trì không để mất đi
@@ -52,7 +54,9 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 - [[prefix-ad|ad-]] — Hướng tới, tiến sát đến (biến thể ac-, at-)
 - [[prefix-con|con-]] — Cùng nhau, hội tụ, trọn vẹn (biến thể com-)
 - [[prefix-de|de-]] — Đi xuống, rời khỏi, làm giảm hoặc mất sạch
+- [[prefix-eu|eu-]] — Tốt đẹp, lành, thuận lợi
 - [[prefix-ex|ex-]] — Ra ngoài, xuất ra khỏi bên trong
+- [[prefix-im|im-]] — Vào trong, hướng vào bên trong (biến thể của in- trước b, m, p)
 - [[prefix-in|in-]] — 1) Không, chưa hề (phủ định) | 2) Vào trong, hướng vào
 - [[prefix-never|never-]] — Không bao giờ, tuyệt nhiên không
 - [[prefix-ob|ob-]] — Đối diện, chắn trước, cản trở (biến thể oc-, of-, op-)
@@ -63,6 +67,7 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 - [[prefix-to|to-]] — Hướng về phía nhau, tụ lại thành một (tiền tố Anh cổ)
 
 ## Roots
+- [[root-angel|-angel-]] — Sứ giả, người đưa tin, thông điệp
 - [[root-ceive|-ceive]] — Nắm bắt, thu nhận, cầm lấy (biến thể của cap- / -cept-)
 - [[root-cresc|-cresc-]] — Lớn lên, phát triển, mọc lên, gia tăng
 - [[root-cur|-cur-]] — Sự lo âu, sự quan tâm, chăm sóc tỉ mỉ
@@ -70,6 +75,7 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 - [[root-lat|-lat-]] — Mang đến, đưa lại, thuật lại (từ quá khứ phân từ Latin latus)
 - [[root-pens|-pens-]] — Treo lên để cân đo, trả tiền, chi tiêu, cân nhắc
 - [[root-pon|-pon-]] — Đặt, để, xếp vào vị trí (biến thể -pos-, -posit-)
+- [[root-port|-port-]] — Mang vác, chuyên chở, vận chuyển; cảng biển
 - [[root-sper|-sper-]] — Hy vọng, kỳ vọng, sự mong đợi
 - [[root-sta|-sta-]] — Đứng, đứng vững, trụ lại (biến thể -st-, -stat-, -sist-)
 - [[root-tact|-tact]] — Chạm vào, tiếp xúc, đụng đến (biến thể tang-)
@@ -90,6 +96,7 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 - [[suffix-ible|-ible]] — Có thể, mang khả năng (biến thể của -able)
 - [[suffix-ion|-ion]] — Hành động, quá trình hoặc trạng thái kết quả (danh từ)
 - [[suffix-ior|-ior]] — Hơn (hậu tố so sánh hơn gốc Latin)
+- [[suffix-ist|-ist]] — Người thực hành, người ủng hộ hoặc chuyên gia về một lĩnh vực
 - [[suffix-ity|-ity]] — Trạng thái, tình trạng, bản chất (tạo danh từ trừu tượng)
 - [[suffix-less|-less]] — Ít hơn, kém đi; hoặc không có
 - [[suffix-ly|-ly]] — Một cách... (biến tính từ thành trạng từ chỉ cách thức)

@@ -16,17 +16,17 @@ particles: ["[[particle-off|off]]"]
 core_words: ["[[word-expense|expense]]"]
 related: ["[[collocation-at-the-expense-of|at the expense of]]", "[[word-compensate|compensate]]"]
 image: "assets/images/phrasal_verb-pay-off.jpg"
-image_caption: "Mùa quả chín ngọt ngào đền đáp trọn vẹn cho chi phí và công sức đầu tư ban đầu (pay off)."
+image_caption: "Cây ăn quả sai trĩu quả chín vàng đỏ dưới nắng ấm cùng bình tưới và xẻng nhỏ dưới gốc — hình ảnh mùa thu hoạch đền đáp trọn vẹn cho công sức và chi phí đầu tư ban đầu (pay off)."
 tags: ["etymology", "phrasal-verb", "finance"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-11T10:01:54+07:00"
 ---
 
 # pay off
 
 **Core Meaning:** Đem lại thành quả xứng đáng; trả dứt điểm khoản nợ | **Origin:** Core verb pay (thanh toán chi phí) + spatial particle off (giải quyết dứt điểm, tách bỏ gánh nặng)
 
-![Mùa quả chín ngọt ngào đền đáp trọn vẹn cho chi phí và công sức đầu tư ban đầu (pay off).](../../assets/images/phrasal_verb-pay-off.jpg)
-*Mùa quả chín ngọt ngào đền đáp trọn vẹn cho chi phí và công sức đầu tư ban đầu (pay off).*
+![Cây ăn quả sai trĩu quả chín vàng đỏ dưới nắng ấm cùng bình tưới và xẻng nhỏ dưới gốc — hình ảnh mùa thu hoạch đền đáp trọn vẹn cho công sức và chi phí đầu tư ban đầu (pay off).](../../assets/images/phrasal_verb-pay-off.jpg)
+*Cây ăn quả sai trĩu quả chín vàng đỏ dưới nắng ấm cùng bình tưới và xẻng nhỏ dưới gốc — hình ảnh mùa thu hoạch đền đáp trọn vẹn cho công sức và chi phí đầu tư ban đầu (pay off).*
 
 ## Logic Hình Thành Ngữ Nghĩa (Semantic Combination Logic)
 - **Công thức:** **pay** *(chi trả)* + [[particle-off|off]] *(tách bỏ dứt điểm nợ nần)* → **pay off**
