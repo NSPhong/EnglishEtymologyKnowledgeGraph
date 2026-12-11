@@ -36,6 +36,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from backend.graph_db import VaultGraphManager
+from backend.tts_service import synthesize_and_cache_tts
 from backend.watcher import VaultFileWatcher
 
 DEFAULT_VAULT_DIR = PROJECT_ROOT / "vault"
@@ -630,6 +631,45 @@ class EtymologyRequestHandler(BaseHTTPRequestHandler):
                     feedback_category=feedback_category,
                 )
                 self._send_json(item, status=HTTPStatus.OK)
+                return
+
+            if path == "/api/tts/sentence":
+                body = self._read_json_body()
+                raw_text = str(body.get("text") or "").strip()
+                if not raw_text:
+                    self._send_error_json("Field 'text' is required", HTTPStatus.BAD_REQUEST)
+                    return
+                raw_node_id = str(body.get("node_id") or "").strip()
+                accent = "uk" if str(body.get("accent") or "us").strip().lower() == "uk" else "us"
+                kind = "word" if str(body.get("kind") or "example").strip().lower() == "word" else "example"
+
+                existing_node = manager.get_node(raw_node_id) if raw_node_id else None
+                resolved_nid = existing_node["id"] if existing_node else (raw_node_id or "general")
+                is_morpheme = bool(
+                    existing_node and existing_node.get("type") in ("prefix", "root", "suffix")
+                )
+
+                tts_res = synthesize_and_cache_tts(
+                    vault_dir=self.app_server.vault_dir,
+                    node_id=resolved_nid,
+                    text=raw_text,
+                    accent=accent,
+                    kind=kind,
+                    is_morpheme=is_morpheme,
+                )
+
+                # When synthesizing missing word/phrase pronunciation (`kind="word"`),
+                # persist `audio_us` / `audio_uk` back into the Vault node for offline/APK reuse.
+                node_updated = False
+                if kind == "word" and existing_node is not None:
+                    audio_field = f"audio_{accent}"
+                    if existing_node.get(audio_field) != tts_res["audio_path"]:
+                        patched = dict(existing_node)
+                        patched[audio_field] = tts_res["audio_path"]
+                        manager.upsert_node(patched)
+                        node_updated = True
+
+                self._send_json({**tts_res, "node_updated": node_updated}, status=HTTPStatus.OK)
                 return
 
             if path == "/api/resync":

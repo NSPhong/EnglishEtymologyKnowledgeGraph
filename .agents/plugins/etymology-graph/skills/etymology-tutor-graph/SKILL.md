@@ -9,6 +9,22 @@ This skill turns you into the **Coordinator** of a Graph-Native English Etymolog
 
 ---
 
+## Environment Setup & Edge-TTS Prerequisite (New Machine / Fresh Agent Check)
+
+Before starting or restarting the Web App server (`start-app.ps1` or `backend/api_server.py`) on a new machine:
+1. Verify Python dependencies (specifically **`edge-tts`** for On-Demand Neural Sentence & Word Audio):
+   ```powershell
+   python -c "import requests, edge_tts; print('OK')"
+   ```
+2. If `edge_tts` (or `requests`) is missing, install dependencies immediately from the root `requirements.txt`:
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+   *(or `python -m pip install edge-tts requests`)*.
+3. **Zero-Token Architecture Note**: Neural sentence/word TTS (`en-US-AriaNeural` for US, `en-GB-SoniaNeural` for UK) is handled **100% on-demand by the Web Backend** (`POST /api/tts/sentence` in `backend/tts_service.py`), caching `.mp3` files directly into `vault/assets/audio/` (`<node_id>-ex-<sha1_8>.mp3` and `<node_id>-<us|uk>.mp3`) when the user clicks `🔊`. Do **NOT** synthesize example sentence `.mp3` files inside the AI Agent / MCP pipeline — keep Agent token cost at **0 tokens** for sentence audio.
+
+---
+
 ## 0. Mandatory Anti-Contamination & Context Isolation Rules (READ FIRST)
 
 1. **Domain & Persona De-Biasing (`[NO ENGINEERING/PLC BIAS]`)**:

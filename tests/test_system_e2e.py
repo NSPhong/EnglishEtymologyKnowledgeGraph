@@ -323,6 +323,50 @@ def test_rest_api_watcher_and_smart_delete() -> None:
             assert any(i["term"] == "resilient" and i["status"] == "analyzing_etymology" for i in q_list["items"])
             assert any(i["id"] == q_redraw["id"] and i["task_type"] == "redraw_image" for i in q_list["items"])
 
+            # 4b. On-Demand Neural Edge-TTS Audio Cache (`POST /api/tts/sentence`)
+            tts_payload = {
+                "node_id": "word-prosperity",
+                "text": "Long-term **prosperity** relies on [[prefix-pro|forward]] planning.",
+                "accent": "us",
+                "kind": "example",
+            }
+            r_tts1 = sess.post(f"{base}/api/tts/sentence", json=tts_payload, timeout=25)
+            assert r_tts1.status_code == 200, f"POST /api/tts/sentence failed: {r_tts1.status_code} {r_tts1.text}"
+            tts_data1 = r_tts1.json()
+            assert tts_data1["cached"] is False, f"First TTS call must synthesize fresh MP3: {tts_data1}"
+            assert tts_data1["voice"] == "en-US-AriaNeural"
+            assert "**" not in tts_data1["cleaned_text"] and "[[" not in tts_data1["cleaned_text"]
+            assert tts_data1["audio_path"].startswith("assets/audio/word-prosperity-ex-") and tts_data1["audio_path"].endswith(".mp3")
+            tts_mp3_file = tmp_vault / tts_data1["audio_path"]
+            assert tts_mp3_file.is_file() and tts_mp3_file.stat().st_size > 1024, (
+                f"Expected synthesized MP3 > 1KB, got {tts_mp3_file} ({tts_mp3_file.stat().st_size if tts_mp3_file.exists() else 0}B)"
+            )
+            r_mp3_http = sess.get(f"{base}{tts_data1['url']}", timeout=5)
+            assert r_mp3_http.status_code == 200 and len(r_mp3_http.content) > 1024
+
+            # Second identical call MUST hit Vault cache immediately (`cached: True`)
+            r_tts2 = sess.post(f"{base}/api/tts/sentence", json=tts_payload, timeout=5)
+            assert r_tts2.status_code == 200
+            tts_data2 = r_tts2.json()
+            assert tts_data2["cached"] is True and tts_data2["audio_path"] == tts_data1["audio_path"], (
+                f"Second TTS call did not return cached=True: {tts_data2}"
+            )
+
+            # Word-level TTS (`kind="word"`) on a node missing `audio_us` auto-persists `audio_us` onto the Vault node
+            r_tts_word = sess.post(
+                f"{base}/api/tts/sentence",
+                json={"node_id": "word-zzsper", "text": "prosper", "accent": "us", "kind": "word"},
+                timeout=25,
+            )
+            assert r_tts_word.status_code == 200
+            tts_word_data = r_tts_word.json()
+            assert tts_word_data["audio_path"] == "assets/audio/word-zzsper-us.mp3"
+            assert (tmp_vault / tts_word_data["audio_path"]).stat().st_size > 1024
+            zz_after_tts = sess.get(f"{base}/api/nodes/word-zzsper?depth=1", timeout=5).json()["node"]
+            assert zz_after_tts.get("audio_us") == "assets/audio/word-zzsper-us.mp3", (
+                f"Expected word TTS to persist audio_us into Vault node, got: {zz_after_tts.get('audio_us')}"
+            )
+
             # 5. SMART DELETE with `cleanup_orphans=true`:
             # `root-sper` MUST be preserved (still shared with `prosperity`, `despair`, `prosper`),
             # while exclusive `prefix-zztest` MUST be detected & cleaned up!

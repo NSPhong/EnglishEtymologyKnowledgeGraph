@@ -2,7 +2,7 @@
 id: "word-retain"
 type: "word"
 title: "retain"
-core_meaning: "Giữ lại, lưu giữ, duy trì không để mất"
+core_meaning: "Giữ lại, lưu giữ, duy trì không để mất đi"
 origin: "Old French retenir < Latin retinere (re- 'giữ lại' + tenere 'nắm giữ')"
 ipa_uk: "/rɪˈteɪn/"
 ipa_us: "/rɪˈteɪn/"
@@ -15,18 +15,18 @@ suffixes: []
 particles: []
 core_words: []
 related: ["[[word-pertinent|pertinent]]", "[[word-maintain|maintain]]"]
-image: "assets/images/word-retain.png"
-image_caption: "Tụ điện lưu giữ năng lượng và thông số hệ thống không cho thất thoát khi cúp nguồn (retain)."
-tags: ["etymology", "latin", "engineering"]
-updated_at: "2026-12-09T19:54:57+07:00"
+image: "assets/images/word-retain.jpg"
+image_caption: "Đôi bàn tay khum chặt giữ lại nắm cát ẩm trên mặt nước không để trôi tuột — hình ảnh trực quan cho nghĩa gốc 'giữ chặt lại không để thất thoát' (re- + tenere) của retain."
+tags: ["etymology", "latin", "general"]
+updated_at: "2026-12-10T19:56:34+07:00"
 ---
 
 # retain
 
-**Core Meaning:** Giữ lại, lưu giữ, duy trì không để mất | **Origin:** Old French retenir < Latin retinere (re- 'giữ lại' + tenere 'nắm giữ')
+**Core Meaning:** Giữ lại, lưu giữ, duy trì không để mất đi | **Origin:** Old French retenir < Latin retinere (re- 'giữ lại' + tenere 'nắm giữ')
 
-![Tụ điện lưu giữ năng lượng và thông số hệ thống không cho thất thoát khi cúp nguồn (retain).](../../assets/images/word-retain.png)
-*Tụ điện lưu giữ năng lượng và thông số hệ thống không cho thất thoát khi cúp nguồn (retain).*
+![Đôi bàn tay khum chặt giữ lại nắm cát ẩm trên mặt nước không để trôi tuột — hình ảnh trực quan cho nghĩa gốc 'giữ chặt lại không để thất thoát' (re- + tenere) của retain.](../../assets/images/word-retain.jpg)
+*Đôi bàn tay khum chặt giữ lại nắm cát ẩm trên mặt nước không để trôi tuột — hình ảnh trực quan cho nghĩa gốc 'giữ chặt lại không để thất thoát' (re- + tenere) của retain.*
 
 ## Logic Hình Thành Ngữ Nghĩa (Semantic Combination Logic)
 - **Công thức:** [[prefix-re|re-]] *(ngược lại, giữ lại)* + [[root-tin|-tain (-tin-)]] *(nắm giữ)* → **retain**
@@ -35,7 +35,10 @@ updated_at: "2026-12-09T19:54:57+07:00"
 - Bước 3 (Nghĩa hiện đại): Lưu giữ dữ liệu trong bộ nhớ khi mất điện, giữ nhiệt, giữ chân nhân tài.
 
 ## Nghĩa Tiếng Việt (Vietnamese Meaning)
-1. (Verb): Giữ lại, lưu giữ, duy trì (dữ liệu, nhiệt lượng, nhân sự, quyền lợi).
+1. (Verb - transitive): Giữ lại, lưu giữ, không để mất đi (giữ nước, giữ nhiệt, giữ ký ức, giữ chân nhân sự hoặc quyền lợi).
+2. (Verb - transitive): Duy trì, bảo lưu (một thói quen, truyền thống hoặc đặc tính vốn có).
 
 ## Câu Ví Dụ (Example Sentences)
-- Even when the main power fails, the PLC uses a backup capacitor to **retain** critical system parameters.
+- Clay soil tends to **retain** moisture much longer than sandy ground after heavy rain.
+- Despite moving abroad for university, she managed to **retain** her fluency in her native language.
+- The company introduced flexible hours to **retain** experienced staff over the long term.

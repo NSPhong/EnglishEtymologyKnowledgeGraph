@@ -321,6 +321,18 @@ export const api = {
     });
   },
 
+  synthesizeTts({ nodeId = '', text = '', accent = 'us', kind = 'example' } = {}) {
+    return requestJson('/api/tts/sentence', {
+      method: 'POST',
+      body: JSON.stringify({
+        node_id: String(nodeId || '').trim(),
+        text: String(text || '').trim(),
+        accent: String(accent || 'us').trim().toLowerCase(),
+        kind: String(kind || 'example').trim().toLowerCase(),
+      }),
+    });
+  },
+
   deleteNode(nodeId, cleanupOrphans = false) {
     const encoded = encodeURIComponent(nodeId);
     const flag = cleanupOrphans ? 'true' : 'false';

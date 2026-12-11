@@ -214,5 +214,61 @@
     "term": "pay off",
     "status": "error",
     "message": "Máy chủ sinh ảnh AI (gemini-nano-banana-3) đang quá tải HTTP 503 — vui lòng thử lại sau ít phút."
+  },
+  {
+    "id": "act-1796907088811-28",
+    "timestamp": "2026-12-10T19:51:28+07:00",
+    "agent_name": "Queue Manager",
+    "term": "recruit",
+    "status": "queued",
+    "message": "Đã thêm 'recruit' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796907128661-29",
+    "timestamp": "2026-12-10T19:52:08+07:00",
+    "agent_name": "Queue Manager",
+    "term": "refine",
+    "status": "queued",
+    "message": "Đã thêm 'refine' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796907251999-30",
+    "timestamp": "2026-12-10T19:54:11+07:00",
+    "agent_name": "Queue Manager",
+    "term": "retain",
+    "status": "queued",
+    "message": "Đã thêm 'retain' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1796907394189-31",
+    "timestamp": "2026-12-10T19:56:34+07:00",
+    "agent_name": "Graph Linker Subagent",
+    "term": "retain",
+    "status": "completed",
+    "message": "Hoàn tất lưu node word-retain (retain) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1796907394469-32",
+    "timestamp": "2026-12-10T19:56:34+07:00",
+    "agent_name": "Media Curator Subagent",
+    "term": "recruit",
+    "status": "error",
+    "message": "Máy chủ sinh ảnh AI (gemini-nano-banana-3) đang quá tải HTTP 503 — vui lòng thử lại sau ít phút."
+  },
+  {
+    "id": "act-1796907394479-33",
+    "timestamp": "2026-12-10T19:56:34+07:00",
+    "agent_name": "Media Curator Subagent",
+    "term": "refine",
+    "status": "error",
+    "message": "Máy chủ sinh ảnh AI (gemini-nano-banana-3) đang quá tải HTTP 503 — vui lòng thử lại sau ít phút."
+  },
+  {
+    "id": "act-1796952239056-34",
+    "timestamp": "2026-12-11T08:23:59+07:00",
+    "agent_name": "Queue Manager",
+    "term": "evangelist",
+    "status": "queued",
+    "message": "Đã thêm 'evangelist' vào hàng đợi (web)"
   }
 ]

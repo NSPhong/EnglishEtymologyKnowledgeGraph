@@ -421,6 +421,7 @@ function renderNodeDetailCard(node, components = {}, subgraph = {}) {
       ttsBtn.addEventListener('click', () => {
         ttsBtn.classList.add('playing');
         speakSentence(exSentence, 'en-US', {
+          nodeId: node.id,
           onEnd: () => ttsBtn.classList.remove('playing'),
           onError: (msg) => {
             ttsBtn.classList.remove('playing');

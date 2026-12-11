@@ -33,7 +33,7 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 - [[word-refine|refine]] — Tinh chế, lọc sạch tạp chất, trau chuốt tối ưu
 - [[word-relate|relate]] — Liên hệ, kết nối; thuật lại câu chuyện; đồng cảm với ai đó
 - [[word-relationship|relationship]] — Mối quan hệ, sự gắn kết giữa con người, gia đình hoặc các sự vật
-- [[word-retain|retain]] — Giữ lại, lưu giữ, duy trì không để mất
+- [[word-retain|retain]] — Giữ lại, lưu giữ, duy trì không để mất đi
 - [[word-secure|secure]] — An toàn, vững chắc; siết chặt, bảo đảm đạt được
 - [[word-securely|securely]] — Một cách chắc chắn, chặt chẽ; một cách an toàn, bảo mật
 - [[word-security|security]] — Sự an toàn, an ninh, hệ thống bảo mật

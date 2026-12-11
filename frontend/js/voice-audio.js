@@ -3,10 +3,11 @@
  * Supports offline /vault/assets/audio/*.mp3 with automatic Web Speech TTS fallback (en-GB / en-US).
  */
 
-import { resolveVaultAssetUrl } from './api.js';
+import { api, resolveVaultAssetUrl } from './api.js';
 
 let activeAudio = null;
 let cachedVoices = [];
+let playbackSeq = 0;
 
 function refreshVoices() {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -23,6 +24,27 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   }
 }
 
+function rankVoiceQuality(voice) {
+  const name = String(voice?.name || '');
+  const isDesktop = /\bdesktop\b/i.test(name);
+  if (!isDesktop && /aria|sonia|natural|neural|jenny|guy|ryan|libby/i.test(name)) {
+    return 4; // Tier 1: Aria / Sonia / Natural / Neural
+  }
+  if (!isDesktop && /google/i.test(name)) {
+    return 3; // Tier 2: Google voices
+  }
+  if (!isDesktop) {
+    return 2; // Tier 3: Other non-Desktop system voices
+  }
+  return 1; // Tier 4: Legacy Microsoft Desktop voices pushed last
+}
+
+function pickHighestRankedVoice(candidates) {
+  if (!candidates || !candidates.length) return null;
+  const sorted = [...candidates].sort((a, b) => rankVoiceQuality(b) - rankVoiceQuality(a));
+  return sorted[0];
+}
+
 function selectBestVoice(langCode = 'en-US') {
   if (!cachedVoices.length) refreshVoices();
   if (!cachedVoices.length) return null;
@@ -30,16 +52,17 @@ function selectBestVoice(langCode = 'en-US') {
   const target = langCode.toLowerCase();
   const exact = cachedVoices.filter((v) => (v.lang || '').toLowerCase() === target);
   if (exact.length) {
-    // Prefer natural / Google / Microsoft online or high-quality voices when available
-    const preferred = exact.find((v) => /natural|google|microsoft|neural|daniel|samantha|libby|ryan|aria/i.test(v.name));
-    return preferred || exact[0];
+    return pickHighestRankedVoice(exact);
+  }
+
+  const regional = cachedVoices.filter((v) => (v.lang || '').toLowerCase().startsWith(target));
+  if (regional.length) {
+    return pickHighestRankedVoice(regional);
   }
 
   const prefix = target.split('-')[0];
-  const regional = cachedVoices.find((v) => (v.lang || '').toLowerCase().startsWith(target));
-  if (regional) return regional;
-
-  return cachedVoices.find((v) => (v.lang || '').toLowerCase().startsWith(prefix)) || null;
+  const sameLang = cachedVoices.filter((v) => (v.lang || '').toLowerCase().startsWith(prefix));
+  return pickHighestRankedVoice(sameLang);
 }
 
 /**
@@ -63,6 +86,7 @@ export function cleanTextForSpeech(rawText = '', isMorpheme = false) {
 }
 
 export function stopAllAudio() {
+  playbackSeq += 1;
   if (activeAudio) {
     try {
       activeAudio.pause();
@@ -119,27 +143,122 @@ export function speakWithTts(text, lang = 'en-US', { rate = 0.96, onStart, onEnd
   return true;
 }
 
-/**
- * Speaks an example sentence (stripping **bold** markers automatically).
- */
-export function speakSentence(sentenceMarkdown, lang = 'en-US', callbacks = {}) {
-  const plain = cleanTextForSpeech(sentenceMarkdown, false);
-  return speakWithTts(plain, lang, { rate: 0.95, ...callbacks });
+function playAudioElementUrl(audioUrl, seqToken, { onStart, onEnd, onFail } = {}) {
+  if (!audioUrl || seqToken !== playbackSeq) {
+    if (seqToken === playbackSeq && onFail) onFail();
+    return;
+  }
+
+  let failed = false;
+  const failOnce = () => {
+    if (failed) return;
+    failed = true;
+    if (activeAudio === audio) {
+      activeAudio = null;
+    }
+    if (seqToken === playbackSeq && onFail) {
+      onFail();
+    }
+  };
+
+  let audio = null;
+  try {
+    audio = new Audio(audioUrl);
+    activeAudio = audio;
+
+    audio.onplay = () => {
+      if (seqToken === playbackSeq && onStart) onStart();
+    };
+    audio.onended = () => {
+      if (activeAudio === audio) activeAudio = null;
+      if (seqToken === playbackSeq && onEnd) onEnd();
+    };
+    audio.onerror = () => {
+      failOnce();
+    };
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        failOnce();
+      });
+    }
+  } catch {
+    failOnce();
+  }
 }
 
 /**
- * Plays local Vault pronunciation MP3/OGG if available (`node.audio_uk` / `node.audio_us`),
- * falling back seamlessly to `window.speechSynthesis` (`en-GB` or `en-US`) on missing file or error.
+ * Speaks an example sentence via Backend Edge-TTS Vault MP3 cache (`en-US-AriaNeural`),
+ * automatically falling back to browser Web Speech TTS when offline.
  */
-export function playNodePronunciation(node, accent = 'uk', { onStart, onEnd, onFallbackTts, onError } = {}) {
+export async function speakSentence(sentenceMarkdown, lang = 'en-US', callbacks = {}) {
+  const { nodeId = '', onStart, onEnd, onError } = callbacks || {};
+  const plain = cleanTextForSpeech(sentenceMarkdown, false);
+  if (!plain) {
+    if (onEnd) onEnd();
+    return false;
+  }
+
+  stopAllAudio();
+  const seqToken = playbackSeq;
+  const accent = String(lang || 'en-US').toLowerCase().includes('gb') ? 'uk' : 'us';
+
+  const fallbackOffline = () => {
+    if (seqToken !== playbackSeq) return;
+    speakWithTts(plain, lang, { rate: 0.95, onStart, onEnd, onError });
+  };
+
+  try {
+    const res = await api.synthesizeTts({
+      nodeId,
+      text: sentenceMarkdown,
+      accent,
+      kind: 'example',
+    });
+    if (seqToken !== playbackSeq) return true;
+    const targetUrl = resolveVaultAssetUrl(res.audio_path || res.url);
+    playAudioElementUrl(targetUrl, seqToken, {
+      onStart,
+      onEnd,
+      onFail: fallbackOffline,
+    });
+    return true;
+  } catch {
+    fallbackOffline();
+    return true;
+  }
+}
+
+/**
+ * Plays local Vault pronunciation MP3/OGG if available (`node.audio_uk` / `node.audio_us`);
+ * if missing, synthesizes & caches `<node_id>-<uk|us>.mp3` via Backend Edge-TTS (`en-US-AriaNeural`
+ * / `en-GB-SoniaNeural`), falling back seamlessly to `window.speechSynthesis` when offline.
+ */
+export async function playNodePronunciation(
+  node,
+  accent = 'uk',
+  { onStart, onEnd, onFallbackTts, onError } = {}
+) {
   if (!node) return;
   const isUk = String(accent).toLowerCase() === 'uk';
+  const normAccent = isUk ? 'uk' : 'us';
   const lang = isUk ? 'en-GB' : 'en-US';
-  const audioField = isUk ? node.audio_uk : node.audio_us;
+  const fieldKey = isUk ? 'audio_uk' : 'audio_us';
+  const audioField = node[fieldKey];
   const isMorpheme = ['prefix', 'root', 'suffix'].includes(node.type);
   const spokenTitle = cleanTextForSpeech(node.title || '', isMorpheme);
 
-  const fallbackToSpeech = () => {
+  if (!spokenTitle) {
+    if (onEnd) onEnd();
+    return;
+  }
+
+  stopAllAudio();
+  const seqToken = playbackSeq;
+
+  const fallbackToBrowserSpeech = () => {
+    if (seqToken !== playbackSeq) return;
     if (onFallbackTts) onFallbackTts(lang);
     speakWithTts(spokenTitle, lang, {
       rate: isMorpheme ? 0.88 : 0.94,
@@ -149,50 +268,43 @@ export function playNodePronunciation(node, accent = 'uk', { onStart, onEnd, onF
     });
   };
 
-  if (!audioField || !String(audioField).trim()) {
-    fallbackToSpeech();
-    return;
-  }
-
-  stopAllAudio();
-  const audioUrl = resolveVaultAssetUrl(audioField);
-  if (!audioUrl) {
-    fallbackToSpeech();
-    return;
-  }
-
-  let fallbackTriggered = false;
-  const triggerFallbackOnce = () => {
-    if (fallbackTriggered) return;
-    fallbackTriggered = true;
-    activeAudio = null;
-    fallbackToSpeech();
+  const synthesizeViaEdgeTts = async () => {
+    if (seqToken !== playbackSeq) return;
+    try {
+      const res = await api.synthesizeTts({
+        nodeId: node.id || '',
+        text: spokenTitle,
+        accent: normAccent,
+        kind: 'word',
+      });
+      if (seqToken !== playbackSeq) return;
+      if (res && res.audio_path) {
+        node[fieldKey] = res.audio_path;
+      }
+      const cachedUrl = resolveVaultAssetUrl((res && (res.audio_path || res.url)) || '');
+      playAudioElementUrl(cachedUrl, seqToken, {
+        onStart,
+        onEnd,
+        onFail: fallbackToBrowserSpeech,
+      });
+    } catch {
+      fallbackToBrowserSpeech();
+    }
   };
 
-  try {
-    const audio = new Audio(audioUrl);
-    activeAudio = audio;
-
-    audio.onplay = () => {
-      if (onStart) onStart();
-    };
-    audio.onended = () => {
-      activeAudio = null;
-      if (onEnd) onEnd();
-    };
-    audio.onerror = () => {
-      triggerFallbackOnce();
-    };
-
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        triggerFallbackOnce();
+  if (audioField && String(audioField).trim()) {
+    const existingUrl = resolveVaultAssetUrl(audioField);
+    if (existingUrl) {
+      playAudioElementUrl(existingUrl, seqToken, {
+        onStart,
+        onEnd,
+        onFail: synthesizeViaEdgeTts,
       });
+      return;
     }
-  } catch {
-    triggerFallbackOnce();
   }
+
+  await synthesizeViaEdgeTts();
 }
 
 /**
