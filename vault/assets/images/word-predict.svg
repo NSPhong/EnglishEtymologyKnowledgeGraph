@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="word-predict">
+  <defs>
+    <linearGradient id="bgPred" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bgPred)"/>
+  <!-- Horizon / rolling hills -->
+  <path d="M 0 380 Q 160 340 340 375 T 640 355 L 640 480 L 0 480 Z" fill="#0F172A"/>
+  <!-- Telescope / spyglass pointing forward toward future clouds -->
+  <g transform="translate(80, 290) rotate(-18)">
+    <rect x="0" y="18" width="75" height="24" rx="6" fill="#D97706"/>
+    <rect x="70" y="12" width="75" height="36" rx="8" fill="#F59E0B"/>
+    <rect x="140" y="6" width="55" height="48" rx="8" fill="#FBBF24"/>
+    <ellipse cx="195" cy="30" rx="10" ry="24" fill="#38BDF8" stroke="#E0F2FE" stroke-width="3"/>
+  </g>
+  <!-- Forward sightline cone / dashed look-ahead beam -->
+  <path d="M 275 235 L 405 145" stroke="#38BDF8" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <path d="M 285 262 L 430 275" stroke="#38BDF8" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <!-- Storm clouds ahead -->
+  <g transform="translate(365, 95)">
+    <ellipse cx="95" cy="85" rx="95" ry="42" fill="url(#cloudGrad)"/>
+    <circle cx="55" cy="60" r="42" fill="#475569"/>
+    <circle cx="115" cy="48" r="50" fill="#64748B"/>
+    <circle cx="160" cy="70" r="36" fill="#475569"/>
+    <!-- Lightning bolt -->
+    <polygon points="105,112 82,158 104,158 92,202 135,144 112,144" fill="#FACC15"/>
+    <!-- Raindrops -->
+    <line x1="45" y1="138" x2="35" y2="168" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <line x1="155" y1="138" x2="145" y2="168" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <line x1="185" y1="126" x2="175" y2="156" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

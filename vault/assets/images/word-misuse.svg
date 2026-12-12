@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="misuse mnemonic illustration">
+  <defs>
+    <linearGradient id="bgMisuse" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="480" rx="24" fill="url(#bgMisuse)"/>
+
+  <!-- Wooden plank -->
+  <rect x="90" y="340" width="460" height="72" rx="10" fill="#B45309" stroke="#78350F" stroke-width="4"/>
+  <line x1="115" y1="365" x2="290" y2="365" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="340" y1="388" x2="520" y2="388" stroke="#92400E" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Bent nail sticking out of plank -->
+  <path d="M 320 340 L 320 296 L 340 264" fill="none" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="342" cy="262" rx="14" ry="5" transform="rotate(32 342 262)" fill="#E2E8F0"/>
+
+  <!-- Fragile Laptop / Tablet or Glass Bottle being misused as a hammer! Let's draw a smartphone/tablet hitting the nail -->
+  <g transform="translate(275 180) rotate(-25)">
+    <rect x="-125" y="-42" width="185" height="96" rx="14" fill="#334155" stroke="#94A3B8" stroke-width="4"/>
+    <rect x="-110" y="-30" width="150" height="72" rx="6" fill="#0EA5E9"/>
+    <!-- Cracked screen lines from misuse -->
+    <path d="M 15 40 L -10 10 L -35 22 M -10 10 L 5 -18 M -10 10 L -42 -8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="15" cy="40" r="6" fill="#F43F5E"/>
+  </g>
+
+  <!-- Impact warning sparks -->
+  <g stroke="#F43F5E" stroke-width="4.5" stroke-linecap="round">
+    <line x1="368" y1="226" x2="394" y2="206"/>
+    <line x1="378" y1="252" x2="412" y2="250"/>
+    <line x1="312" y1="238" x2="286" y2="220"/>
+  </g>
+
+  <!-- Red prohibition / wrong badge -->
+  <circle cx="490" cy="120" r="52" fill="#450A0A" stroke="#EF4444" stroke-width="5"/>
+  <path d="M 468 98 L 512 142 M 512 98 L 468 142" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/>
+</svg>

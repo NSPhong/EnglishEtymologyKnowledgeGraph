@@ -16,7 +16,7 @@ import re
 import threading
 from typing import Any
 
-VOICE_US = "en-US-AriaNeural"
+VOICE_US = "en-US-AndrewNeural"
 VOICE_UK = "en-GB-SoniaNeural"
 
 _GLOBAL_LOCK = threading.Lock()

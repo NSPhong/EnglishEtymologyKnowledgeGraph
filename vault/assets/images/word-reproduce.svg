@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="word-reproduce">
+  <defs>
+    <linearGradient id="bgRepro" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEFCE8"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bgRepro)"/>
+  <!-- Table surface -->
+  <rect x="0" y="370" width="640" height="110" fill="#0B1120"/>
+  <!-- Left Original Canvas -->
+  <g transform="translate(75, 115)">
+    <rect x="0" y="0" width="190" height="235" rx="14" fill="url(#canvasBg)" stroke="#F59E0B" stroke-width="6"/>
+    <!-- Stem & Leaves -->
+    <path d="M 95 195 Q 95 140 95 95" fill="none" stroke="#16A34A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 95 155 Q 60 140 55 118 Q 82 122 95 155 Z" fill="#22C55E"/>
+    <path d="M 95 145 Q 130 130 135 108 Q 108 112 95 145 Z" fill="#22C55E"/>
+    <!-- Blossom -->
+    <circle cx="95" cy="72" r="24" fill="#F43F5E"/>
+    <circle cx="72" cy="86" r="18" fill="#FB7185"/>
+    <circle cx="118" cy="86" r="18" fill="#FB7185"/>
+    <circle cx="95" cy="86" r="14" fill="#FACC15"/>
+  </g>
+  <!-- Curved Golden Re-create Arrow -->
+  <path d="M 278 135 Q 320 82 362 135" fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 345 128 L 366 138 L 364 114" fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Equals / Copy Badge in middle -->
+  <rect x="292" y="218" width="56" height="40" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+  <line x1="306" y1="232" x2="334" y2="232" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <line x1="306" y1="244" x2="334" y2="244" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <!-- Right Reproduced Canvas -->
+  <g transform="translate(375, 115)">
+    <rect x="0" y="0" width="190" height="235" rx="14" fill="url(#canvasBg)" stroke="#38BDF8" stroke-width="6"/>
+    <!-- Identical Stem & Leaves -->
+    <path d="M 95 195 Q 95 140 95 95" fill="none" stroke="#16A34A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 95 155 Q 60 140 55 118 Q 82 122 95 155 Z" fill="#22C55E"/>
+    <path d="M 95 145 Q 130 130 135 108 Q 108 112 95 145 Z" fill="#22C55E"/>
+    <!-- Identical Blossom -->
+    <circle cx="95" cy="72" r="24" fill="#F43F5E"/>
+    <circle cx="72" cy="86" r="18" fill="#FB7185"/>
+    <circle cx="118" cy="86" r="18" fill="#FB7185"/>
+    <circle cx="95" cy="86" r="14" fill="#FACC15"/>
+  </g>
+</svg>

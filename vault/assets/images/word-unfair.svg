@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="word-unfair">
+  <defs>
+    <linearGradient id="bgUnfair" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bgUnfair)"/>
+  <!-- Pedestal & Pillar -->
+  <rect x="235" y="395" width="170" height="24" rx="12" fill="url(#goldGrad)"/>
+  <rect x="309" y="140" width="22" height="260" rx="10" fill="url(#goldGrad)"/>
+  <circle cx="320" cy="140" r="18" fill="#FACC15" stroke="#0F172A" stroke-width="5"/>
+  <!-- Heavily tilted balance beam -->
+  <g transform="rotate(-19 320 140)">
+    <rect x="120" y="132" width="400" height="16" rx="8" fill="url(#goldGrad)"/>
+  </g>
+  <!-- Left (Low/Heavy) Pan -->
+  <line x1="131" y1="205" x2="96" y2="305" stroke="#94A3B8" stroke-width="3"/>
+  <line x1="131" y1="205" x2="166" y2="305" stroke="#94A3B8" stroke-width="3"/>
+  <path d="M 80 305 Q 131 340 182 305 Z" fill="url(#goldGrad)"/>
+  <!-- Heavy iron block on left pan -->
+  <rect x="103" y="255" width="56" height="50" rx="8" fill="#EF4444" stroke="#FCA5A5" stroke-width="3"/>
+  <!-- Right (High/Light) Pan -->
+  <line x1="509" y1="75" x2="474" y2="175" stroke="#94A3B8" stroke-width="3"/>
+  <line x1="509" y1="75" x2="544" y2="175" stroke="#94A3B8" stroke-width="3"/>
+  <path d="M 458 175 Q 509 210 560 175 Z" fill="url(#goldGrad)"/>
+  <!-- Tiny feather on right pan -->
+  <path d="M 494 168 Q 512 145 530 142 Q 520 165 494 168 Z" fill="#38BDF8"/>
+</svg>

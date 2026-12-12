@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgAb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfeff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.42"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bgAb)"/>
+  <!-- Protective shield -->
+  <path d="M400 72 L565 130 L565 255 C565 352 492 415 400 442 C308 415 235 352 235 255 L235 130 Z"
+        fill="url(#shieldGrad)" stroke="#0284c7" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Capsule inside shield -->
+  <g transform="translate(400,255) rotate(-35)">
+    <rect x="-110" y="-44" width="110" height="88" rx="44" fill="#0d9488"/>
+    <rect x="-20" y="-44" width="130" height="88" rx="44" fill="#ffffff"/>
+    <rect x="-110" y="-44" width="110" height="88" rx="44" fill="#0d9488"/>
+    <rect x="0" y="-44" width="22" height="88" fill="#ffffff"/>
+    <rect x="-110" y="-44" width="220" height="88" rx="44" fill="none" stroke="#0f766e" stroke-width="5"/>
+    <path d="M-75,-24 L-15,-24" stroke="#99f6e4" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- Repelled bacteria outside shield (left) -->
+  <g transform="translate(135,175)">
+    <ellipse cx="0" cy="0" rx="34" ry="20" fill="#f43f5e" stroke="#be123c" stroke-width="4" transform="rotate(-20)"/>
+    <circle cx="-10" cy="-3" r="4" fill="#fecdd3"/>
+    <circle cx="8" cy="4" r="5" fill="#fecdd3"/>
+    <path d="M40,-10 L66,-22 M44,8 L72,14" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(150,335)">
+    <circle cx="0" cy="0" r="24" fill="#a855f7" stroke="#7e22ce" stroke-width="4"/>
+    <circle cx="0" cy="-31" r="5" fill="#7e22ce"/>
+    <circle cx="0" cy="31" r="5" fill="#7e22ce"/>
+    <circle cx="-31" cy="0" r="5" fill="#7e22ce"/>
+    <circle cx="31" cy="0" r="5" fill="#7e22ce"/>
+  </g>
+  <!-- Repelled bacteria outside shield (right) -->
+  <g transform="translate(665,180)">
+    <circle cx="0" cy="0" r="26" fill="#f97316" stroke="#c2410c" stroke-width="4"/>
+    <circle cx="-8" cy="-6" r="5" fill="#fed7aa"/>
+    <circle cx="9" cy="6" r="4" fill="#fed7aa"/>
+    <path d="M-38,-8 L-65,-20 M-40,10 L-68,18" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(650,330)">
+    <ellipse cx="0" cy="0" rx="32" ry="18" fill="#ec4899" stroke="#be185d" stroke-width="4" transform="rotate(25)"/>
+    <circle cx="-6" cy="0" r="4" fill="#fbcfe8"/>
+    <circle cx="10" cy="-3" r="4" fill="#fbcfe8"/>
+  </g>
+</svg>

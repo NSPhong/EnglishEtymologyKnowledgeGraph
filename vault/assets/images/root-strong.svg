@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="strong">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090F1D"/>
+      <stop offset="55%" stop-color="#111C33"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+    <linearGradient id="canopyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#92400E"/>
+      <stop offset="50%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="480" rx="28" fill="url(#bgGrad)"/>
+  <rect x="12" y="12" width="616" height="456" rx="22" fill="none" stroke="#34D399" stroke-opacity="0.24" stroke-width="2"/>
+  <circle cx="320" cy="200" r="190" fill="url(#centerGlow)"/>
+
+  <!-- Top badge -->
+  <rect x="36" y="34" width="118" height="36" rx="18" fill="#064E3B" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="95" y="57" text-anchor="middle" fill="#34D399" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">ROOT</text>
+
+  <!-- Ground horizon -->
+  <path d="M 110 296 Q 320 282 530 296" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Deep anchoring roots -->
+  <path d="M 300 285 Q 275 312 225 325 M 310 290 Q 290 322 275 340 M 330 290 Q 350 322 365 340 M 340 285 Q 365 312 415 325"
+        fill="none" stroke="#B45309" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Sturdy oak trunk & main branches -->
+  <path d="M 294 292 Q 302 245 300 198 L 260 158 M 346 292 Q 338 245 340 198 L 380 158 M 300 292 L 340 292 L 336 185 L 304 185 Z"
+        fill="url(#trunkGrad)" stroke="#78350F" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 304 205 L 258 164 M 336 205 L 382 164" fill="none" stroke="#B45309" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Lush oak canopy -->
+  <circle cx="252" cy="164" r="48" fill="url(#canopyGrad)" opacity="0.92"/>
+  <circle cx="388" cy="164" r="48" fill="url(#canopyGrad)" opacity="0.92"/>
+  <circle cx="320" cy="128" r="62" fill="url(#canopyGrad)"/>
+  <circle cx="282" cy="150" r="44" fill="#10B981" opacity="0.75"/>
+  <circle cx="358" cy="150" r="44" fill="#10B981" opacity="0.75"/>
+
+  <!-- Morpheme Title Pill & Core Meaning -->
+  <rect x="170" y="356" width="300" height="54" rx="27" fill="#0F172A" stroke="#34D399" stroke-width="2.5"/>
+  <text x="320" y="392" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="28" font-weight="800">strong</text>
+  <text x="320" y="440" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="500">vững chắc, mạnh mẽ, bền bỉ</text>
+</svg>

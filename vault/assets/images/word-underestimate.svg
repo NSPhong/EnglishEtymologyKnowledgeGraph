@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="underestimate mnemonic illustration">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="45%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#082F49"/>
+    </linearGradient>
+    <linearGradient id="iceTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="iceDeep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky and Deep Ocean -->
+  <rect width="640" height="155" rx="0" fill="url(#skyGrad)"/>
+  <rect y="155" width="640" height="325" fill="url(#seaGrad)"/>
+
+  <!-- Tiny visible tip above water -->
+  <polygon points="278,155 318,74 362,155" fill="url(#iceTop)"/>
+  <polygon points="318,74 362,155 326,155" fill="#93C5FD" opacity="0.6"/>
+
+  <!-- Water surface waves -->
+  <path d="M 0 155 Q 40 147, 80 155 T 160 155 T 240 155 T 320 155 T 400 155 T 480 155 T 560 155 T 640 155"
+        fill="none" stroke="#E0F2FE" stroke-width="4.5"/>
+
+  <!-- Massive submerged iceberg mass below surface -->
+  <polygon points="278,155 150,245 182,360 288,448 430,425 492,285 450,195 362,155"
+           fill="url(#iceDeep)" stroke="#BAE6FD" stroke-width="2.5" stroke-opacity="0.55"/>
+  <!-- Facet shading underwater -->
+  <polygon points="318,155 288,448 430,425 492,285 362,155" fill="#0284C7" opacity="0.35"/>
+
+  <!-- Small boat on surface for scale -->
+  <polygon points="88,154 152,154 140,164 100,164" fill="#EF4444"/>
+  <rect x="112" y="138" width="22" height="16" rx="3" fill="#FFFFFF"/>
+
+  <!-- Callout bracket showing hidden mass -->
+  <line x1="525" y1="80" x2="525" y2="148" stroke="#0369A1" stroke-width="3"/>
+  <text x="538" y="118" fill="#0C4A6E" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">PHẦN NỔI</text>
+
+  <line x1="525" y1="168" x2="525" y2="435" stroke="#38BDF8" stroke-width="3"/>
+  <text x="538" y="305" fill="#E0F2FE" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">KHỐI LỚN</text>
+  <text x="538" y="325" fill="#E0F2FE" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">BỊ XEM NHẸ</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <rect width="640" height="420" fill="#f8fafc"/>
+  <!-- Desk shadow -->
+  <ellipse cx="320" cy="365" rx="220" ry="18" fill="#e2e8f0"/>
+  <!-- Open Event Program Booklet -->
+  <rect x="115" y="70" width="205" height="270" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+  <rect x="320" y="70" width="205" height="270" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="320" y1="70" x2="320" y2="340" stroke="#94a3b8" stroke-width="3"/>
+  <!-- Left page: Event cover & musical/stage motif -->
+  <rect x="138" y="95" width="159" height="72" rx="8" fill="#4f46e5"/>
+  <circle cx="218" cy="131" r="20" fill="#a5b4fc" opacity="0.4"/>
+  <path d="M213 142 L213 118 L231 114 L231 136" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="208" cy="142" r="5" fill="#ffffff"/>
+  <circle cx="226" cy="136" r="5" fill="#ffffff"/>
+  <!-- Left page lines -->
+  <rect x="142" y="190" width="110" height="10" rx="5" fill="#cbd5e1"/>
+  <rect x="142" y="214" width="145" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="142" y="238" width="130" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="142" y="274" width="145" height="36" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2"/>
+  <!-- Right page: Ordered Schedule / Sequence Steps -->
+  <line x1="364" y1="115" x2="364" y2="305" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="4 4"/>
+  <!-- Step 1 -->
+  <circle cx="364" cy="122" r="11" fill="#10b981"/>
+  <rect x="390" y="114" width="110" height="14" rx="6" fill="#334155"/>
+  <!-- Step 2 -->
+  <circle cx="364" cy="182" r="11" fill="#3b82f6"/>
+  <rect x="390" y="174" width="95" height="14" rx="6" fill="#475569"/>
+  <!-- Step 3 -->
+  <circle cx="364" cy="242" r="11" fill="#f59e0b"/>
+  <rect x="390" y="234" width="105" height="14" rx="6" fill="#64748b"/>
+  <!-- Step 4 -->
+  <circle cx="364" cy="302" r="11" fill="#8b5cf6"/>
+  <rect x="390" y="294" width="85" height="14" rx="6" fill="#94a3b8"/>
+</svg>

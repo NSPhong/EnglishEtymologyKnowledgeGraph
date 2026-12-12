@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="20" fill="url(#bg)"/>
+  <!-- Template / Mold Base -->
+  <rect x="64" y="130" width="512" height="190" rx="18" fill="#1E293B" filter="url(#shadow)"/>
+  <!-- Slot 1 (filled) -->
+  <rect x="92" y="158" width="128" height="134" rx="14" fill="#334155"/>
+  <path d="M104 170 H208 V280 H104 Z" fill="#3B82F6"/>
+  <circle cx="156" cy="225" r="24" fill="#93C5FD"/>
+  <!-- Slot 2 (filled) -->
+  <rect x="256" y="158" width="128" height="134" rx="14" fill="#334155"/>
+  <path d="M268 170 H372 V280 H268 Z" fill="#3B82F6"/>
+  <circle cx="320" cy="225" r="24" fill="#93C5FD"/>
+  <!-- Slot 3 (target empty outline) -->
+  <rect x="420" y="158" width="128" height="134" rx="14" fill="#0F172A" stroke="#60A5FA" stroke-width="3" stroke-dasharray="8 6"/>
+  <!-- Matching Block 3 sliding down into Slot 3 -->
+  <g filter="url(#shadow)">
+    <path d="M432 54 H536 V164 H432 Z" rx="10" fill="#2563EB"/>
+    <circle cx="484" cy="109" r="24" fill="#DBEAFE"/>
+  </g>
+  <!-- Motion Arrow -->
+  <path d="M484 174 V198 M474 188 L484 200 L494 188" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

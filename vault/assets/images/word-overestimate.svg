@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="overestimate mnemonic illustration">
+  <defs>
+    <linearGradient id="bgOver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="barEstimate" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="barReal" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="480" rx="24" fill="url(#bgOver)"/>
+
+  <!-- Ground / baseline -->
+  <line x1="70" y1="400" x2="570" y2="400" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Left: Huge Overestimated Bar + Giant 3-Tier Cake Silhouette -->
+  <rect x="125" y="100" width="140" height="300" rx="14" fill="url(#barEstimate)" opacity="0.22" stroke="#F59E0B" stroke-width="3" stroke-dasharray="8 6"/>
+  <!-- Giant 3-tier cake -->
+  <rect x="145" y="310" width="100" height="65" rx="8" fill="#FDE68A" stroke="#F59E0B" stroke-width="3"/>
+  <rect x="160" y="250" width="70" height="60" rx="8" fill="#FCA5A5" stroke="#EF4444" stroke-width="3"/>
+  <rect x="175" y="198" width="40" height="52" rx="8" fill="#FDE68A" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="195" cy="186" r="10" fill="#EF4444"/>
+
+  <!-- Upward oversized arrow -->
+  <path d="M 195 162 L 195 72" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="195,52 178,80 212,80" fill="#F59E0B"/>
+  <text x="195" y="432" text-anchor="middle" fill="#FBBF24" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">ƯỚC LƯỢNG QUÁ CAO</text>
+
+  <!-- Comparison gap dotted line -->
+  <line x1="275" y1="100" x2="365" y2="100" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <line x1="275" y1="330" x2="365" y2="330" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <line x1="320" y1="105" x2="320" y2="325" stroke="#F43F5E" stroke-width="3"/>
+  <polygon points="320,100 313,115 327,115" fill="#F43F5E"/>
+  <polygon points="320,330 313,315 327,315" fill="#F43F5E"/>
+
+  <!-- Right: Small Reality Bar + Tiny Cupcake -->
+  <rect x="375" y="330" width="140" height="70" rx="12" fill="url(#barReal)" opacity="0.25" stroke="#38BDF8" stroke-width="3"/>
+  <!-- Tiny cupcake -->
+  <polygon points="428,386 462,386 456,366 434,366" fill="#94A3B8"/>
+  <path d="M 426 366 C 426 346, 464 346, 464 366 Z" fill="#38BDF8"/>
+  <circle cx="445" cy="347" r="5" fill="#F43F5E"/>
+  <text x="445" y="432" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">THỰC TẾ</text>
+</svg>

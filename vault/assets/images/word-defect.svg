@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg-defect" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3efe8"/>
+      <stop offset="100%" stop-color="#e2d9cb"/>
+    </linearGradient>
+    <radialGradient id="plate-body" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="75%" stop-color="#f5f7fa"/>
+      <stop offset="100%" stop-color="#dce2ea"/>
+    </radialGradient>
+    <filter id="shadow-defect" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#4a3f35" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#bg-defect)"/>
+  <rect x="0" y="310" width="640" height="110" fill="#d5c7b4" opacity="0.55"/>
+
+  <!-- Ceramic plate with a clear chipped notch on the upper-right rim -->
+  <g filter="url(#shadow-defect)">
+    <path d="M 320 62
+             A 150 140 0 1 0 462 158
+             L 434 166
+             L 442 142
+             L 414 148
+             L 422 122
+             L 398 118
+             A 150 140 0 0 0 320 62 Z"
+          fill="url(#plate-body)" stroke="#c7d0dc" stroke-width="3"/>
+    <!-- Inner plate well -->
+    <ellipse cx="320" cy="202" rx="102" ry="95" fill="none" stroke="#cfd8e3" stroke-width="2.5"/>
+  </g>
+
+  <!-- Highlight ring & hairline crack at the chip -->
+  <path d="M 414 148 L 386 168 L 372 192" fill="none" stroke="#8b95a5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 414 148 L 403 173" fill="none" stroke="#a6b0bf" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="426" cy="144" r="34" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-dasharray="7 5" opacity="0.88"/>
+
+  <!-- Broken ceramic shard resting nearby -->
+  <polygon points="486,282 518,266 528,288 496,298" fill="#ffffff" stroke="#c7d0dc" stroke-width="2" filter="url(#shadow-defect)"/>
+  <polygon points="534,296 550,290 554,304 538,308" fill="#f5f7fa" stroke="#c7d0dc" stroke-width="1.5"/>
+</svg>

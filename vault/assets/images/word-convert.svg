@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="convert">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="cafeGlow" cx="74%" cy="46%" r="32%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="480" rx="28" fill="url(#bgGrad)"/>
+  <rect x="12" y="12" width="616" height="456" rx="22" fill="none" stroke="#F59E0B" stroke-opacity="0.24" stroke-width="2"/>
+  <circle cx="472" cy="220" r="170" fill="url(#cafeGlow)"/>
+
+  <!-- Top badges -->
+  <rect x="36" y="34" width="112" height="36" rx="18" fill="#1E293B" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="92" y="57" text-anchor="middle" fill="#FBBF24" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">WORD</text>
+
+  <rect x="350" y="34" width="254" height="36" rx="18" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <text x="477" y="57" text-anchor="middle" fill="#CBD5E1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">CON- + VERT • TRANSFORM</text>
+
+  <!-- Left: Old Brick Warehouse -->
+  <g transform="translate(64, 136)">
+    <polygon points="0,38 78,0 156,38" fill="#475569" stroke="#64748B" stroke-width="2"/>
+    <rect x="8" y="38" width="140" height="122" rx="4" fill="#7C2D12" stroke="#9A3412" stroke-width="2"/>
+    <!-- Brick lines -->
+    <line x1="16" y1="62" x2="140" y2="62" stroke="#9A3412" stroke-width="1.5"/>
+    <line x1="16" y1="86" x2="140" y2="86" stroke="#9A3412" stroke-width="1.5"/>
+    <line x1="16" y1="110" x2="140" y2="110" stroke="#9A3412" stroke-width="1.5"/>
+    <!-- Closed shuttered windows -->
+    <rect x="24" y="52" width="32" height="34" rx="3" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="100" y="52" width="32" height="34" rx="3" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="56" y="106" width="44" height="54" rx="3" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+  </g>
+
+  <!-- Center: Turning / Conversion Arc Arrow -->
+  <g>
+    <path d="M 244 205 C 280 145, 360 145, 392 205" fill="none" stroke="url(#arrowGrad)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 374 198 L 398 214 L 402 186" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 396 248 C 360 302, 280 302, 248 248" fill="none" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="5" stroke-dasharray="8 8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Right: Bright Renovated Cafe / Art Studio -->
+  <g transform="translate(418, 128)">
+    <!-- Striped Awning -->
+    <polygon points="0,42 156,42 144,18 12,18" fill="#10B981"/>
+    <polygon points="36,42 60,42 56,18 40,18" fill="#FEF3C7"/>
+    <polygon points="96,42 120,42 116,18 100,18" fill="#FEF3C7"/>
+    <!-- Studio Building -->
+    <rect x="8" y="42" width="140" height="126" rx="6" fill="#1E293B" stroke="#10B981" stroke-width="2.5"/>
+    <!-- Warm Glowing Window -->
+    <rect x="22" y="58" width="112" height="66" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+    <!-- Steaming Coffee Cup inside window -->
+    <path d="M 60 100 L 92 100 L 88 118 L 64 118 Z" fill="#92400E"/>
+    <path d="M 92 103 C 100 103, 100 114, 90 114" fill="none" stroke="#92400E" stroke-width="3"/>
+    <path d="M 68 92 C 66 86, 72 82, 70 76" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 82 92 C 80 86, 86 82, 84 76" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Potted Plant -->
+    <rect x="22" y="138" width="22" height="22" rx="3" fill="#EA580C"/>
+    <circle cx="33" cy="130" r="12" fill="#22C55E"/>
+    <circle cx="122" cy="144" r="14" fill="#34D399"/>
+  </g>
+
+  <!-- Title Pill & Caption -->
+  <rect x="170" y="348" width="300" height="56" rx="28" fill="#0F172A" stroke="url(#arrowGrad)" stroke-width="2.5"/>
+  <text x="320" y="385" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="30" font-weight="800">convert</text>
+  <text x="320" y="436" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="500">Xoay chuyển hoàn toàn: biến nhà kho cũ thành quán cà phê sáng</text>
+</svg>

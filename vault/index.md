@@ -3,46 +3,248 @@
 Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, prefixes, roots, suffixes, and spatial particles.
 
 ## Words
+- [[word-accept|accept]] — take to oneself, receive willingly (đưa tay nhận lấy về phía mình)
 - [[word-accurate|accurate]] — Chính xác, chuẩn xác đến từng chi tiết
+- [[word-accurately|accurately]] — một cách chính xác, đúng đắn, không sai sót nhờ sự cẩn trọng
+- [[word-action|action]] — hành động, việc làm cụ thể hoặc quá trình diễn ra tác động
+- [[word-activate|activate]] — set into motion or make active (làm cho hoạt động, kích hoạt)
+- [[word-active|active]] — năng động, tích cực tham gia hoặc đang trong trạng thái hoạt động (energetic, engaged in action, working)
+- [[word-affect|affect]] — do something to, act upon (tác động lên, làm biến đổi)
+- [[word-analogy|analogy]] — sự tương đồng, phép so sánh ví von giúp dễ hiểu khái niệm mới
+- [[word-analytical|analytical]] — breaking down into parts to examine closely (có tính phân tích, suy xét kỹ lưỡng)
+- [[word-antibiotic|antibiotic]] — chất hoặc thuốc tiêu diệt hay ức chế vi khuẩn gây bệnh
+- [[word-antisocial|antisocial]] — đi ngược lại chuẩn mực cộng đồng hoặc né tránh giao tiếp xã hội
+- [[word-antivirus|antivirus]] — phần mềm bảo vệ máy tính bằng cách phát hiện và diệt vi-rút tin học
+- [[word-attract|attract]] — to pull toward oneself; to draw interest or admiration (thu hút, lôi cuốn)
+- [[word-autobiography|autobiography]] — tác phẩm kể lại cuộc đời do chính tác giả tự viết về mình
+- [[word-autograph|autograph]] — Chữ ký viết tay của một người (thường là người nổi tiếng tặng người hâm mộ)
+- [[word-automatic|automatic]] — tự vận hành theo cơ chế có sẵn hoặc làm theo thói quen vô thức
+- [[word-autonomous|autonomous]] — tự quản lý, tự quyết định độc lập mà không chịu sự chi phối bên ngoài
+- [[word-awareness|awareness]] — Sự nhận biết, hiểu biết hoặc ý thức rõ về một sự việc, tình huống hay vấn đề đang tồn tại
+- [[word-backward|backward]] — về phía sau, giật lùi, ngược lại trình tự thông thường
+- [[word-bankrupt|bankrupt]] — Phá sản, vỡ nợ, không còn khả năng chi trả (nghĩa đen: chiếc bàn đổi tiền bị đập vỡ)
+- [[word-bilateral|bilateral]] — gồm hai bên hoặc diễn ra giữa hai phía đối tác với nhau
+- [[word-biodegradable|biodegradable]] — có thể phân hủy tự nhiên nhờ vi sinh vật sống
+- [[word-biography|biography]] — Tiểu sử, câu chuyện ghi chép về cuộc đời một con người có thật
+- [[word-biology|biology]] — Ngành khoa học nghiên cứu về sự sống và các sinh vật sống
+- [[word-calibrate|calibrate]] — check and adjust a scale or instrument accurately (đo chỉnh theo chuẩn, hiệu chỉnh)
+- [[word-capture|capture]] — a taking or seizing (hành động tóm lấy, bắt giữ hoặc ghi lại)
+- [[word-careful|careful]] — full of care, cautious and attentive (đầy sự chú tâm, cẩn thận, chu đáo)
+- [[word-chronic|chronic]] — kéo dài dai dẳng theo thời gian, kinh niên, khó dứt
+- [[word-chronological|chronological]] — sắp xếp theo đúng trình tự thời gian từ trước đến sau
+- [[word-collaborate|collaborate]] — cùng nhau hợp tác làm việc để đạt được một sản phẩm hay mục tiêu chung
+- [[word-compatible|compatible]] — có thể chung sống, hòa hợp hoặc hoạt động ăn khớp với nhau (able to exist or work together harmoniously)
 - [[word-compensate|compensate]] — Bù đắp, đền bù, bù trừ sai số
 - [[word-component|component]] — Thành phần, yếu tố cấu thành, bộ phận hợp thành tổng thể
+- [[word-compose|compose]] — put together into a whole (đặt ghép cùng nhau thành một chỉnh thể)
+- [[word-compress|compress]] — nén chặt, ép lại cho nhỏ gọn hơn hoặc cô đọng nội dung lại
+- [[word-concept|concept]] — something conceived together in the mind (điều được nắm bắt tổng hợp trong tâm trí)
+- [[word-conduct|conduct]] — to lead/manage an activity; personal behavior (tiến hành, chỉ huy; cách cư xử)
+- [[word-conform|conform]] — định hình bản thân cho khớp cùng khuôn mẫu, tuân thủ quy tắc hoặc hòa theo chuẩn mực chung
+- [[word-connect|connect]] — nối liền, gắn kết hai hay nhiều sự vật, con người hoặc ý tưởng lại với nhau
+- [[word-conspicuous|conspicuous]] — dễ dàng đập vào mắt, nổi bật rõ rệt hoặc thu hút sự chú ý ngay lập tức
+- [[word-construct|construct]] — ghép các phần lại với nhau để xây dựng nên một công trình, câu văn hoặc mô hình
 - [[word-contact|contact]] — Sự tiếp xúc, tiếp điểm điện, sự liên lạc; liên hệ
+- [[word-contain|contain]] — hold together within (giữ lại cùng nhau ở bên trong)
+- [[word-continuous|continuous]] — holding together without a break (nối giữ liền mạch không đứt quãng)
+- [[word-continuously|continuously]] — một cách liên tục, không ngừng nghỉ, nối liền nhau không đứt quãng
+- [[word-contract|contract]] — a formal written agreement; to shrink or draw together (hợp đồng; co lại, thu nhỏ)
+- [[word-controller|controller]] — Người chịu trách nhiệm quản lý, điều phối hoặc thiết bị dùng để điều khiển hoạt động của một hệ thống, trò chơi
+- [[word-conversion|conversion]] — sự chuyển đổi từ dạng này, mục đích này hoặc niềm tin này sang dạng khác
+- [[word-convert|convert]] — xoay chuyển hoàn toàn sang dạng khác, biến đổi công năng hoặc thay đổi niềm tin
 - [[word-conveyor|conveyor]] — Băng tải, băng chuyền hoặc người/phương tiện vận chuyển hàng hóa
+- [[word-correspond|correspond]] — tương ứng, khớp với nhau hoặc trao đổi thư từ qua lại
+- [[word-credential|credential]] — Giấy tờ chứng nhận năng lực, bằng cấp hoặc thông tin xác thực danh tính
+- [[word-credible|credible]] — Đáng tin cậy, có cơ sở để tin được
+- [[word-credit|credit]] — Niềm tin, sự tín nhiệm; tín dụng hoặc sự ghi công
+- [[word-dangerous|dangerous]] — nguy hiểm, đầy rủi ro có thể gây hại (likely to cause harm, risky, perilous)
+- [[word-darkness|darkness]] — Trạng thái hoàn toàn hoặc gần như không có ánh sáng; sự tối tăm hoặc u ám
 - [[word-decrease|decrease]] — Giảm đi, suy giảm; sự sụt giảm
+- [[word-deduct|deduct]] — to take away an amount from a total (khấu trừ, trừ đi)
+- [[word-defect|defect]] — something undone or lacking (chỗ làm thiếu sót, rời bỏ nhiệm vụ)
 - [[word-degrade|degrade]] — Làm suy thoái, giảm sút chất lượng, hạ cấp
+- [[word-depend|depend]] — hang down from (treo rủ xuống từ một điểm tựa)
+- [[word-deport|deport]] — to force someone to leave a country officially (trục xuất khỏi một quốc gia)
+- [[word-describe|describe]] — to explain in detail what someone or something is like (miêu tả, mô tả)
 - [[word-despair|despair]] — Sự tuyệt vọng; rơi vào tuyệt vọng (đối cực cùng gốc với prosper)
+- [[word-destruct|destruct]] — tháo dỡ ngược lại cấu trúc vốn có, phá hủy hoặc tự hủy hoại
+- [[word-development|development]] — Quá trình mở rộng, trưởng thành, tiến bộ hoặc hình thành một dự án, sự kiện mới
+- [[word-diagram|diagram]] — Sơ đồ, biểu đồ hoặc hình vẽ đơn giản minh họa cấu tạo hay quy trình
+- [[word-dialogue|dialogue]] — cuộc đối thoại, trao đổi lời nói hoặc ý kiến giữa các bên
+- [[word-diameter|diameter]] — đường kính — đoạn thẳng đi xuyên qua tâm hình tròn hoặc hình cầu
+- [[word-disagree|disagree]] — không đồng ý, có ý kiến trái ngược hoặc bất đồng quan điểm
+- [[word-disconnect|disconnect]] — ngắt kết nối, tháo rời hai phần đang nối với nhau hoặc tách khỏi thực tế
+- [[word-dismiss|dismiss]] — cho rời đi, giải tán, sa thải hoặc gạt bỏ khỏi tâm trí
+- [[word-dispense|dispense]] — weigh out and distribute (cân chia rồi phân phát ra)
+- [[word-disrupt|disrupt]] — break apart, throw into disorder (phá vỡ tách rời, làm gián đoạn)
+- [[word-distract|distract]] — làm sao nhãng, đánh lạc hướng sự chú ý khỏi việc chính đang làm
+- [[word-divert|divert]] — làm chệch hướng sang một bên, điều hướng dòng chảy, giao thông hoặc sự chú ý
+- [[word-effective|effective]] — có hiệu quả, tạo ra được kết quả rõ rệt như mong muốn (producing a desired or intended result)
+- [[word-effectiveness|effectiveness]] — Mức độ thành công trong việc tạo ra kết quả đúng như mong muốn
+- [[word-eject|eject]] — đẩy bật ra ngoài một cách đột ngột hoặc trục xuất ai đó khỏi nơi nào
+- [[word-electronic|electronic]] — operating via electrons or microchips, digital (thuộc về điện tử, vận hành bằng mạch điện tử)
+- [[word-emit|emit]] — phát ra, tỏa ra hoặc thải ra (ánh sáng, nhiệt, âm thanh, khí)
+- [[word-equipment|equipment]] — Tập hợp các dụng cụ, đồ dùng hoặc máy móc cần thiết cho một hoạt động cụ thể
+- [[word-erupt|erupt]] — Phun trào hoặc bùng nổ dữ dội ra bên ngoài (núi lửa, cảm xúc, xung đột)
 - [[word-evangelist|evangelist]] — Người truyền bá nhiệt huyết; nhà truyền giáo, người mang tin lành
 - [[word-expense|expense]] — Chi phí, phí tổn, khoản tiền bỏ ra
+- [[word-export|export]] — xuất khẩu hàng hóa, dịch vụ ra nước ngoài hoặc xuất dữ liệu ra định dạng khác
+- [[word-expose|expose]] — place outside, leave uncovered (đặt lộ ra ngoài, phơi bày)
+- [[word-extract|extract]] — to pull or take out; a concentrated substance or passage (rút ra, nhổ, chiết xuất; đoạn trích)
+- [[word-factory|factory]] — a place where things are made (nơi chế tạo, làm ra hàng hóa)
 - [[word-finest|finest]] — Tốt nhất, thượng hạng, tinh xảo nhất; những người ưu tú nhất
+- [[word-forward|forward]] — về phía trước, tiến lên, hướng tới tương lai
 - [[word-gradually|gradually]] — Dần dần, từ từ, từng bước một
+- [[word-harmless|harmless]] — without harm, safe and gentle (không gây hại, vô hại)
+- [[word-illegal|illegal]] — bất hợp pháp, trái với quy định của pháp luật (hoặc luật chơi)
 - [[word-import|import]] — Nhập khẩu, đưa hàng hóa hoặc ý tưởng từ nước ngoài vào trong nước
+- [[word-impossible|impossible]] — không thể xảy ra, không thể thực hiện được hoặc quá khó chịu
+- [[word-inactive|inactive]] — không hoạt động, tạm ngưng vận động hoặc thụ động
 - [[word-increase|increase]] — Tăng lên, gia tăng; sự gia tăng
+- [[word-incredible|incredible]] — Khó tin đến mức phi thường, tuyệt vời hoặc đáng kinh ngạc
+- [[word-induce|induce]] — to lead or persuade someone to do something; to bring about (thuyết phục, xúi giục; gây ra)
+- [[word-industrial|industrial]] — thuộc về công nghiệp, sản xuất hàng hóa quy mô lớn (relating to industry, manufacturing, or diligent production)
+- [[word-infer|infer]] — rút ra kết luận hoặc nhận định từ những dữ kiện và bằng chứng sẵn có
 - [[word-inferior|inferior]] — Thấp kém hơn (về chất lượng/cấp bậc); người cấp dưới
 - [[word-inferiority|inferiority]] — Sự thấp kém hơn; mặc cảm tự ti
 - [[word-infinite|infinite]] — Vô hạn, vô tận, không có biên giới kết thúc
+- [[word-infrastructure|infrastructure]] — hệ thống cấu trúc nền tảng bên dưới giúp duy trì hoạt động của xã hội hoặc tổ chức
+- [[word-inject|inject]] — tiêm vào, bơm chất lỏng vào hoặc đưa yếu tố mới vào một tình huống
+- [[word-inspect|inspect]] — xem xét kỹ lưỡng bên trong để kiểm tra chất lượng, an toàn hoặc sự tuân thủ
+- [[word-instruct|instruct]] — xây đắp tri thức vào bên trong, hướng dẫn, giảng dạy hoặc ra chỉ thị
 - [[word-intact|intact]] — Nguyên vẹn, toàn vẹn, không hề bị sứt mẻ hay suy giảm
 - [[word-intangible|intangible]] — Vô hình, phi vật chất, không thể chạm tới hay đo đếm bằng tay
+- [[word-integrate|integrate]] — make whole, combine into one unit (làm cho nguyên vẹn, hòa nhập, tích hợp)
+- [[word-interact|interact]] — tác động qua lại, giao tiếp và ảnh hưởng lẫn nhau
+- [[word-interfere|interfere]] — chen vào giữa, can thiệp trái phép hoặc gây cản trở cho một tiến trình
+- [[word-interference|interference]] — sự xen vào giữa gây cản trở hoặc làm gián đoạn (striking between, meddling, disruption)
+- [[word-international|international]] — thuộc về hoặc diễn ra giữa nhiều quốc gia trên thế giới
+- [[word-interrupt|interrupt]] — xen vào giữa làm đứt quãng lời nói hoặc tiến trình việc đang làm
+- [[word-irregular|irregular]] — không đều đặn, bất thường hoặc không theo quy tắc chuẩn
+- [[word-logic|logic]] — lô-gic — phép suy luận chặt chẽ và tính hợp lý trong tư duy
+- [[word-macroeconomics|macroeconomics]] — nhánh kinh tế học nghiên cứu bức tranh tổng thể của nền kinh tế quốc gia và toàn cầu
 - [[word-maintain|maintain]] — Bảo trì, duy trì trạng thái ổn định; khẳng định
+- [[word-manual|manual]] — làm bằng tay, thủ công; hoặc cuốn sách hướng dẫn cầm tay (done by hand, or a handbook)
+- [[word-manufacture|manufacture]] — make by hand → produce goods (làm bằng tay → sản xuất)
+- [[word-manuscript|manuscript]] — a book or document written by hand or an author's original draft (bản thảo viết tay; bản thảo gốc)
+- [[word-measurement|measurement]] — Hành động đo đạc hoặc con số kích thước, số lượng thu được từ việc đo lường
+- [[word-mechanical|mechanical]] — thuộc về cơ học, vận hành bằng máy móc hoặc làm việc rập khuôn không suy nghĩ (operated by machinery, automatic, lacking thought)
+- [[word-methodology|methodology]] — hệ thống phương pháp luận hoặc bộ nguyên tắc tiến hành một nghiên cứu, công việc (study of methods, systematic approach)
+- [[word-microscope|microscope]] — dụng cụ quang học dùng thấu kính để phóng đại và quan sát vật thể rất nhỏ
+- [[word-mislead|mislead]] — dẫn dắt sai đường hoặc khiến ai đó tin vào điều không đúng sự thật
+- [[word-mission|mission]] — nhiệm vụ hoặc sứ mệnh quan trọng được giao phó và phái đi thực hiện
+- [[word-misunderstand|misunderstand]] — hiểu sai ý nghĩa hoặc hiểu nhầm lời nói của ai đó
+- [[word-misuse|misuse]] — sử dụng sai mục đích, sai cách hoặc lạm dụng thứ gì đó
+- [[word-modify|modify]] — change slightly or adjust to fit (sửa đổi nhẹ, điều chỉnh cho phù hợp)
+- [[word-multifunctional|multifunctional]] — có khả năng đảm nhiệm nhiều công dụng hoặc chức năng khác nhau cùng lúc
 - [[word-nevertheless|nevertheless]] — Tuy nhiên, dẫu vậy, bất chấp điều đó
+- [[word-nonlinear|nonlinear]] — phi tuyến tính, không đi theo đường thẳng hay trình tự tuần tự đơn giản
+- [[word-nonprofit|nonprofit]] — phi lợi nhuận, hoạt động vì mục đích cộng đồng thay vì kiếm lời chia cổ tức
+- [[word-nonstop|nonstop]] — liên tục không ngừng nghỉ, đi thẳng một mạch không dừng trạm
 - [[word-normal|normal]] — Bình thường, thông thường, đúng chuẩn mực, vuông góc
 - [[word-obstacle|obstacle]] — Chướng ngại vật, vật cản, trở ngại trên đường tiến tới mục tiêu
+- [[word-operator|operator]] — Người trực tiếp điều khiển máy móc, thiết bị, tổng đài hoặc công ty điều hành dịch vụ du lịch, viễn thông
+- [[word-optimize|optimize]] — make as good or effective as possible (làm cho tốt nhất, tối ưu hóa)
+- [[word-overcome|overcome]] — vượt qua trở ngại, chế ngự nỗi sợ hoặc giải quyết thành công khó khăn
+- [[word-overestimate|overestimate]] — đánh giá, ước lượng hoặc coi trọng cao hơn thực tế
+- [[word-overload|overload]] — chất tải vượt quá sức chứa hoặc đặt quá nhiều gánh nặng lên ai đó/cái gì đó
+- [[word-parameter|parameter]] — tham số, giới hạn hoặc tiêu chuẩn định khung cho một hoạt động
 - [[word-perceive|perceive]] — Nhận thấy qua giác quan; nhận thức, lĩnh hội, nhìn nhận
+- [[word-performance|performance]] — hành động thực hiện hoàn chỉnh một nhiệm vụ, buổi biểu diễn hoặc hiệu suất làm việc (accomplishment, execution, presentation)
+- [[word-perspective|perspective]] — góc nhìn nhận vấn đề, triển vọng hoặc kỹ thuật phối cảnh trong hội họa
 - [[word-pertinent|pertinent]] — Thích đáng, xác đáng, gắn trực tiếp với trọng tâm đang xét
+- [[word-physicist|physicist]] — Nhà vật lý học — chuyên gia nghiên cứu các quy luật cơ bản của vật chất, năng lượng, không gian và thời gian
+- [[word-portable|portable]] — gọn nhẹ, có thể dễ dàng mang theo hoặc di chuyển từ nơi này sang nơi khác
+- [[word-postgraduate|postgraduate]] — người hoặc chương trình học ở bậc sau khi đã tốt nghiệp đại học
+- [[word-postpone|postpone]] — đặt ra phía sau về mặt thời gian, trì hoãn sang dịp khác
+- [[word-postscript|postscript]] — đoạn viết thêm ở cuối bức thư sau chữ ký (tái bút)
+- [[word-powerful|powerful]] — mạnh mẽ, đầy uy lực hoặc có sức ảnh hưởng lớn (having great strength, force, or influence)
+- [[word-precaution|precaution]] — sự cẩn trọng chuẩn bị từ trước để tránh rủi ro hoặc nguy hiểm
+- [[word-predict|predict]] — nói trước điều sẽ xảy ra trong tương lai, dự đoán
+- [[word-prescribe|prescribe]] — to officially recommend medicine or set down a rule (kê đơn thuốc; quy định)
+- [[word-prevent|prevent]] — đến trước để cản đường, ngăn chặn điều gì xảy ra
+- [[word-program|program]] — Chương trình, lịch trình sự kiện, kế hoạch hành động hoặc phần mềm máy tính
+- [[word-project|project]] — to throw forward; a planned piece of work (ném/chiếu ra phía trước; dự án)
 - [[word-prosper|prosper]] — Thịnh vượng, làm ăn phát đạt
 - [[word-prosperity|prosperity]] — Sự thịnh vượng, phồn vinh, sung túc
+- [[word-psychology|psychology]] — ngành khoa học nghiên cứu tâm trí, cảm xúc và hành vi con người (study of the mind and behavior)
+- [[word-rapidly|rapidly]] — một cách nhanh chóng, mau lẹ trong thời gian ngắn
+- [[word-rebuild|rebuild]] — xây dựng lại, khôi phục và tái thiết điều đã hư hỏng hoặc tan vỡ
 - [[word-receive|receive]] — Nhận được, tiếp nhận, đón nhận
 - [[word-recruit|recruit]] — Tuyển dụng, chiêu mộ, bổ sung thành viên mới cho đội ngũ hoặc tổ chức
+- [[word-reduce|reduce]] — to make smaller or less in amount, size, or degree (giảm bớt, thu nhỏ)
+- [[word-refer|refer]] — đưa trở lại để xem xét, nhắc đến hoặc tra cứu nguồn thông tin
 - [[word-refine|refine]] — Tinh luyện, lọc sạch tạp chất; trau dồi, cải tiến cho hoàn hảo hơn
+- [[word-reform|reform]] — tái định hình lại khuôn mẫu, cải cách hệ thống hoặc sửa đổi theo hướng tốt đẹp hơn
+- [[word-reject|reject]] — từ chối, bác bỏ lời đề nghị, sản phẩm kém chất lượng hoặc ý tưởng không phù hợp
 - [[word-relate|relate]] — Liên hệ, kết nối; thuật lại câu chuyện; đồng cảm với ai đó
 - [[word-relationship|relationship]] — Mối quan hệ, sự gắn kết giữa con người, gia đình hoặc các sự vật
+- [[word-reliability|reliability]] — Mức độ đáng tin cậy, khả năng hoạt động đều đặn hoặc giữ đúng cam kết mà không gây thất vọng
+- [[word-reliable|reliable]] — đáng tin cậy, có thể trông cậy và gắn bó lâu dài (trustworthy, dependable, consistent)
+- [[word-reproduce|reproduce]] — tạo ra bản sao giống hệt, sinh sản ra thế hệ mới
+- [[word-resistance|resistance]] — sự đứng vững chống lại, sự kháng cự hoặc lực cản (standing against, opposition, refusal to yield)
+- [[word-respect|respect]] — nhìn nhận lại với sự trân trọng, kính nể và giữ gìn đúng mực
 - [[word-retain|retain]] — Giữ lại, lưu giữ, duy trì không để mất đi
+- [[word-retract|retract]] — to pull back or withdraw a statement or object (thu lại, rút lại lời nói)
+- [[word-reverse|reverse]] — xoay ngược trở lại phía sau, đảo lật hoàn toàn trật tự, chiều hướng hoặc quyết định
+- [[word-revise|revise]] — Xem lại để chỉnh sửa, cập nhật hoặc ôn tập kiến thức
+- [[word-safety|safety]] — Trạng thái được bảo vệ an toàn, không gặp nguy hiểm, rủi ro hay tổn hại
+- [[word-scientist|scientist]] — Nhà khoa học — người nghiên cứu có hệ thống về tự nhiên, xã hội hoặc công nghệ bằng quan sát và thực nghiệm
+- [[word-seamless|seamless]] — without seams, smooth and continuous (không đường nối, liền mạch, trôi chảy)
 - [[word-secure|secure]] — An toàn, vững chắc; siết chặt, bảo đảm đạt được
 - [[word-securely|securely]] — Một cách chắc chắn, chặt chẽ; một cách an toàn, bảo mật
 - [[word-security|security]] — Sự an toàn, an ninh, hệ thống bảo mật
+- [[word-sensitive|sensitive]] — nhạy cảm, dễ cảm nhận tinh tế hoặc dễ bị tổn thương, kích ứng (quick to detect or respond, easily hurt or affected)
+- [[word-sensor|sensor]] — Thiết bị phát hiện và ghi nhận các thay đổi vật lý như ánh sáng, nhiệt độ, chuyển động rồi chuyển thành tín hiệu
+- [[word-shorten|shorten]] — làm cho ngắn lại hoặc trở nên ngắn hơn về độ dài hay thời gian
+- [[word-simplify|simplify]] — make simpler or easier to understand (làm cho đơn giản hơn, đơn giản hóa)
+- [[word-specialist|specialist]] — Chuyên gia có kiến thức sâu rộng hoặc kỹ năng chuyên biệt trong một lĩnh vực hẹp; bác sĩ chuyên khoa
+- [[word-stability|stability]] — Trạng thái vững vàng, cân bằng, ít biến động hoặc khó bị lung lay, sụp đổ
+- [[word-standardize|standardize]] — bring to a uniform standard (đưa về một chuẩn chung, tiêu chuẩn hóa)
+- [[word-strengthen|strengthen]] — make stronger or more resilient (làm cho mạnh hơn, củng cố, tăng cường)
+- [[word-submit|submit]] — to hand in for review; to yield to authority (nộp lên, đệ trình; khuất phục)
+- [[word-subscribe|subscribe]] — to sign up for regular access or express agreement (đăng ký dài hạn; đồng tình)
+- [[word-supersonic|supersonic]] — nhanh hơn tốc độ âm thanh (siêu thanh)
+- [[word-supervise|supervise]] — Giám sát, trông coi và hướng dẫn công việc của người khác
+- [[word-surpass|surpass]] — vượt qua, giỏi hơn hoặc nhiều hơn mong đợi
+- [[word-survive|survive]] — tiếp tục sống hoặc tồn tại qua biến cố, khó khăn
+- [[word-suspend|suspend]] — hang up from below (treo lơ lửng, tạm gác lại)
+- [[word-symmetry|symmetry]] — sự đối xứng — hai nửa cân bằng và khớp nhau qua một trục hoặc tâm
+- [[word-synchronization|synchronization]] — sự đồng bộ hóa, sự diễn ra khớp nhau cùng một thời điểm
+- [[word-synchronize|synchronize]] — đồng bộ hóa, khiến các sự việc xảy ra cùng lúc hoặc khớp nhịp với nhau
 - [[word-tangible|tangible]] — Hữu hình, sờ thấy được, rõ ràng đo đếm được
+- [[word-technology|technology]] — công nghệ — ứng dụng tri thức khoa học và kỹ năng vào công cụ, đời sống
+- [[word-telegraph|telegraph]] — Hệ thống truyền tin từ xa bằng tín hiệu điện; hành động báo trước ý định (vô tình)
+- [[word-thermal|thermal]] — thuộc về nhiệt, giữ nhiệt hoặc liên quan đến sức nóng
+- [[word-thermometer|thermometer]] — nhiệt kế — dụng cụ đo nhiệt độ cơ thể hoặc môi trường
+- [[word-thermostat|thermostat]] — bộ điều nhiệt — thiết bị giữ nhiệt độ đứng ổn định ở mức cài đặt
+- [[word-tighten|tighten]] — siết chặt lại, làm cho căng hơn hoặc nghiêm ngặt hơn
 - [[word-together|together]] — Cùng nhau, chung với nhau, gắn kết thành một khối
+- [[word-topology|topology]] — ngành nghiên cứu vị trí tương đối và cấu trúc kết nối trong không gian (study of place and spatial arrangement)
+- [[word-trajectory|trajectory]] — the curved path of a flying object or a course of development (quỹ đạo bay; lộ trình phát triển)
+- [[word-transfer|transfer]] — mang sang phía bên kia, chuyển dịch người, vật hoặc dữ liệu từ chỗ này sang chỗ khác
+- [[word-transform|transform]] — biến đổi hoàn toàn hình dạng, diện mạo hoặc tính chất
+- [[word-transmission|transmission]] — Sự truyền dẫn, phát sóng hoặc chuyển giao tín hiệu, năng lượng, bệnh tật từ nơi này sang nơi khác
+- [[word-transmit|transmit]] — truyền tải tín hiệu, thông tin, năng lượng hoặc mầm bệnh từ nơi này sang nơi khác
+- [[word-transport|transport]] — chuyên chở người hoặc hàng hóa từ nơi này sang nơi khác
+- [[word-triangle|triangle]] — hình phẳng có ba cạnh và ba góc, hoặc vật có hình dạng ba góc
+- [[word-underestimate|underestimate]] — đánh giá thấp, ước lượng ít hơn giá trị hoặc tầm quan trọng thực tế
+- [[word-undergo|undergo]] — trải qua một quá trình thay đổi, kiểm tra hoặc thử thách khó khăn
+- [[word-underground|underground]] — nằm bên dưới mặt đất, bí mật hoặc hệ thống tàu điện ngầm
+- [[word-unfair|unfair]] — không công bằng, thiên vị hoặc trái với lẽ phải thông thường
+- [[word-uniform|uniform]] — có cùng một hình dạng duy nhất, đồng đều nhau hoặc trang phục thống nhất của một tập thể
+- [[word-unlock|unlock]] — mở khóa (cửa, thiết bị) hoặc khai phá điều gì đang bị giữ kín
+- [[word-unpredictability|unpredictability]] — tính chất khó lường, không thể đoán trước được
+- [[word-unpredictable|unpredictable]] — không thể đoán trước, thay đổi bất ngờ khó lường
 - [[word-upgrade|upgrade]] — Nâng cấp; bản nâng cấp
+- [[word-upward|upward]] — hướng lên trên, đi lên cao hoặc tăng lên
+- [[word-useful|useful]] — full of use, helpful for a practical purpose (đầy công dụng, hữu ích, có ích)
+- [[word-verify|verify]] — prove or check to be true (kiểm chứng là đúng sự thật, xác minh)
+- [[word-versatile|versatile]] — able to turn easily to many tasks or uses (linh hoạt xoay chuyển, đa năng)
+- [[word-visible|visible]] — Có thể nhìn thấy được, hiện rõ trước mắt hoặc dễ nhận ra
+- [[word-visual|visual]] — Thuộc về thị giác, có thể nhìn thấy bằng mắt hoặc minh họa trực quan
 - [[word-wipe|wipe]] — Lau chùi, chùi khô; xóa sạch dữ liệu hoặc dấu vết
+- [[word-wireless|wireless]] — without wires or cables (không cần dây dẫn, không dây)
 
 ## Phrases
 - [[collocation-at-the-expense-of|at the expense of]] — Phải trả giá bằng, gây tổn hại đến; bằng chi phí của ai
@@ -52,56 +254,215 @@ Portable Karpathy-pattern Knowledge Graph catalog of English words, phrases, pre
 
 ## Prefixes
 - [[prefix-ad|ad-]] — Hướng tới, tiến sát đến (biến thể ac-, at-)
+- [[prefix-ana|ana-]] — lên trên, lặp lại, theo tỉ lệ tương ứng
+- [[prefix-anti|anti-]] — chống lại, đối lập, ngăn ngừa
+- [[prefix-auto|auto-]] — tự thân, tự động, chính mình
+- [[prefix-bi|bi-]] — hai, gấp đôi, hai phía
 - [[prefix-con|con-]] — Cùng nhau, hội tụ, trọn vẹn (biến thể com-)
+- [[prefix-contra|contra-]] — Chống lại, đối lập, ngược lại, đối chiếu song song
 - [[prefix-de|de-]] — Đi xuống, rời khỏi, làm giảm hoặc mất sạch
+- [[prefix-dia|dia-]] — Xuyên qua, ngang qua, chia tách (through, across, between)
+- [[prefix-dis|dis-]] — tách rời, phân tán, trái ngược, phủ định
 - [[prefix-eu|eu-]] — Tốt đẹp, lành, thuận lợi
 - [[prefix-ex|ex-]] — Ra ngoài, xuất ra khỏi bên trong
+- [[prefix-fore|fore-]] — trước, phía trước, tiến về trước
 - [[prefix-in|in-]] — 1) Không, chưa hề (phủ định) | 2) Vào trong, hướng vào (biến thể im-, il-, ir-)
+- [[prefix-infra|infra-]] — bên dưới, phía dưới, nền tảng bên dưới
+- [[prefix-inter|inter-]] — ở giữa, qua lại, lẫn nhau
+- [[prefix-macro|macro-]] — to lớn, vĩ mô, quy mô rộng
+- [[prefix-meta|meta-]] — sau, vượt lên, thay đổi, theo sau (after, beyond, along with, change)
+- [[prefix-micro|micro-]] — nhỏ bé, vi mô
+- [[prefix-mis|mis-]] — sai, nhầm, tồi tệ, lệch hướng
+- [[prefix-multi|multi-]] — nhiều, đa dạng
 - [[prefix-never|never-]] — Không bao giờ, tuyệt nhiên không
+- [[prefix-non|non-]] — không, phi (phủ định trung tính, không mang sắc thái xấu)
 - [[prefix-ob|ob-]] — Đối diện, chắn trước, cản trở (biến thể oc-, of-, op-)
+- [[prefix-over|over-]] — bên trên, vượt qua, quá mức cho phép
+- [[prefix-para|para-]] — bên cạnh, song song, vượt ngoài
 - [[prefix-per|per-]] — Xuyên suốt, hoàn toàn, thấu đáo
+- [[prefix-post|post-]] — sau, phía sau về thời gian hoặc vị trí
+- [[prefix-pre|pre-]] — trước, phía trước (về thời gian hoặc không gian)
 - [[prefix-pro|pro-]] — Về phía trước, thuận lợi, theo đúng hướng
 - [[prefix-re|re-]] — Lại, một lần nữa, quay ngược về hoặc tăng cường
 - [[prefix-se|se-]] — Tách rời, không có, thoát khỏi
+- [[prefix-sub|sub-]] — under, beneath, up from below (dưới, ở dưới, phụ)
+- [[prefix-super|super-]] — bên trên, vượt quá, siêu hạng
+- [[prefix-sur|sur-]] — vượt qua, ở trên, còn lại sau
+- [[prefix-syn|syn-]] — cùng nhau, đồng thời, kết hợp
+- [[prefix-tele|tele-]] — Xa, từ khoảng cách xa (far, distant)
 - [[prefix-to|to-]] — Hướng về phía nhau, tụ lại thành một (tiền tố Anh cổ)
+- [[prefix-trans|trans-]] — băng qua, truyền qua, biến đổi sang trạng thái khác
+- [[prefix-tri|tri-]] — ba, bộ ba, gấp ba
+- [[prefix-un|un-]] — không, trái ngược, đảo ngược hành động
+- [[prefix-under|under-]] — bên dưới, chưa đủ mức, trải qua điều gì đó
+- [[prefix-uni|uni-]] — một, đơn nhất, đồng nhất thành một khối
+- [[prefix-up|up-]] — lên trên, hướng lên cao
 
 ## Roots
+- [[root-act|-act-]] — làm, hành động, thúc đẩy chuyển động
 - [[root-angel|-angel-]] — Sứ giả, người đưa tin, thông điệp
+- [[root-angul|-angul-]] — góc, góc cạnh, chỗ uốn cong
+- [[root-bio|-bio-]] — sự sống, đời sống, sinh vật
+- [[root-caut|-caut-]] — cảnh giác, đề phòng, giữ gìn cẩn thận
 - [[root-ceive|-ceive]] — Nắm bắt, thu nhận, cầm lấy (biến thể của cap- / -cept-)
 - [[root-cresc|-cresc-]] — Lớn lên, phát triển, mọc lên, gia tăng
 - [[root-cur|-cur-]] — Sự lo âu, sự quan tâm, chăm sóc tỉ mỉ
+- [[root-dict|-dict-]] — nói, tuyên bố, phán, chỉ định bằng lời
+- [[root-dom|-dom-]] — chủ nhân, quyền lực, cai quản (lord, master, authority)
+- [[root-duc|-duc-]] — dẫn dắt, kéo đi, sinh ra, đưa ra ngoài
+- [[root-eco|-eco-]] — ngôi nhà, hộ gia đình, môi trường sống
+- [[root-estim|-estim-]] — đánh giá, ước lượng, định giá trị
+- [[root-fac|-fac- / -fec- / -fic-]] — Làm, tạo ra, chế tác, thực hiện hành động
+- [[root-fact|-fact-]] — làm, chế tạo, tạo ra kết quả
+- [[root-fer|-fer-]] — mang, vác, chở, đưa đến
+- [[root-fere|-fere-]] — đánh vào, va chạm, xô vào
+- [[root-form|-form-]] — hình dạng, khuôn mẫu, cấu trúc
+- [[root-funct|-funct-]] — thực hiện, thi hành, vận hành, chức năng
 - [[root-gath|-geth-]] — Tụ họp, gom lại chung một chỗ (cùng gốc với gather)
+- [[root-gram|-gram]] — Vật được viết hoặc vẽ ra, bản ghi, hình vẽ (something written or drawn)
+- [[root-graph|-graph-]] — viết, vẽ, ghi chép
+- [[root-grat|-grat-]] — hài lòng, thuận ý, biết ơn, duyên dáng
+- [[root-hod|-hod-]] — con đường, lối đi, hành trình (way, path, road, journey)
+- [[root-ject|-ject-]] — ném, phóng, đẩy mạnh về một hướng
+- [[root-labor|-labor-]] — lao động, làm việc vất vả
 - [[root-lat|-lat-]] — Mang đến, đưa lại, thuật lại (từ quá khứ phân từ Latin latus)
+- [[root-later|-later-]] — bên, phía, cạnh bên
+- [[root-leg|-leg-]] — luật pháp, quy định, điều hợp pháp
+- [[root-lig|-lig- / -li-]] — Buộc, trói, gắn kết, liên kết chặt chẽ với nhau
+- [[root-line|-line-]] — sợi dây, đường kẻ, hàng lối thẳng hàng
+- [[root-log|-log-]] — Lời nói, lý lẽ, môn học nghiên cứu (word, reason, study)
+- [[root-ly|-ly-]] — loosen, untie, dissolve (tháo gỡ, nới lỏng, tách rời)
+- [[root-man|-man-]] — bàn tay, làm bằng tay (hand)
+- [[root-manu|-manu-]] — hand (bàn tay, làm bằng tay)
+- [[root-mat|-mat-]] — tự vận động, suy nghĩ, tự ý hành động
+- [[root-mech|-mech-]] — cơ cấu, công cụ, máy móc (device, contrivance, machine, means)
+- [[root-mens|-mens- / meas-]] — Đo lường, đong đếm, ước lượng kích thước hay giá trị
+- [[root-miss|-miss-]] — gửi đi, phái đi, thả đi, buông ra
+- [[root-mit|-mit-]] — gửi đi, thả đi, phát ra
+- [[root-nat|-nat-]] — sinh ra, nguồn gốc, dân tộc
+- [[root-nect|-nect-]] — buộc, nối, kết gắn lại với nhau
+- [[root-nom|-nom-]] — luật lệ, quy tắc, quản lý, phân chia
+- [[root-pass|-pass-]] — bước đi, đi qua, lối đi
+- [[root-pat|-pat-]] — chịu đựng, trải qua, cảm nhận (to suffer, endure, feel, undergo)
 - [[root-pens|-pens-]] — Treo lên để cân đo, trả tiền, chi tiêu, cân nhắc
 - [[root-pon|-pon-]] — Đặt, để, xếp vào vị trí (biến thể -pos-, -posit-)
 - [[root-port|-port-]] — Mang vác, chuyên chở, vận chuyển; cảng biển
+- [[root-poss|-poss-]] — có thể, có khả năng, có quyền lực làm gì
+- [[root-pot|-pot-]] — có khả năng, sức mạnh, quyền năng (able, capable, powerful)
+- [[root-press|-press-]] — ép, nén, ấn xuống
+- [[root-psych|-psych-]] — tâm hồn, hơi thở, tâm trí (breath, soul, spirit, mind)
+- [[root-reg|-reg-]] — thẳng hàng, quy tắc, dẫn dắt, cai quản
+- [[root-rot|-rot- / -trol-]] — Bánh xe, vòng quay, cuộn giấy tròn xoay quanh trục
+- [[root-rupt|-rupt-]] — làm vỡ, bẻ gãy, bùng nổ
+- [[root-scop|-scop-]] — nhìn, quan sát, xem xét
+- [[root-scrib|-scrib-]] — to write, draw lines (viết, ghi chép, khắc)
+- [[root-script|-script-]] — viết, khắc chữ, ghi chép lại
+- [[root-sist|-sist-]] — đứng vững, làm cho đứng, giữ vững (to stand firm, cause to stand)
+- [[root-soci|-soci-]] — bạn đồng hành, cộng đồng, xã hội
+- [[root-son|-son-]] — âm thanh, tiếng vang
+- [[root-spec|-spec- / -spic-]] — Nhìn, quan sát, diện mạo, hình thức hay chủng loại riêng
+- [[root-spect|-spect-]] — nhìn, ngắm, xem xét, chú ý
 - [[root-sper|-sper-]] — Hy vọng, kỳ vọng, sự mong đợi
+- [[root-spond|-spond-]] — hứa, cam kết, đáp lời
 - [[root-sta|-sta-]] — Đứng, đứng vững, trụ lại (biến thể -st-, -stat-, -sist-)
+- [[root-stru|-stru-]] — xây dựng, xếp chồng, sắp đặt (to build, arrange, pile up)
+- [[root-struct|-struct-]] — xây dựng, xếp chồng, sắp xếp có trật tự
 - [[root-tact|-tact]] — Chạm vào, tiếp xúc, đụng đến (biến thể tang-)
 - [[root-the|-the-]] — Vì điều đó, bởi mức độ đó (công cụ cách tiếng Anh cổ)
 - [[root-tin|-tin-]] — Giữ, nắm giữ, vươn chạm tới (biến thể của -ten- / -tain)
+- [[root-top|-top-]] — nơi chốn, vị trí, địa điểm (place, location, position)
+- [[root-tract|-tract-]] — kéo, lôi, hút hướng về một phía
+- [[root-velop|-velop-]] — Gói lại, cuộn lại, bao bọc kín
+- [[root-vent|-vent-]] — đến, bước tới, xảy đến
+- [[root-vert|-vert-]] — xoay, quay, lật, chuyển hướng
 - [[root-vey|-vey-]] — Con đường, dẫn đi, chuyên chở (từ Latin via)
+- [[root-viv|-viv-]] — sống, sự sống
+- [[root-back|back-]] — phía sau, lưng, quay trở lại
+- [[root-bank|bank-]] — Bàn đổi tiền, quầy giao dịch, ngân hàng (moneychanger's bench, bank)
+- [[root-build|build]] — xây dựng, dựng nên, kiến tạo từng phần
+- [[root-calibr|calibr-]] — mold, bore diameter, gauge (khuôn đúc, cỡ chuẩn, thước đo)
+- [[root-care|care]] — attention, concern, protection (quan tâm, chăm sóc, thận trọng)
+- [[root-chron|chron-]] — thời gian, dòng chảy niên đại
+- [[root-come|come]] — đến, đi tới, đạt được, xảy ra
+- [[root-cred|cred-]] — Tin tưởng, tín nhiệm, cho vay (to believe, trust)
+- [[root-dark|dark-]] — Tối tăm, thiếu ánh sáng, mờ mịt, u buồn
+- [[root-electr|electr-]] — amber, static charge, electricity (hổ phách, điện tích, điện tử)
+- [[root-equip|equip-]] — Trang bị cho tàu thuyền, chuẩn bị đầy đủ dụng cụ cần thiết
+- [[root-fair|fair]] — công bằng, sáng sủa, ngay thẳng, hợp lý
 - [[root-fin|fin-]] — Điểm kết thúc, ranh giới, sự hoàn tất tinh xảo
+- [[root-go|go]] — đi, di chuyển, trôi qua, trải qua
 - [[root-grad|grad-]] — Bước đi, bậc thang, cấp độ
+- [[root-ground|ground]] — mặt đất, nền đất, cơ sở bên dưới
+- [[root-harm|harm]] — hurt, injury, damage (tổn thương, thiệt hại, gây hại)
 - [[root-infer|infer-]] — Ở bên dưới, thấp hơn, thuộc tầng dưới
+- [[root-lead|lead]] — dẫn đường, hướng dẫn, đi đầu
+- [[root-load|load]] — tải trọng, gánh nặng, lượng hàng chất lên
+- [[root-lock|lock]] — khóa lại, chốt chặt, giữ kín
+- [[root-meter|meter]] — đo lường, thước đo, kích thước chuẩn
+- [[root-mod|mod-]] — measure, manner, limit, pattern (khuôn phép, cách thức, mức độ)
 - [[root-norm|norm-]] — Thước vuông thợ mộc, chuẩn mực, quy tắc chung
+- [[root-oper|oper-]] — Làm việc, lao động, thực hiện công việc, vận hành
+- [[root-optim|optim-]] — best, most favorable (tốt nhất, tối ưu nhất)
+- [[root-phys|phys-]] — Tự nhiên, bản chất sinh trưởng của thế giới vật chất
+- [[root-rap|rap-]] — vồ lấy, lao nhanh, cuốn đi mau lẹ
+- [[root-salv|salv- / saf-]] — Lành lặn, khỏe mạnh, nguyên vẹn, không bị tổn hại
+- [[root-sci|sci-]] — Biết, hiểu biết, phân biệt rõ ràng bằng trí tuệ
+- [[root-seam|seam]] — stitched line, junction (đường khâu nối, đường viền ghép)
+- [[root-sens|sens- / sent-]] — Cảm nhận, cảm giác, tri giác bằng giác quan hoặc nhận thức
+- [[root-short|short-]] — ngắn, ít ỏi, súc tích
+- [[root-simpl|simpl-]] — single-fold, simple, uncomplicated (một lớp, đơn giản, không rườm rà)
+- [[root-stand|stand]] — đứng vững, đặt chân ở vị trí, nắm bắt được
+- [[root-standard|standard]] — banner, authoritative rule, measure (lá cờ hiệu, quy chuẩn, thước đo)
+- [[root-stop|stop]] — dừng lại, chặn lại, ngưng chuyển động
+- [[root-strong|strong]] — firm, powerful, intense (vững chắc, mạnh mẽ, bền bỉ)
+- [[root-techn|techn-]] — kỹ năng, nghề thủ công, nghệ thuật chế tác
+- [[root-therm|therm-]] — nhiệt, sức nóng, nhiệt độ
+- [[root-tight|tight-]] — chặt, căng, khít, kín
+- [[root-use|use]] — sử dụng, tận dụng, dùng vào việc gì đó
+- [[root-ver|ver-]] — true, real, genuine (đúng sự thật, chân thực)
+- [[root-vers|vers-]] — quay, xoay, chuyển hướng, biến đổi
+- [[root-virus|virus]] — chất độc, mầm bệnh, vi-rút
+- [[root-vis|vis-]] — Nhìn, thấy, quan sát (to see, look)
+- [[root-ware|ware- / aware-]] — Chú ý, tỉnh táo, cảnh giác, nhận biết rõ ràng
 - [[root-wip|wip-]] — Chùi, lau sạch, quét nhẹ bề mặt (tiếng Anh cổ wipian)
+- [[root-wire|wire]] — metal thread, cord (sợi dây kim loại, dây dẫn)
 
 ## Suffixes
 - [[suffix-al|-al]] — Thuộc về, có tính chất, phù hợp với (tính từ)
+- [[suffix-ar|-ar]] — thuộc về, có đặc tính hoặc hình dáng của
+- [[suffix-ate|-ate]] — làm cho trở nên, thực hiện hành động, người giữ vị trí hoặc mang tính chất gì đó
 - [[suffix-cle|-cle]] — Vật thể, công cụ hoặc phương tiện (từ Latin -culum)
+- [[suffix-en|-en]] — to make, cause to become (làm cho trở nên, tăng thêm)
+- [[suffix-ence|-ence]] — trạng thái, tính chất, hành động (state, quality, act of)
 - [[suffix-ent|-ent]] — Đang thực hiện hoặc mang trạng thái tính chất (hiện tại phân từ Latin)
+- [[suffix-er|-er]] — Người thực hiện hành động, nghề nghiệp hoặc thiết bị làm chức năng đó
 - [[suffix-est|-est]] — Nhất, bậc cao nhất (hậu tố so sánh nhất)
+- [[suffix-ful|-ful]] — đầy ắp, dồi dào (full of, characterized by)
 - [[suffix-ible|-ible]] — Có thể, mang khả năng (biến thể của -able)
+- [[suffix-ic|-ic]] — thuộc về, có tính chất của
+- [[suffix-ics|-ics]] — ngành học, khoa học, hệ thống nguyên lý
+- [[suffix-id|-id]] — có tính chất, mang trạng thái nổi bật
+- [[suffix-ify|-ify]] — to make, cause to become (làm cho trở nên, hóa thành)
+- [[suffix-ile|-ile]] — capable of, prone to (có khả năng, dễ dàng, thuộc về)
 - [[suffix-ion|-ion]] — Hành động, quá trình hoặc trạng thái kết quả (danh từ)
 - [[suffix-ior|-ior]] — Hơn (hậu tố so sánh hơn gốc Latin)
 - [[suffix-ist|-ist]] — Người thực hành, người ủng hộ hoặc chuyên gia về một lĩnh vực
 - [[suffix-ity|-ity]] — Trạng thái, tình trạng, bản chất (tạo danh từ trừu tượng)
+- [[suffix-ive|-ive]] — có xu hướng, mang tính chất, thực hiện hành động đó
+- [[suffix-ize|-ize]] — làm cho thành, biến đổi theo trạng thái mới
 - [[suffix-less|-less]] — Ít hơn, kém đi; hoặc không có
 - [[suffix-ly|-ly]] — Một cách... (biến tính từ thành trạng từ chỉ cách thức)
+- [[suffix-ment|-ment]] — Hành động, quá trình, kết quả hoặc phương tiện của một động từ
+- [[suffix-ness|-ness]] — Trạng thái, phẩm chất, điều kiện hoặc mức độ của một tính từ
 - [[suffix-or|-or]] — Người hoặc thiết bị thực hiện hành động (danh từ)
+- [[suffix-ory|-ory]] — place for, thing connected with (nơi chốn, vật hoặc tính chất liên quan)
+- [[suffix-ous|-ous]] — đầy ắp, có nhiều, mang tính chất của
 - [[suffix-ship|-ship]] — Trạng thái, mối gắn kết, cương vị hoặc kỹ năng (danh từ)
+- [[suffix-th|-th]] — abstract state, quality, condition (trạng thái, tính chất trừu tượng)
 - [[suffix-ual|-ual]] — Thuộc về, mang tính chất của (biến thể của -al)
+- [[suffix-ure|-ure]] — hậu tố danh từ chỉ hành động, kết quả hoặc hệ thống cơ quan
+- [[suffix-ward|-ward]] — hướng về phía, theo chiều hướng
+- [[suffix-y|-y]] — trạng thái, lĩnh vực, tác phẩm, đặc tính
 
 ## Particles
 - [[particle-at-of|at ... of]] — Khung giới từ định vị mức giá/điểm đánh đổi thuộc về đối tượng X

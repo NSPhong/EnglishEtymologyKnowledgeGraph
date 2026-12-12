@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="expose">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090F1D"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="sunBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="480" rx="28" fill="url(#bgGrad)"/>
+  <rect x="12" y="12" width="616" height="456" rx="22" fill="none" stroke="#FBBF24" stroke-opacity="0.26" stroke-width="2"/>
+
+  <!-- Top badges -->
+  <rect x="36" y="34" width="112" height="36" rx="18" fill="#1E293B" stroke="#FBBF24" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="92" y="57" text-anchor="middle" fill="#FDE047" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">WORD</text>
+
+  <rect x="342" y="34" width="262" height="36" rx="18" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <text x="473" y="57" text-anchor="middle" fill="#CBD5E1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">EX- + POSE • LAY OPEN</text>
+
+  <!-- Open Window / Stage Frame with Sunlight Streaming In -->
+  <g transform="translate(120, 96)">
+    <!-- Bright sky & sun outside -->
+    <rect x="40" y="16" width="320" height="206" rx="12" fill="#0EA5E9" fill-opacity="0.24" stroke="#38BDF8" stroke-width="2.5"/>
+    <circle cx="200" cy="64" r="28" fill="#FDE047"/>
+    <!-- Sunlight beam -->
+    <polygon points="150,64 250,64 345,222 55,222" fill="url(#sunBeam)"/>
+    <!-- Revealed Treasure / Truth Gem on Pedestal -->
+    <polygon points="200,136 226,162 200,192 174,162" fill="#38BDF8" stroke="#E0F2FE" stroke-width="2.5"/>
+    <rect x="168" y="196" width="64" height="22" rx="4" fill="#334155"/>
+
+    <!-- Left Curtain pulled wide open -->
+    <path d="M 36,12 L 118,12 C 92,86 86,154 78,226 L 36,226 Z" fill="#991B1B" stroke="#DC2626" stroke-width="2"/>
+    <path d="M 58,12 C 48,88 48,154 46,226" fill="none" stroke="#7F1D1D" stroke-width="3"/>
+    <!-- Outward arrow left -->
+    <path d="M 134,116 L 100,116" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 110,108 L 98,116 L 110,124" fill="none" stroke="#FDE047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Right Curtain pulled wide open -->
+    <path d="M 364,12 L 282,12 C 308,86 314,154 322,226 L 364,226 Z" fill="#991B1B" stroke="#DC2626" stroke-width="2"/>
+    <path d="M 342,12 C 352,88 352,154 354,226" fill="none" stroke="#7F1D1D" stroke-width="3"/>
+    <!-- Outward arrow right -->
+    <path d="M 266,116 L 300,116" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 290,108 L 302,116 L 290,124" fill="none" stroke="#FDE047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Title Pill & Caption -->
+  <rect x="170" y="348" width="300" height="56" rx="28" fill="#0F172A" stroke="url(#accentGrad)" stroke-width="2.5"/>
+  <text x="320" y="385" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="30" font-weight="800">expose</text>
+  <text x="320" y="436" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="500">Kéo mở rèm che để ánh sáng chiếu rọi, phơi bày vật ẩn giấu ra ngoài</text>
+</svg>

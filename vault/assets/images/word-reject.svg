@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="word-reject">
+  <defs>
+    <linearGradient id="bgReject" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="docGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bgReject)"/>
+  <!-- Desk surface -->
+  <rect x="0" y="340" width="640" height="140" fill="#0B1120"/>
+  <line x1="0" y1="340" x2="640" y2="340" stroke="#334155" stroke-width="4"/>
+  <!-- Motion trail / push-back arc -->
+  <path d="M 280 250 L 365 250" stroke="#F43F5E" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <path d="M 350 232 L 376 250 L 350 268" fill="none" stroke="#F43F5E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Document being pushed away -->
+  <g transform="translate(390, 145) rotate(8)">
+    <rect x="0" y="0" width="155" height="195" rx="14" fill="url(#docGrad)" stroke="#94A3B8" stroke-width="3"/>
+    <rect x="24" y="32" width="105" height="12" rx="6" fill="#94A3B8"/>
+    <rect x="24" y="60" width="85" height="10" rx="5" fill="#CBD5E1"/>
+    <rect x="24" y="84" width="95" height="10" rx="5" fill="#CBD5E1"/>
+    <rect x="24" y="108" width="65" height="10" rx="5" fill="#CBD5E1"/>
+    <!-- Red reject stamp circle & X -->
+    <circle cx="95" cy="148" r="28" fill="#FEE2E2" stroke="#EF4444" stroke-width="5"/>
+    <line x1="82" y1="135" x2="108" y2="161" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+    <line x1="108" y1="135" x2="82" y2="161" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Stylized hand pushing from left -->
+  <g transform="translate(75, 195)">
+    <rect x="0" y="36" width="105" height="44" rx="12" fill="#38BDF8"/>
+    <path d="M 95 36 L 165 26 Q 186 24 186 42 L 186 72 Q 186 88 164 88 L 95 80 Z" fill="#FDBA74"/>
+    <!-- Fingers pushing forward -->
+    <rect x="175" y="28" width="38" height="14" rx="7" fill="#FDBA74"/>
+    <rect x="180" y="46" width="42" height="14" rx="7" fill="#FB923C"/>
+    <rect x="175" y="64" width="36" height="14" rx="7" fill="#FDBA74"/>
+  </g>
+</svg>

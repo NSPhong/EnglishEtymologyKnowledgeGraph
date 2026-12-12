@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg-credible" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <filter id="shadow-cred" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#bg-credible)"/>
+  <rect x="0" y="330" width="640" height="90" fill="#0b1120"/>
+
+  <!-- Balanced brass scale representing solid, trustworthy proof -->
+  <g filter="url(#shadow-cred)">
+    <!-- Base & Pillar -->
+    <rect x="235" y="316" width="170" height="16" rx="6" fill="url(#brass)"/>
+    <rect x="262" y="302" width="116" height="16" rx="4" fill="#b45309"/>
+    <rect x="313" y="102" width="14" height="202" rx="4" fill="url(#brass)"/>
+    <circle cx="320" cy="96" r="14" fill="url(#brass)"/>
+
+    <!-- Level Horizontal Beam -->
+    <rect x="150" y="114" width="340" height="12" rx="6" fill="url(#brass)"/>
+
+    <!-- Left Pan + Solid Evidence Document -->
+    <line x1="168" y1="126" x2="132" y2="226" stroke="#fbbf24" stroke-width="2.5"/>
+    <line x1="168" y1="126" x2="204" y2="226" stroke="#fbbf24" stroke-width="2.5"/>
+    <path d="M 118 226 Q 168 252 218 226 Z" fill="url(#brass)"/>
+    <rect x="142" y="186" width="52" height="40" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="150" y1="198" x2="186" y2="198" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+    <line x1="150" y1="208" x2="182" y2="208" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="150" y1="217" x2="174" y2="217" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Right Pan + Solid Golden Weight -->
+    <line x1="472" y1="126" x2="436" y2="226" stroke="#fbbf24" stroke-width="2.5"/>
+    <line x1="472" y1="126" x2="508" y2="226" stroke="#fbbf24" stroke-width="2.5"/>
+    <path d="M 422 226 Q 472 252 522 226 Z" fill="url(#brass)"/>
+    <path d="M 448 226 L 454 190 L 490 190 L 496 226 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+    <circle cx="472" cy="184" r="7" fill="none" stroke="#fde68a" stroke-width="3"/>
+  </g>
+
+  <!-- Trustworthy Verification Seal Shield at top-center -->
+  <g filter="url(#shadow-cred)">
+    <path d="M 320 156 L 360 172 V 214 C 360 240, 342 260, 320 270 C 298 260, 280 240, 280 214 V 172 Z"
+          fill="#10b981" stroke="#a7f3d0" stroke-width="3"/>
+    <path d="M 302 214 L 315 227 L 341 198" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

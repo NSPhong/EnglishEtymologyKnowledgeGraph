@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg-bankrupt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2430"/>
+      <stop offset="100%" stop-color="#2d3442"/>
+    </linearGradient>
+    <linearGradient id="wood-left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9c6644"/>
+      <stop offset="100%" stop-color="#7f5539"/>
+    </linearGradient>
+    <linearGradient id="wood-right" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b08968"/>
+      <stop offset="100%" stop-color="#7f5539"/>
+    </linearGradient>
+    <filter id="shadow-bank" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b0e14" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#bg-bankrupt)"/>
+  <!-- Floor -->
+  <rect x="0" y="305" width="640" height="115" fill="#171b24"/>
+  <line x1="0" y1="305" x2="640" y2="305" stroke="#3c4557" stroke-width="2"/>
+
+  <!-- Left half of the broken money-changer's bench -->
+  <g transform="rotate(14 300 250)" filter="url(#shadow-bank)">
+    <polygon points="105,185 302,192 288,214 300,224 105,216" fill="url(#wood-left)" stroke="#5c3d28" stroke-width="2"/>
+    <rect x="128" y="216" width="24" height="96" rx="3" fill="#6b442a"/>
+    <rect x="242" y="220" width="22" height="86" rx="3" fill="#5c3d28"/>
+  </g>
+
+  <!-- Right half of the broken money-changer's bench -->
+  <g transform="rotate(-15 340 250)" filter="url(#shadow-bank)">
+    <polygon points="342,192 535,185 535,216 346,224 358,210 342,198" fill="url(#wood-right)" stroke="#5c3d28" stroke-width="2"/>
+    <rect x="488" y="216" width="24" height="96" rx="3" fill="#6b442a"/>
+    <rect x="374" y="220" width="22" height="86" rx="3" fill="#5c3d28"/>
+  </g>
+
+  <!-- Fracture sparks / break lines -->
+  <path d="M 320 148 L 312 170 M 320 148 L 332 168 M 320 250 L 310 272 M 320 250 L 334 270"
+        stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Empty upturned pouch on the floor -->
+  <g filter="url(#shadow-bank)">
+    <path d="M 272 342 C 258 316, 286 296, 314 310 L 344 334 C 352 346, 336 364, 312 362 C 292 360, 278 352, 272 342 Z"
+          fill="#a98467" stroke="#6c584c" stroke-width="2.5"/>
+    <ellipse cx="330" cy="346" rx="14" ry="9" transform="rotate(-32 330 346)" fill="#2a211b"/>
+    <!-- Cobweb / emptiness cue inside upturned pouch mouth -->
+    <path d="M 342 356 Q 368 354 382 364" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#sky)"/>
+  <!-- Pool deck -->
+  <rect x="0" y="275" width="640" height="145" fill="#e2e8f0"/>
+  <!-- Swimming pool -->
+  <rect x="230" y="290" width="380" height="105" rx="14" fill="url(#pool)" stroke="#bae6fd" stroke-width="4"/>
+  <!-- Water ripples & swimmers -->
+  <path d="M265 340 Q285 330 305 340 T345 340" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="320" cy="332" r="11" fill="#fbbf24"/>
+  <path d="M430 355 Q450 345 470 355 T510 355" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="485" cy="347" r="11" fill="#fb7185"/>
+  <!-- Elevated Lifeguard Tower -->
+  <line x1="115" y1="165" x2="95" y2="305" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+  <line x1="175" y1="165" x2="195" y2="305" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+  <line x1="104" y1="240" x2="186" y2="240" stroke="#64748b" stroke-width="5"/>
+  <rect x="105" y="150" width="80" height="18" rx="4" fill="#ef4444"/>
+  <!-- Lifeguard figure -->
+  <rect x="128" y="108" width="34" height="42" rx="8" fill="#dc2626"/>
+  <circle cx="145" cy="90" r="16" fill="#fed7aa"/>
+  <path d="M127 84 Q145 70 163 84 Z" fill="#facc15"/>
+  <!-- Vision cone looking down over the pool (super- + vis) -->
+  <polygon points="162,92 560,295 245,375" fill="#fde047" opacity="0.22"/>
+  <line x1="162" y1="92" x2="320" y2="320" stroke="#eab308" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <line x1="162" y1="92" x2="485" y2="335" stroke="#eab308" stroke-width="2.5" stroke-dasharray="7 6"/>
+</svg>

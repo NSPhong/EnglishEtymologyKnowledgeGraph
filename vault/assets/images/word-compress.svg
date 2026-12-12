@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="bg-cmp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="case-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="20" fill="url(#bg-cmp)"/>
+  <!-- Suitcase bottom half -->
+  <rect x="170" y="230" width="300" height="110" rx="18" fill="url(#case-grad)" stroke="#93c5fd" stroke-width="4"/>
+  <!-- Bulging folded clothes inside -->
+  <ellipse cx="250" cy="222" rx="68" ry="26" fill="#f59e0b"/>
+  <ellipse cx="340" cy="215" rx="74" ry="30" fill="#10b981"/>
+  <ellipse cx="400" cy="225" rx="58" ry="24" fill="#ec4899"/>
+  <!-- Suitcase top lid being pressed down -->
+  <g transform="translate(0, 12)">
+    <rect x="170" y="148" width="300" height="42" rx="14" fill="#2563eb" stroke="#bfdbfe" stroke-width="4"/>
+    <path d="M285 148 L285 128 C285 120 355 120 355 128 L355 148" fill="none" stroke="#93c5fd" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- Top compression arrows pushing downward -->
+  <g stroke="#fbbf24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="230" y1="54" x2="230" y2="122"/>
+    <polyline points="212,104 230,124 248,104"/>
+    <line x1="410" y1="54" x2="410" y2="122"/>
+    <polyline points="392,104 410,124 428,104"/>
+  </g>
+  <!-- Bottom counter-pressure arrows pushing upward -->
+  <g stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85">
+    <line x1="320" y1="388" x2="320" y2="352"/>
+    <polyline points="306,366 320,350 334,366"/>
+  </g>
+</svg>
