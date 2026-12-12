@@ -11,6 +11,25 @@
 
 import { getTypeMeta, resolveVaultAssetUrl, generateFallbackSvgDataUrl } from './api.js';
 
+export const ALL_EDGE_RELATIONS = [
+  'HAS_PREFIX',
+  'HAS_ROOT',
+  'HAS_SUFFIX',
+  'USES_PARTICLE',
+  'COMPOSED_OF_WORD',
+  'RELATED_TO',
+];
+
+const STRUCTURAL_RELATIONS = new Set([
+  'HAS_PREFIX',
+  'HAS_ROOT',
+  'HAS_SUFFIX',
+  'USES_PARTICLE',
+  'COMPOSED_OF_WORD',
+]);
+
+const MORPHEME_NODE_TYPES = new Set(['prefix', 'root', 'suffix', 'particle']);
+
 const RELATION_STYLE = {
   HAS_PREFIX: { color: '#10b981', label: 'HAS_PREFIX' },
   HAS_ROOT: { color: '#f59e0b', label: 'HAS_ROOT' },
@@ -42,9 +61,16 @@ export class KnowledgeGraphEngine {
     this.activeNodeId = null;
     this.hoveredNode = null;
     this.theme = 'dark';
+    this.graphMode = '2'; // '1' | '2' | 'full'
 
-    // Visible type groups
-    this.visibleGroups = new Set(['prefix', 'root', 'suffix', 'particle', 'word', 'phrase']);
+    // Visible node groups & visible edge relation types
+    this.allGroups = ['prefix', 'root', 'suffix', 'particle', 'word', 'phrase'];
+    this.visibleGroups = new Set(this.allGroups);
+    this.visibleRelations = new Set(ALL_EDGE_RELATIONS);
+
+    // Cached reachability-pruned visibility sets (O(1) lookup during 60fps physics & render)
+    this._visibleNodeIds = new Set();
+    this._visibleEdgeSet = new Set();
 
     // Camera transform (world -> screen: screenX = worldX * scale + offsetX)
     this.scale = 1;
@@ -93,19 +119,205 @@ export class KnowledgeGraphEngine {
     } else {
       this.visibleGroups.delete(groupName);
     }
-    this.reheat(0.35);
+    this._recomputeVisibility();
+    this.reheat(0.38);
   }
 
-  isNodeVisible(node) {
+  setRelationVisibility(relationName, isVisible) {
+    if (isVisible) {
+      this.visibleRelations.add(relationName);
+    } else {
+      this.visibleRelations.delete(relationName);
+    }
+    this._recomputeVisibility();
+    this.reheat(0.42);
+  }
+
+  /**
+   * Solo a single edge relation (or restore all relations if `relationName` was already soloed).
+   * Returns the updated Set of active relation names.
+   */
+  soloRelation(relationName) {
+    const isAlreadySolo =
+      this.visibleRelations.size === 1 && this.visibleRelations.has(relationName);
+    if (isAlreadySolo) {
+      this.visibleRelations = new Set(ALL_EDGE_RELATIONS);
+    } else {
+      this.visibleRelations = new Set([relationName]);
+    }
+    this._recomputeVisibility();
+    this.reheat(0.48);
+    return new Set(this.visibleRelations);
+  }
+
+  resetAllFilters() {
+    this.visibleGroups = new Set(this.allGroups);
+    this.visibleRelations = new Set(ALL_EDGE_RELATIONS);
+    this._recomputeVisibility();
+    this.reheat(0.45);
+  }
+
+  hasActiveFilters() {
+    return (
+      this.visibleGroups.size < this.allGroups.length ||
+      this.visibleRelations.size < ALL_EDGE_RELATIONS.length
+    );
+  }
+
+  getRelationCounts() {
+    const counts = {};
+    for (const rel of ALL_EDGE_RELATIONS) {
+      counts[rel] = 0;
+    }
+    for (const e of this.edges) {
+      const rel = e.relation || 'RELATED_TO';
+      counts[rel] = (counts[rel] || 0) + 1;
+    }
+    return counts;
+  }
+
+  _passesGroupFilter(node) {
     if (!node) return false;
     if (node.id === this.activeNodeId) return true;
     return this.visibleGroups.has(mapNodeFilterGroup(node.type));
   }
 
   /**
+   * Recompute `_visibleNodeIds` and `_visibleEdgeSet` so filtering out an edge relation
+   * (e.g. turning off `HAS_PREFIX` and `HAS_SUFFIX` to inspect only `HAS_ROOT` on `conspicuous`)
+   * automatically prunes 2-hop sibling branches that are no longer reachable from `activeNodeId`.
+   */
+  _recomputeVisibility() {
+    this._visibleNodeIds.clear();
+    this._visibleEdgeSet.clear();
+
+    if (!this.nodes.length) return;
+
+    const candidateEdges = [];
+    for (const e of this.edges) {
+      if (!this.visibleRelations.has(e.relation)) continue;
+      const s = this.nodeMap.get(e.source);
+      const t = this.nodeMap.get(e.target);
+      if (!s || !t) continue;
+      if (!this._passesGroupFilter(s) || !this._passesGroupFilter(t)) continue;
+      candidateEdges.push(e);
+    }
+
+    const isLocalMode =
+      this.graphMode !== 'full' &&
+      Boolean(this.activeNodeId) &&
+      this.nodeMap.has(this.activeNodeId);
+
+    if (isLocalMode) {
+      const centerId = this.activeNodeId;
+      const centerNode = this.nodeMap.get(centerId);
+      const centerCoreWords = new Set(centerNode?.core_words || []);
+      const maxHops = this.graphMode === '1' ? 1 : 2;
+
+      const adj = new Map();
+      for (const e of candidateEdges) {
+        if (!adj.has(e.source)) adj.set(e.source, []);
+        if (!adj.has(e.target)) adj.set(e.target, []);
+        adj.get(e.source).push({ neighborId: e.target, edge: e });
+        adj.get(e.target).push({ neighborId: e.source, edge: e });
+      }
+
+      const visitedHops = new Map([[centerId, 0]]);
+      const queue = [centerId];
+
+      while (queue.length > 0) {
+        const currId = queue.shift();
+        const currHop = visitedHops.get(currId);
+        if (currHop >= maxHops) continue;
+
+        if (currHop >= 1) {
+          const currNode = this.nodeMap.get(currId);
+          const currType = currNode ? currNode.type : '';
+          const isComponentHub =
+            MORPHEME_NODE_TYPES.has(currType) || centerCoreWords.has(currId);
+          if (!isComponentHub) continue;
+        }
+
+        const neighbors = adj.get(currId) || [];
+        for (const { neighborId, edge } of neighbors) {
+          if (currHop >= 1 && !STRUCTURAL_RELATIONS.has(edge.relation)) continue;
+          if (!visitedHops.has(neighborId)) {
+            visitedHops.set(neighborId, currHop + 1);
+            queue.push(neighborId);
+          }
+        }
+      }
+
+      for (const nid of visitedHops.keys()) {
+        this._visibleNodeIds.add(nid);
+      }
+
+      for (const e of candidateEdges) {
+        if (
+          this._visibleNodeIds.has(e.source) &&
+          this._visibleNodeIds.has(e.target) &&
+          (e.source === centerId ||
+            e.target === centerId ||
+            STRUCTURAL_RELATIONS.has(e.relation))
+        ) {
+          this._visibleEdgeSet.add(e);
+        }
+      }
+    } else {
+      // Full Graph Mode (or no active center node)
+      for (const e of candidateEdges) {
+        this._visibleEdgeSet.add(e);
+      }
+
+      const relationFilterActive = this.visibleRelations.size < ALL_EDGE_RELATIONS.length;
+      if (!relationFilterActive) {
+        for (const n of this.nodes) {
+          if (this._passesGroupFilter(n)) {
+            this._visibleNodeIds.add(n.id);
+          }
+        }
+      } else {
+        if (this.activeNodeId && this.nodeMap.has(this.activeNodeId)) {
+          this._visibleNodeIds.add(this.activeNodeId);
+        }
+        for (const e of this._visibleEdgeSet) {
+          this._visibleNodeIds.add(e.source);
+          this._visibleNodeIds.add(e.target);
+        }
+      }
+    }
+
+    if (this.hoveredNode && !this._visibleNodeIds.has(this.hoveredNode.id)) {
+      this.hoveredNode = null;
+      if (this.onNodeHover) {
+        this.onNodeHover(null, 0, 0);
+      }
+    }
+  }
+
+  isNodeVisible(node) {
+    if (!node) return false;
+    return this._visibleNodeIds.has(node.id);
+  }
+
+  isEdgeVisible(edge) {
+    if (!edge) return false;
+    return this._visibleEdgeSet.has(edge);
+  }
+
+  /**
    * Loads graph data ({ nodes, edges }) and focuses activeNodeId.
    */
-  setData({ nodes = [], edges = [], activeNodeId = null, preservePositions = false } = {}) {
+  setData({
+    nodes = [],
+    edges = [],
+    activeNodeId = null,
+    graphMode = null,
+    preservePositions = false,
+  } = {}) {
+    if (graphMode) {
+      this.graphMode = String(graphMode);
+    }
     const prevPositions = new Map();
     if (preservePositions) {
       for (const n of this.nodes) {
@@ -190,6 +402,8 @@ export class KnowledgeGraphEngine {
         target: e.target,
         relation: e.relation || 'RELATED_TO',
       }));
+
+    this._recomputeVisibility();
 
     if (!preservePositions) {
       this.centerOrigin();
@@ -439,9 +653,10 @@ export class KnowledgeGraphEngine {
 
     // 2. Hooke spring attraction along visible edges
     for (const edge of this.edges) {
+      if (!this.isEdgeVisible(edge)) continue;
       const s = this.nodeMap.get(edge.source);
       const t = this.nodeMap.get(edge.target);
-      if (!s || !t || !this.isNodeVisible(s) || !this.isNodeVisible(t)) continue;
+      if (!s || !t) continue;
 
       const dx = t.x - s.x;
       const dy = t.y - s.y;
@@ -536,6 +751,7 @@ export class KnowledgeGraphEngine {
     if (focusId) {
       connectedIds.add(focusId);
       for (const e of this.edges) {
+        if (!this.isEdgeVisible(e)) continue;
         if (e.source === focusId) connectedIds.add(e.target);
         if (e.target === focusId) connectedIds.add(e.source);
       }
@@ -543,9 +759,10 @@ export class KnowledgeGraphEngine {
 
     // 1. Draw Edges + Directional Arrows + Relation Labels
     for (const edge of this.edges) {
+      if (!this.isEdgeVisible(edge)) continue;
       const s = this.nodeMap.get(edge.source);
       const t = this.nodeMap.get(edge.target);
-      if (!s || !t || !this.isNodeVisible(s) || !this.isNodeVisible(t)) continue;
+      if (!s || !t) continue;
 
       const isIncident =
         focusId && (edge.source === focusId || edge.target === focusId);
@@ -568,6 +785,19 @@ export class KnowledgeGraphEngine {
     }
 
     ctx.restore();
+
+    // Helpful banner when active filters hide all branches of a non-isolated node
+    if (visibleNodes.length <= 1 && this.edges.length > 0 && this.hasActiveFilters()) {
+      ctx.fillStyle = isLight ? '#64748b' : '#94a3b8';
+      ctx.font = '500 12px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        'Đang lọc ẩn các nhánh cạnh của Node này — Bấm "↺ Tất cả" trên thanh công cụ để hiện lại.',
+        this.width / 2,
+        Math.max(36, this.height - 44)
+      );
+    }
+
     ctx.restore();
   }
 
@@ -637,7 +867,7 @@ export class KnowledgeGraphEngine {
     // Subtle relation label when zoomed in or incident to active/hovered node
     const showLabel =
       (isIncident && this.scale >= 0.52 && dist > 82) ||
-      (this.scale >= 0.92 && this.edges.length <= 42 && dist > 102);
+      (this.scale >= 0.92 && this._visibleEdgeSet.size <= 42 && dist > 102);
 
     if (showLabel) {
       const midX = (startX + endX) / 2;

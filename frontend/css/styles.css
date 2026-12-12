@@ -1380,11 +1380,70 @@ html[data-theme="light"] .example-text strong {
   background: var(--pill-color);
 }
 
+.filter-row-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  min-width: 36px;
+  user-select: none;
+}
+
+.graph-edge-filters-row {
+  padding-top: 4px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
 .filter-pill.active {
   opacity: 1;
   color: var(--text-primary);
   border-color: var(--pill-color);
   background: var(--bg-chip);
+}
+
+.edge-pill {
+  gap: 4px;
+  padding: 2.5px 8px;
+}
+
+.edge-pill .edge-glyph {
+  color: var(--pill-color);
+  font-weight: 800;
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+.edge-pill .edge-count {
+  font-size: 9.8px;
+  font-weight: 700;
+  padding: 0.5px 4.5px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-secondary);
+  margin-left: 1px;
+}
+
+.edge-pill.zero-edges.active {
+  opacity: 0.62;
+}
+
+.btn-filter-reset {
+  border: 1px solid var(--accent-primary);
+  background: var(--bg-chip);
+  color: var(--accent-primary);
+  border-radius: 99px;
+  padding: 2.5px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-filter-reset:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
 }
 
 .zoom-controls {

@@ -246,8 +246,10 @@ async function refreshGraphCanvas({ preservePositions = false } = {}) {
         nodes: full.nodes || [],
         edges: full.edges || [],
         activeNodeId: state.currentNode ? state.currentNode.id : null,
+        graphMode: state.graphMode,
         preservePositions,
       });
+      syncGraphFilterToolbarUI();
       return;
     }
 
@@ -257,8 +259,10 @@ async function refreshGraphCanvas({ preservePositions = false } = {}) {
         nodes: full.nodes || [],
         edges: full.edges || [],
         activeNodeId: null,
+        graphMode: state.graphMode,
         preservePositions,
       });
+      syncGraphFilterToolbarUI();
       return;
     }
 
@@ -270,8 +274,10 @@ async function refreshGraphCanvas({ preservePositions = false } = {}) {
       nodes: state.currentSubgraph.nodes || [payload.node],
       edges: state.currentSubgraph.edges || [],
       activeNodeId: payload.node.id,
+      graphMode: state.graphMode,
       preservePositions,
     });
+    syncGraphFilterToolbarUI();
   } catch (err) {
     showToast(`Không thể tải dữ liệu đồ thị: ${err.message}`, 'warning');
   }
@@ -2252,12 +2258,49 @@ function bindDomEvents() {
   document.querySelectorAll('[data-filter-group]').forEach((pill) => {
     pill.addEventListener('click', () => {
       const group = pill.getAttribute('data-filter-group');
-      const nextActive = !pill.classList.contains('active');
-      pill.classList.toggle('active', nextActive);
-      if (graphEngine) {
-        graphEngine.setGroupVisibility(group, nextActive);
-      }
+      if (!group || !graphEngine) return;
+      const nextActive = !graphEngine.visibleGroups.has(group);
+      graphEngine.setGroupVisibility(group, nextActive);
+      syncGraphFilterToolbarUI();
     });
+  });
+
+  document.querySelectorAll('[data-filter-relation]').forEach((pill) => {
+    const rel = pill.getAttribute('data-filter-relation');
+    if (!rel) return;
+
+    pill.addEventListener('click', (evt) => {
+      if (!graphEngine) return;
+      if (evt.altKey || evt.ctrlKey || evt.metaKey) {
+        evt.preventDefault();
+        graphEngine.soloRelation(rel);
+        syncGraphFilterToolbarUI();
+        return;
+      }
+      const nextActive = !graphEngine.visibleRelations.has(rel);
+      graphEngine.setRelationVisibility(rel, nextActive);
+      syncGraphFilterToolbarUI();
+    });
+
+    pill.addEventListener('dblclick', (evt) => {
+      evt.preventDefault();
+      if (!graphEngine) return;
+      graphEngine.soloRelation(rel);
+      syncGraphFilterToolbarUI();
+    });
+
+    pill.addEventListener('contextmenu', (evt) => {
+      evt.preventDefault();
+      if (!graphEngine) return;
+      graphEngine.soloRelation(rel);
+      syncGraphFilterToolbarUI();
+    });
+  });
+
+  document.getElementById('btn-reset-graph-filters')?.addEventListener('click', () => {
+    if (!graphEngine) return;
+    graphEngine.resetAllFilters();
+    syncGraphFilterToolbarUI();
   });
 
   document.getElementById('btn-zoom-in')?.addEventListener('click', () => graphEngine?.zoomIn());
@@ -2271,6 +2314,34 @@ function bindDomEvents() {
       navigateToNode(hashId, { updateHash: false });
     }
   });
+}
+
+function syncGraphFilterToolbarUI() {
+  if (!graphEngine) return;
+
+  document.querySelectorAll('[data-filter-group]').forEach((pill) => {
+    const grp = pill.getAttribute('data-filter-group');
+    pill.classList.toggle('active', Boolean(grp && graphEngine.visibleGroups.has(grp)));
+  });
+
+  const relCounts = graphEngine.getRelationCounts();
+  document.querySelectorAll('[data-filter-relation]').forEach((pill) => {
+    const rel = pill.getAttribute('data-filter-relation');
+    const isActive = Boolean(rel && graphEngine.visibleRelations.has(rel));
+    const count = rel ? relCounts[rel] || 0 : 0;
+    pill.classList.toggle('active', isActive);
+    pill.classList.toggle('zero-edges', count === 0);
+
+    const badge = pill.querySelector(`[data-edge-count="${rel}"]`);
+    if (badge) {
+      badge.textContent = String(count);
+    }
+  });
+
+  const resetBtn = document.getElementById('btn-reset-graph-filters');
+  if (resetBtn) {
+    resetBtn.classList.toggle('hidden', !graphEngine.hasActiveFilters());
+  }
 }
 
 function parseHashNodeId() {

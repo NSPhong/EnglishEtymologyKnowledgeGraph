@@ -284,6 +284,7 @@
 
         <div class="graph-filters-row">
           <div class="filter-pills" aria-label="Lọc theo loại Node">
+            <span class="filter-row-label" title="Ẩn/hiện theo phân loại Node">Node:</span>
             <button type="button" class="filter-pill active" data-filter-group="prefix" style="--pill-color: #10b981">
               <span class="dot"></span>Prefix
             </button>
@@ -310,6 +311,75 @@
             <button type="button" id="btn-zoom-fit" class="btn-canvas-ctrl btn-fit" title="Căn vừa khung nhìn">⊡ Fit</button>
           </div>
         </div>
+
+        <div class="graph-filters-row graph-edge-filters-row">
+          <div class="filter-pills" aria-label="Lọc theo loại Cạnh quan hệ (ẩn cả nhánh bậc 2 đi qua cạnh đó)">
+            <span class="filter-row-label" title="Lọc theo đặc tính Cạnh (ẩn toàn bộ từ mở rộng qua nhánh cạnh bị tắt)">Cạnh:</span>
+            <button
+              type="button"
+              class="filter-pill edge-pill active"
+              data-filter-relation="HAS_PREFIX"
+              style="--pill-color: #10b981"
+              title="Cạnh HAS_PREFIX (Mở rộng qua Tiền tố) • Click: Bật/Tắt • Double-click / Alt+Click / Chuột phải: Chỉ xem nhánh này"
+            >
+              <span class="edge-glyph">─▸</span>Prefix<span class="edge-count" data-edge-count="HAS_PREFIX">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-pill edge-pill active"
+              data-filter-relation="HAS_ROOT"
+              style="--pill-color: #f59e0b"
+              title="Cạnh HAS_ROOT (Mở rộng qua Gốc từ) • Click: Bật/Tắt • Double-click / Alt+Click / Chuột phải: Chỉ xem nhánh này"
+            >
+              <span class="edge-glyph">─▸</span>Root<span class="edge-count" data-edge-count="HAS_ROOT">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-pill edge-pill active"
+              data-filter-relation="HAS_SUFFIX"
+              style="--pill-color: #a855f7"
+              title="Cạnh HAS_SUFFIX (Mở rộng qua Hậu tố) • Click: Bật/Tắt • Double-click / Alt+Click / Chuột phải: Chỉ xem nhánh này"
+            >
+              <span class="edge-glyph">─▸</span>Suffix<span class="edge-count" data-edge-count="HAS_SUFFIX">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-pill edge-pill active"
+              data-filter-relation="USES_PARTICLE"
+              style="--pill-color: #06b6d4"
+              title="Cạnh USES_PARTICLE (Mở rộng qua Tiểu từ không gian) • Click: Bật/Tắt • Double-click / Alt+Click / Chuột phải: Chỉ xem nhánh này"
+            >
+              <span class="edge-glyph">─▸</span>Particle<span class="edge-count" data-edge-count="USES_PARTICLE">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-pill edge-pill active"
+              data-filter-relation="COMPOSED_OF_WORD"
+              style="--pill-color: #6366f1"
+              title="Cạnh COMPOSED_OF_WORD (Mở rộng qua Từ cốt lõi của Phrasal Verb / Collocation / Idiom) • Click: Bật/Tắt • Double-click / Alt+Click / Chuột phải: Chỉ xem nhánh này"
+            >
+              <span class="edge-glyph">─▸</span>Core Word<span class="edge-count" data-edge-count="COMPOSED_OF_WORD">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-pill edge-pill active"
+              data-filter-relation="RELATED_TO"
+              style="--pill-color: #94a3b8"
+              title="Cạnh RELATED_TO (Liên kết đồng nguyên trực tiếp) • Click: Bật/Tắt • Double-click / Alt+Click / Chuột phải: Chỉ xem nhánh này"
+            >
+              <span class="edge-glyph">╌▸</span>Related<span class="edge-count" data-edge-count="RELATED_TO">0</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="btn-reset-graph-filters"
+            class="btn-filter-reset hidden"
+            title="Khôi phục hiển thị toàn bộ loại Node và Cạnh"
+          >
+            ↺ Tất cả
+          </button>
+        </div>
       </div>
 
       <div class="graph-canvas-wrap" id="graph-canvas-wrap">
@@ -322,7 +392,7 @@
         <div class="graph-footer-hint">
           <span>Click Node: Mở chi tiết</span>
           <span>•</span>
-          <span>Kéo Node: Ghim vị trí (Double-click để bỏ ghim)</span>
+          <span>Double-click / Chuột phải thẻ Cạnh: Chỉ xem riêng nhánh đó</span>
           <span>•</span>
           <span>Cuộn chuột: Zoom</span>
         </div>

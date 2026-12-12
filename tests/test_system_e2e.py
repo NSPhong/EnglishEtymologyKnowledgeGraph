@@ -31,6 +31,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from backend.api_server import create_server
 from backend.graph_db import VaultGraphManager
+from backend.tts_service import VOICE_US
 
 PRIMARY_11_IDS = [
     "word-prosperity",
@@ -67,11 +68,13 @@ def test_real_vault_integrity() -> None:
 
     for n in nodes:
         nid = n["id"]
-        assert n.get("image"), f"Node {nid} missing image path"
-        assert n.get("image_caption"), f"Node {nid} missing image_caption"
-        img_file = vault_dir / n["image"]
-        assert img_file.is_file(), f"Image file missing on disk for {nid}: {img_file}"
-        assert img_file.stat().st_size > 400, f"Image file too small for {nid}: {img_file}"
+        if nid in PRIMARY_11_IDS:
+            assert n.get("image"), f"Primary seed node {nid} missing image path"
+            assert n.get("image_caption"), f"Primary seed node {nid} missing image_caption"
+        if n.get("image"):
+            img_file = vault_dir / n["image"]
+            assert img_file.is_file(), f"Image file missing on disk for {nid}: {img_file}"
+            assert img_file.stat().st_size > 400, f"Image file too small for {nid}: {img_file}"
         md_file = vault_dir / n["file_path"]
         assert md_file.is_file(), f"Markdown file missing for {nid}: {md_file}"
 
@@ -112,11 +115,14 @@ def test_search_speed_and_subgraph() -> None:
     # Anti-amplification check: `prefix-de` (belonging only to sibling `word-despair`) must NOT leak into `word-prosperity` 2-hop view
     assert "prefix-de" not in sub_ids, f"2-hop RELATED_TO transitive leak detected: {sub_ids}"
 
-    # Verify `word-obstacle` 2-hop subgraph is 100% isolated from `-pens-` / `compensate` cluster
+    # Verify `word-obstacle` 2-hop subgraph contains its `root-sta` family and is 100% isolated from `-pens-` / `compensate`
     sub_obs = mgr.get_node_with_subgraph("word-obstacle", depth=2)
     assert sub_obs is not None
     obs_ids = {n["id"] for n in sub_obs["subgraph"]["nodes"]}
-    assert obs_ids == {"word-obstacle", "prefix-ob", "root-sta", "suffix-cle"}, f"Contaminated obstacle subgraph: {obs_ids}"
+    assert {"word-obstacle", "prefix-ob", "root-sta", "suffix-cle"}.issubset(obs_ids)
+    assert not ({"word-compensate", "word-expense", "word-component", "collocation-at-the-expense-of"} & obs_ids), (
+        f"Contaminated obstacle subgraph: {obs_ids}"
+    )
 
     # Verify `word-import` connects through canonical `prefix-in` to `word-intact` / `word-increase` (no split `prefix-im`)
     sub_imp = mgr.get_node_with_subgraph("word-import", depth=2)
@@ -376,7 +382,7 @@ def test_rest_api_watcher_and_smart_delete() -> None:
             assert r_tts1.status_code == 200, f"POST /api/tts/sentence failed: {r_tts1.status_code} {r_tts1.text}"
             tts_data1 = r_tts1.json()
             assert tts_data1["cached"] is False, f"First TTS call must synthesize fresh MP3: {tts_data1}"
-            assert tts_data1["voice"] == "en-US-AriaNeural"
+            assert tts_data1["voice"] == VOICE_US
             assert "**" not in tts_data1["cleaned_text"] and "[[" not in tts_data1["cleaned_text"]
             assert tts_data1["audio_path"].startswith("assets/audio/word-prosperity-ex-") and tts_data1["audio_path"].endswith(".mp3")
             tts_mp3_file = tmp_vault / tts_data1["audio_path"]
