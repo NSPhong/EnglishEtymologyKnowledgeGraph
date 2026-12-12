@@ -16,8 +16,8 @@ import re
 import threading
 from typing import Any
 
-VOICE_US = "en-US-AndrewNeural"
-VOICE_UK = "en-GB-SoniaNeural"
+VOICE_US = os.environ.get("ETYMOLOGY_VOICE_US", "en-US-AndrewNeural").strip() or "en-US-AndrewNeural"
+VOICE_UK = os.environ.get("ETYMOLOGY_VOICE_UK", "en-GB-SoniaNeural").strip() or "en-GB-SoniaNeural"
 
 _GLOBAL_LOCK = threading.Lock()
 _PATH_LOCKS: dict[str, threading.Lock] = {}

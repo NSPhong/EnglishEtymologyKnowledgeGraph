@@ -146,13 +146,29 @@ class VaultGraphManager:
         self._conn.row_factory = sqlite3.Row
         self._init_schema()
 
-        # Auto-hydrate SQLite if DB is empty and vault already has markdown nodes
+        # Auto-hydrate or reconcile SQLite if DB is empty or `.md` files changed while offline
         with self._lock:
             row = self._conn.execute("SELECT COUNT(*) AS cnt FROM nodes").fetchone()
             existing_count = int(row["cnt"]) if row else 0
             nodes_root = self.vault_dir / "nodes"
-            if existing_count == 0 and nodes_root.is_dir() and any(nodes_root.rglob("*.md")):
-                self.sync_all_from_vault()
+            if nodes_root.is_dir():
+                disk_mds = [
+                    p
+                    for p in nodes_root.rglob("*.md")
+                    if not p.name.startswith(".") and not p.name.endswith(".tmp") and p.is_file()
+                ]
+                if disk_mds:
+                    needs_resync = existing_count == 0 or len(disk_mds) != existing_count
+                    if not needs_resync:
+                        try:
+                            db_mtime_ns = self.db_path.stat().st_mtime_ns
+                            latest_md_ns = max(p.stat().st_mtime_ns for p in disk_mds)
+                            if latest_md_ns > db_mtime_ns:
+                                needs_resync = True
+                        except OSError:
+                            needs_resync = True
+                    if needs_resync:
+                        self.sync_all_from_vault()
 
     def close(self) -> None:
         """Close the underlying SQLite connection."""

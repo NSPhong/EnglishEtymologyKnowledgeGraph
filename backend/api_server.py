@@ -17,9 +17,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib
 import json
 import mimetypes
+import os
 from pathlib import Path
 import queue
 import re
+import signal
 import sys
 import threading
 from typing import Any
@@ -847,11 +849,20 @@ def create_server(
 
 
 def main(argv: list[str] | None = None) -> None:
+    default_host = os.environ.get("ETYMOLOGY_HOST", "127.0.0.1").strip() or "127.0.0.1"
+    default_port = int(os.environ.get("ETYMOLOGY_PORT", "8765").strip() or "8765")
+    default_vault = os.environ.get("ETYMOLOGY_VAULT_DIR", "").strip() or str(DEFAULT_VAULT_DIR)
+    default_frontend = os.environ.get("ETYMOLOGY_FRONTEND_DIR", "").strip() or str(DEFAULT_FRONTEND_DIR)
+    default_db = os.environ.get("ETYMOLOGY_DB_PATH", "").strip()
+    default_interval = float(os.environ.get("ETYMOLOGY_WATCHER_INTERVAL", "1.0").strip() or "1.0")
+
     parser = argparse.ArgumentParser(description="Etymology Knowledge Graph HTTP + SSE Server")
-    parser.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1)")
-    parser.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
-    parser.add_argument("--vault-dir", default=str(DEFAULT_VAULT_DIR), help="Path to vault/ directory")
-    parser.add_argument("--frontend-dir", default=str(DEFAULT_FRONTEND_DIR), help="Path to frontend/ directory")
+    parser.add_argument("--host", default=default_host, help="Bind address (default: ETYMOLOGY_HOST or 127.0.0.1)")
+    parser.add_argument("--port", type=int, default=default_port, help="Bind port (default: ETYMOLOGY_PORT or 8765)")
+    parser.add_argument("--vault-dir", default=default_vault, help="Path to vault/ directory")
+    parser.add_argument("--frontend-dir", default=default_frontend, help="Path to frontend/ directory")
+    parser.add_argument("--db-path", default=default_db, help="Optional path to SQLite FTS5 cache file")
+    parser.add_argument("--watcher-interval", type=float, default=default_interval, help="Vault poll interval (seconds)")
     parser.add_argument("--open-browser", action="store_true", help="Open Web UI in default browser on startup")
     parser.add_argument("--no-watcher", action="store_true", help="Disable background VaultFileWatcher")
     args = parser.parse_args(argv)
@@ -861,7 +872,9 @@ def main(argv: list[str] | None = None) -> None:
         port=args.port,
         vault_dir=Path(args.vault_dir),
         frontend_dir=Path(args.frontend_dir),
+        db_path=Path(args.db_path) if args.db_path else None,
         start_watcher=not args.no_watcher,
+        watcher_interval=args.watcher_interval,
     )
     actual_host, actual_port = server.server_address[:2]
     url = f"http://{actual_host}:{actual_port}"
@@ -874,6 +887,15 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.open_browser:
         threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+
+    def _handle_sigterm(signum: int, _frame: Any) -> None:
+        print(f"\n[Etymology Graph Server] Received signal {signum}, shutting down cleanly...", flush=True)
+        threading.Thread(target=server.shutdown, daemon=True).start()
+
+    try:
+        signal.signal(signal.SIGTERM, _handle_sigterm)
+    except (AttributeError, ValueError):
+        pass
 
     try:
         server.serve_forever()

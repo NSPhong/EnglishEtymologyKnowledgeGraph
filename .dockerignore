@@ -1,0 +1,27 @@
+# Version control & IDE metadata
+.git
+.gitignore
+.agents
+.specify
+specs
+document
+
+# Local SQLite WAL cache & temporary wiki parser output
+.cache
+vault/.ua
+
+# Python bytecode & virtual environments
+__pycache__
+*.py[cod]
+*$py.class
+.venv
+venv
+env
+
+# Local environment secrets (passed at runtime via docker-compose / --env-file)
+.env
+
+# Automated test scripts & host PowerShell launchers
+tests
+start-app.ps1
+start-app-lan.ps1

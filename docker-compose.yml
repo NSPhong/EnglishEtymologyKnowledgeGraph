@@ -1,0 +1,30 @@
+services:
+  etymology-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: etymology-knowledge-graph:latest
+    container_name: etymology-knowledge-graph
+    restart: unless-stopped
+    ports:
+      - "${ETYMOLOGY_PORT:-8765}:8765"
+    environment:
+      TZ: "${TZ:-Asia/Ho_Chi_Minh}"
+      ETYMOLOGY_HOST: "0.0.0.0"
+      ETYMOLOGY_PORT: "8765"
+      ETYMOLOGY_VAULT_DIR: "/app/vault"
+      ETYMOLOGY_DB_PATH: "/app/.cache/etymology_graph.sqlite"
+      ETYMOLOGY_WATCHER_INTERVAL: "${ETYMOLOGY_WATCHER_INTERVAL:-1.0}"
+      ETYMOLOGY_VOICE_US: "${ETYMOLOGY_VOICE_US:-en-US-AndrewNeural}"
+      ETYMOLOGY_VOICE_UK: "${ETYMOLOGY_VOICE_UK:-en-GB-SoniaNeural}"
+      PEXELS_API_KEY: "${PEXELS_API_KEY:-}"
+      PIXABAY_API_KEY: "${PIXABAY_API_KEY:-}"
+    volumes:
+      # 2-Way Live Sync with Markdown Vault (Obsidian / Antigravity MCP / Google Drive folder)
+      - "${HOST_VAULT_DIR:-./vault}:/app/vault"
+      # Isolated Linux volume for SQLite FTS5 WAL index & saved stock-photo API keys
+      - etymology_cache:/app/.cache
+
+volumes:
+  etymology_cache:
+    name: etymology_graph_cache
