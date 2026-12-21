@@ -406,5 +406,21 @@
     "term": "confine",
     "status": "queued",
     "message": "Đã thêm 'confine' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1797841612662-52",
+    "timestamp": "2026-12-21T15:26:52+07:00",
+    "agent_name": "Queue Manager",
+    "term": "pay off",
+    "status": "queued",
+    "message": "Phản hồi sửa lỗi cho 'pay off': [Tổng quát] Kiểm tra lại pay off có liên quan gì đến gốc từ -pens- không. Nếu không thì hã…"
+  },
+  {
+    "id": "act-1797905978283-53",
+    "timestamp": "2026-12-22T09:19:38+07:00",
+    "agent_name": "Queue Manager",
+    "term": "eviction",
+    "status": "queued",
+    "message": "Đã thêm 'eviction' vào hàng đợi (web)"
   }
 ]

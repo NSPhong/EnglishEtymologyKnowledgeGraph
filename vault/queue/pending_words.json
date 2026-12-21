@@ -348,5 +348,33 @@
     "node_id": null,
     "created_at": "2026-12-17T13:48:17+07:00",
     "updated_at": "2026-12-17T13:48:17+07:00"
+  },
+  {
+    "id": "q-fix-1797841612-pay-off",
+    "term": "pay off",
+    "task_type": "fix_node",
+    "feedback_category": "general",
+    "note": "[Tổng quát] Kiểm tra lại pay off có liên quan gì đến gốc từ -pens- không. Nếu không thì hãy sửa lại liên kết",
+    "source": "web",
+    "status": "queued",
+    "agent_name": "Pending",
+    "stage_message": "Đang chờ AI Agent đọc phản hồi & sửa lỗi",
+    "node_id": "phrasal_verb-pay-off",
+    "created_at": "2026-12-21T15:26:52+07:00",
+    "updated_at": "2026-12-21T15:26:52+07:00"
+  },
+  {
+    "id": "q-1797905978-eviction",
+    "term": "eviction",
+    "task_type": "create_node",
+    "feedback_category": "",
+    "note": "",
+    "source": "web",
+    "status": "queued",
+    "agent_name": "Pending",
+    "stage_message": "Đang chờ AI Agent xử lý",
+    "node_id": null,
+    "created_at": "2026-12-22T09:19:38+07:00",
+    "updated_at": "2026-12-22T09:19:38+07:00"
   }
 ]
