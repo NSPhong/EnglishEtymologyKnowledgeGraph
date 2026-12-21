@@ -406,5 +406,13 @@
     "term": "confine",
     "status": "queued",
     "message": "Đã thêm 'confine' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1797841612662-52",
+    "timestamp": "2026-12-21T15:26:52+07:00",
+    "agent_name": "Queue Manager",
+    "term": "pay off",
+    "status": "queued",
+    "message": "Phản hồi sửa lỗi cho 'pay off': [Tổng quát] Kiểm tra lại pay off có liên quan gì đến gốc từ -pens- không. Nếu không thì hã…"
   }
 ]
