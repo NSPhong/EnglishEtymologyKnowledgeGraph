@@ -374,5 +374,37 @@
     "term": "infrastructure",
     "status": "completed",
     "message": "Hoàn tất lưu node word-infrastructure (infrastructure) vào Vault & Graph DB"
+  },
+  {
+    "id": "act-1797045925542-48",
+    "timestamp": "2026-12-12T10:25:25+07:00",
+    "agent_name": "Queue Manager",
+    "term": "curator",
+    "status": "queued",
+    "message": "Đã thêm 'curator' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1797058515247-49",
+    "timestamp": "2026-12-12T13:55:15+07:00",
+    "agent_name": "Queue Manager",
+    "term": "-cur-",
+    "status": "queued",
+    "message": "Đã đưa yêu cầu AI vẽ lại ảnh cho '-cur-' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1797060738215-50",
+    "timestamp": "2026-12-12T14:32:18+07:00",
+    "agent_name": "Queue Manager",
+    "term": "acquire",
+    "status": "queued",
+    "message": "Đã thêm 'acquire' vào hàng đợi (web)"
+  },
+  {
+    "id": "act-1797490097834-51",
+    "timestamp": "2026-12-17T13:48:17+07:00",
+    "agent_name": "Queue Manager",
+    "term": "confine",
+    "status": "queued",
+    "message": "Đã thêm 'confine' vào hàng đợi (web)"
   }
 ]

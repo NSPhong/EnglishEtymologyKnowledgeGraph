@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:37:57+07:00",
+  "generated_at": "2026-12-12T18:55:42+07:00",
   "stats": {
     "total_nodes": 455,
     "total_edges": 662,
@@ -13,7 +13,7 @@
       "collocation": 1,
       "idiom": 1
     },
-    "pending_queue": 4,
+    "pending_queue": 7,
     "orphans_count": 0
   },
   "nodes": [

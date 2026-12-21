@@ -292,5 +292,61 @@
     "node_id": null,
     "created_at": "2026-12-11T13:48:42+07:00",
     "updated_at": "2026-12-11T13:48:42+07:00"
+  },
+  {
+    "id": "q-1797045925-curator",
+    "term": "curator",
+    "task_type": "create_node",
+    "feedback_category": "",
+    "note": "",
+    "source": "web",
+    "status": "queued",
+    "agent_name": "Pending",
+    "stage_message": "Đang chờ AI Agent xử lý",
+    "node_id": null,
+    "created_at": "2026-12-12T10:25:25+07:00",
+    "updated_at": "2026-12-12T10:25:25+07:00"
+  },
+  {
+    "id": "q-img-1797058515-cur",
+    "term": "-cur-",
+    "task_type": "redraw_image",
+    "feedback_category": "",
+    "note": "Mô tả mong muốn: Người thợ đồng hồ chăm chút từng bánh răng tinh vi — khắc họa sự tỉ mỉ và quan tâm sâu sắc của gốc Latin cura (-cur-).",
+    "source": "web",
+    "status": "queued",
+    "agent_name": "Pending",
+    "stage_message": "Đang chờ AI Agent vẽ lại hình ảnh Neo Thị Giác",
+    "node_id": "root-cur",
+    "created_at": "2026-12-12T13:55:15+07:00",
+    "updated_at": "2026-12-12T13:55:15+07:00"
+  },
+  {
+    "id": "q-1797060738-acquire",
+    "term": "acquire",
+    "task_type": "create_node",
+    "feedback_category": "",
+    "note": "",
+    "source": "web",
+    "status": "queued",
+    "agent_name": "Pending",
+    "stage_message": "Đang chờ AI Agent xử lý",
+    "node_id": null,
+    "created_at": "2026-12-12T14:32:18+07:00",
+    "updated_at": "2026-12-12T14:32:18+07:00"
+  },
+  {
+    "id": "q-1797490097-confine",
+    "term": "confine",
+    "task_type": "create_node",
+    "feedback_category": "",
+    "note": "",
+    "source": "web",
+    "status": "queued",
+    "agent_name": "Pending",
+    "stage_message": "Đang chờ AI Agent xử lý",
+    "node_id": null,
+    "created_at": "2026-12-17T13:48:17+07:00",
+    "updated_at": "2026-12-17T13:48:17+07:00"
   }
 ]

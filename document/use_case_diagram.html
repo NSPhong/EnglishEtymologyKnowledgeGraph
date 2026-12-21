@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .uc-node { cursor: pointer; transition: opacity 0.18s ease, transform 0.15s ease; }
+    .uc-actor { cursor: pointer; transition: opacity 0.18s ease; }
+    .uc-edge { transition: opacity 0.18s ease, stroke-width 0.18s ease; }
+    .dimmed { opacity: 0.16 !important; }
+    .uc-selected ellipse { stroke-width: 2.6px !important; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1.5 space-y-2 min-w-0 select-none">
+    <!-- Single compact control row: filter by Actor -->
+    <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] overflow-x-auto whitespace-nowrap text-xs">
+      <div class="flex items-center gap-1.5" id="actor-filters">
+        <span class="text-[var(--muted-foreground)] font-semibold mr-0.5">Tác nhân:</span>
+        <button data-actor="all" class="actor-btn px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] font-semibold">
+          Tất cả (13 UC)
+        </button>
+        <button data-actor="user" class="actor-btn px-2.5 py-1 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          👤 Người học
+        </button>
+        <button data-actor="agent" class="actor-btn px-2.5 py-1 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          🤖 AI Agent (MCP)
+        </button>
+        <button data-actor="sync" class="actor-btn px-2.5 py-1 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          📝 Obsidian / Drive / APK
+        </button>
+        <button data-actor="ext" class="actor-btn px-2.5 py-1 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          ☁️ Edge-TTS &amp; Open Media
+        </button>
+      </div>
+      <span class="text-[var(--muted-foreground)] hidden sm:inline">Click Use Case hoặc Tác nhân để xem chi tiết</span>
+    </div>
+
+    <!-- Responsive UML Use Case SVG -->
+    <div class="w-full overflow-x-auto">
+      <svg id="uml-svg" viewBox="0 0 1060 470" class="w-full min-w-[760px] h-auto block">
+        <defs>
+          <marker id="arrow-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="var(--muted-foreground)" stroke-width="1.6" />
+          </marker>
+        </defs>
+
+        <!-- System Boundary Box -->
+        <rect x="155" y="8" width="750" height="454" rx="14"
+              fill="var(--card)" stroke="var(--border)" stroke-width="1.6" />
+        <text x="530" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--foreground)">
+          Hệ thống Etymology Knowledge Graph Studio (Web App + Markdown Vault + SQLite FTS5 + MCP)
+        </text>
+
+        <!-- Subsystem Zone Dividers & Labels -->
+        <rect x="167" y="42" width="356" height="200" rx="10" fill="none" stroke="var(--card-border)" stroke-dasharray="4 3" />
+        <text x="179" y="59" font-size="12" font-weight="700" fill="var(--chart-1)">1. Tra cứu &amp; Học Từ Nguyên</text>
+
+        <rect x="537" y="42" width="356" height="200" rx="10" fill="none" stroke="var(--card-border)" stroke-dasharray="4 3" />
+        <text x="549" y="59" font-size="12" font-weight="700" fill="var(--chart-2)">2. Khám phá &amp; Lọc Đồ Thị Tri Thức</text>
+
+        <rect x="167" y="252" width="356" height="200" rx="10" fill="none" stroke="var(--card-border)" stroke-dasharray="4 3" />
+        <text x="179" y="269" font-size="12" font-weight="700" fill="var(--chart-3)">3. Quản trị CRUD &amp; Đồng bộ Vault 2 Chiều</text>
+
+        <rect x="537" y="252" width="356" height="200" rx="10" fill="none" stroke="var(--card-border)" stroke-dasharray="4 3" />
+        <text x="549" y="269" font-size="12" font-weight="700" fill="var(--chart-4)">4. Hàng đợi AI Đa Tác Tử &amp; Tự Sửa Lỗi</text>
+
+        <!-- Edges Layer (populated by JS for clean data-driven highlighting) -->
+        <g id="edges-layer"></g>
+
+        <!-- Use Cases Layer -->
+        <g id="usecases-layer"></g>
+
+        <!-- Actors Layer -->
+        <g id="actors-layer"></g>
+      </svg>
+    </div>
+
+    <!-- Compact 1-bar Interactive Specification Strip -->
+    <div id="spec-bar" class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 border-t border-[var(--card-border)] text-xs">
+      <span id="spec-badge" class="px-2 py-0.5 rounded font-mono font-semibold bg-[var(--card)] border border-[var(--card-border)] text-[var(--primary)]">
+        UC6
+      </span>
+      <strong id="spec-title" class="text-[var(--foreground)]">
+        Lọc theo Node &amp; 6 Loại Cạnh (Solo nhánh bậc 2)
+      </strong>
+      <span class="text-[var(--muted-foreground)]">—</span>
+      <span id="spec-desc" class="text-[var(--muted-foreground)] flex-1 min-w-[220px]">
+        Lọc HAS_PREFIX, HAS_ROOT, HAS_SUFFIX, USES_PARTICLE, COMPOSED_OF_WORD, RELATED_TO; tự động cắt tỉa BFS các từ bậc 2 không còn đường nối.
+      </span>
+    </div>
+  </div>
+
+  <script>
+    const ACTORS = [
+      { id: 'user', x: 68, y: 125, name: 'Người học', sub: '(Web / LAN UI)', color: 'var(--chart-1)' },
+      { id: 'sync', x: 68, y: 355, name: 'Obsidian / Drive', sub: '(Editor & APK)', color: 'var(--chart-3)' },
+      { id: 'agent', x: 992, y: 345, name: 'AI Multi-Agent', sub: '(MCP + Skill)', color: 'var(--chart-4)' },
+      { id: 'ext', x: 992, y: 130, name: 'Dịch vụ Ngoài', sub: '(Edge-TTS / Media)', color: 'var(--chart-2)' },
+    ];
+
+    const USE_CASES = [
+      // Zone 1: Search & Study
+      {
+        id: 'UC1', cx: 345, cy: 90, rx: 148, ry: 22, zone: 'var(--chart-1)',
+        label: 'Tra cứu Từ / Hình vị (FTS5 & Voice 🎤)',
+        actors: ['user'],
+        desc: 'Tìm kiếm < 3ms qua SQLite FTS5, bỏ dấu tiếng Việt, khớp mờ phát âm Voice Search và nhận diện biến thể Allomorph (im- → in-).'
+      },
+      {
+        id: 'UC2', cx: 345, cy: 145, rx: 152, ry: 22, zone: 'var(--chart-1)',
+        label: 'Xem Thẻ Từ Nguyên 8 Phần & Thành Tố',
+        actors: ['user'],
+        desc: 'Hiển thị IPA UK/US, Neo thị giác, dải thẻ Prefix/Root/Suffix/Particle (im- → in-), công thức 3 bước chuyển nghĩa và từ liên kết.'
+      },
+      {
+        id: 'UC3', cx: 272, cy: 204, rx: 98, ry: 22, zone: 'var(--chart-1)',
+        label: 'Nghe UK/US & Câu ví dụ',
+        actors: ['user'],
+        desc: 'Phát âm thanh từ vựng và câu ví dụ từ Vault; tự động fallback sang Web Speech xếp hạng giọng tự nhiên khi mất mạng.'
+      },
+      {
+        id: 'UC4', cx: 446, cy: 204, rx: 68, ry: 22, zone: 'var(--chart-1)',
+        label: 'Cache .mp3 TTS',
+        actors: ['ext'],
+        desc: 'POST /api/tts/sentence gọi Microsoft Edge Neural TTS (0 token AI), lưu cache .mp3 trực tiếp vào vault/assets/audio/ để nghe offline.'
+      },
+
+      // Zone 2: Graph Exploration & Filtering
+      {
+        id: 'UC5', cx: 715, cy: 102, rx: 154, ry: 23, zone: 'var(--chart-2)',
+        label: 'Duyệt Đồ thị 1 Bậc / 2 Bậc / Toàn Kho',
+        actors: ['user'],
+        desc: 'Đồ thị lực 60 FPS hiển thị ảnh thu nhỏ trong từng Node, kéo ghim vị trí, zoom tâm chuột và click nhảy Node tức thì.'
+      },
+      {
+        id: 'UC6', cx: 715, cy: 175, rx: 158, ry: 25, zone: 'var(--chart-2)',
+        label: 'Lọc theo Loại Node & 6 Loại Cạnh',
+        actors: ['user'],
+        desc: 'Bật/tắt hoặc Solo từng nhánh cạnh (Prefix, Root, Suffix, Particle, Core Word, Related); tự cắt tỉa BFS ẩn nhánh bậc 2 không liên quan.'
+      },
+      {
+        id: 'UC13', cx: 715, cy: 223, rx: 146, ry: 17, zone: 'var(--chart-2)',
+        label: 'Tải Ảnh Mở & Audio Từ Điển',
+        actors: ['ext', 'agent'],
+        desc: 'Tìm & chấm điểm ảnh từ Wikimedia/Openverse/Pexels/Pixabay và tải file phát âm chuẩn Wiktionary UK/US về Vault.'
+      },
+
+      // Zone 3: CRUD & 2-Way Vault Sync
+      {
+        id: 'UC7', cx: 345, cy: 297, rx: 152, ry: 21, zone: 'var(--chart-3)',
+        label: 'Tạo / Sửa Node (Form & Raw .md)',
+        actors: ['user'],
+        desc: 'Chỉnh sửa song song qua Form cấu trúc hoặc sửa trực tiếp mã Markdown + YAML frontmatter chuẩn Karpathy LLM Wiki.'
+      },
+      {
+        id: 'UC8', cx: 345, cy: 345, rx: 152, ry: 21, zone: 'var(--chart-3)',
+        label: 'Đổi Ảnh Neo Thị Giác (Lưới 8 Ảnh)',
+        actors: ['user', 'ext'],
+        desc: 'Chọn trực quan từ lưới 8 ảnh nguồn mở (GET /api/media/search), tải ảnh từ máy hoặc dán URL lưu cục bộ vào Vault.'
+      },
+      {
+        id: 'UC9', cx: 345, cy: 392, rx: 152, ry: 21, zone: 'var(--chart-3)',
+        label: 'Xóa Thông Minh & Dọn Node Mồ Côi',
+        actors: ['user', 'agent'],
+        desc: 'Xóa Node an toàn: bảo vệ các Prefix/Root/Suffix đang dùng chung, gỡ wikilinks chết và kiểm toán hình vị mồ côi (degree = 0).'
+      },
+      {
+        id: 'UC10', cx: 345, cy: 435, rx: 152, ry: 17, zone: 'var(--chart-3)',
+        label: 'Đồng bộ File .md 2 Chiều & Snapshot',
+        actors: ['sync'],
+        desc: 'File Watcher tự phát hiện thay đổi từ Obsidian/VS Code đẩy SSE lên Web; xuất graph-snapshot.json cho Google Drive & Android APK.'
+      },
+
+      // Zone 4: Multi-Agent Queue & Error Feedback
+      {
+        id: 'UC11', cx: 715, cy: 300, rx: 155, ry: 22, zone: 'var(--chart-4)',
+        label: 'Đẩy Từ Mới / Vẽ Lại Ảnh vào Hàng Đợi',
+        actors: ['user'],
+        desc: 'Thêm từ chưa có trong kho (create_node) hoặc yêu cầu AI vẽ lại tranh ẩn dụ (redraw_image) vào pending_words.json.'
+      },
+      {
+        id: 'UC12', cx: 715, cy: 356, rx: 155, ry: 22, zone: 'var(--chart-4)',
+        label: 'Gửi Phản Hồi Lỗi (AI Feedback Bar 🛠️)',
+        actors: ['user'],
+        desc: 'Nhập phản hồi lỗi ngữ nghĩa, IPA, liên kết hoặc hình ảnh ngay trên thẻ từ (task_type = fix_node) và gộp nhiều ghi chú tự động.'
+      },
+      {
+        id: 'UC14', cx: 715, cy: 416, rx: 158, ry: 24, zone: 'var(--chart-4)',
+        label: 'Xử lý Hàng Đợi, Gom Allomorph & Sửa Lỗi',
+        actors: ['agent'],
+        desc: 'Pipeline 3 Subagent qua MCP: chuẩn hóa Allomorph ([[prefix-in|im-]]), kiểm duyệt ảnh 1-shot / vẽ AI, chống nhiễu ngữ cảnh & phát SSE tiến độ.'
+      }
+    ];
+
+    // Update total badge text (14 crisp UCs)
+    document.querySelector('[data-actor="all"]').textContent = `Tất cả (${USE_CASES.length} UC)`;
+
+    // UML <<include>> and <<extend>> relationships between Use Cases
+    const UC_RELATIONS = [
+      { from: 'UC3', to: 'UC4', kind: '«include»', actors: ['user', 'ext'] },
+      { from: 'UC6', to: 'UC5', kind: '«extend»', actors: ['user'] },
+      { from: 'UC14', to: 'UC13', kind: '«include»', actors: ['agent', 'ext'] },
+      { from: 'UC14', to: 'UC11', kind: '«include»', actors: ['agent', 'user'] },
+      { from: 'UC14', to: 'UC12', kind: '«include»', actors: ['agent', 'user'] },
+    ];
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const edgesLayer = document.getElementById('edges-layer');
+    const ucsLayer = document.getElementById('usecases-layer');
+    const actorsLayer = document.getElementById('actors-layer');
+
+    const ucMap = Object.fromEntries(USE_CASES.map((u) => [u.id, u]));
+    const actorMap = Object.fromEntries(ACTORS.map((a) => [a.id, a]));
+
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      return node;
+    }
+
+    // 1. Render Actor-to-UseCase solid association lines
+    const assocEls = [];
+    for (const uc of USE_CASES) {
+      for (const aid of uc.actors) {
+        const ac = actorMap[aid];
+        const isLeft = ac.x < 530;
+        const x1 = isLeft ? ac.x + 28 : ac.x - 28;
+        const y1 = ac.y - 4;
+        const x2 = isLeft ? uc.cx - uc.rx : uc.cx + uc.rx;
+        const y2 = uc.cy;
+        const line = el('line', {
+          x1, y1, x2, y2,
+          stroke: 'var(--muted-foreground)',
+          'stroke-width': '1.25',
+          'stroke-opacity': '0.55',
+          class: 'uc-edge',
+        });
+        edgesLayer.appendChild(line);
+        assocEls.push({ el: line, actor: aid, ucId: uc.id });
+      }
+    }
+
+    // 2. Render <<include>> / <<extend>> dashed arrows
+    const relEls = [];
+    for (const r of UC_RELATIONS) {
+      const a = ucMap[r.from];
+      const b = ucMap[r.to];
+      const dx = b.cx - a.cx;
+      const dy = b.cy - a.cy;
+      const angle = Math.atan2(dy, dx);
+      const x1 = a.cx + Math.cos(angle) * (a.rx * 0.65);
+      const y1 = a.cy + Math.sin(angle) * a.ry;
+      const x2 = b.cx - Math.cos(angle) * (b.rx * 0.68);
+      const y2 = b.cy - Math.sin(angle) * b.ry;
+
+      const g = el('g', { class: 'uc-edge' });
+      const line = el('line', {
+        x1, y1, x2, y2,
+        stroke: 'var(--muted-foreground)',
+        'stroke-width': '1.3',
+        'stroke-dasharray': '4 3',
+        'marker-end': 'url(#arrow-dep)',
+      });
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2 - 4;
+      const lbl = el('text', {
+        x: mx, y: my,
+        'text-anchor': 'middle',
+        'font-size': '11.5',
+        'font-style': 'italic',
+        fill: 'var(--muted-foreground)',
+      });
+      lbl.textContent = r.kind;
+      g.appendChild(line);
+      g.appendChild(lbl);
+      edgesLayer.appendChild(g);
+      relEls.push({ el: g, from: r.from, to: r.to, actors: r.actors });
+    }
+
+    // 3. Render Use Case Ellipses
+    const ucEls = {};
+    for (const uc of USE_CASES) {
+      const g = el('g', { class: 'uc-node', 'data-uc': uc.id });
+      const ell = el('ellipse', {
+        cx: uc.cx, cy: uc.cy, rx: uc.rx, ry: uc.ry,
+        fill: 'var(--background)',
+        stroke: uc.zone,
+        'stroke-width': '1.65',
+      });
+      const txt = el('text', {
+        x: uc.cx, y: uc.cy + 4,
+        'text-anchor': 'middle',
+        'font-size': '12',
+        'font-weight': '600',
+        fill: 'var(--foreground)',
+      });
+      txt.textContent = uc.label;
+      g.appendChild(ell);
+      g.appendChild(txt);
+
+      g.addEventListener('mouseenter', () => inspectUseCase(uc));
+      g.addEventListener('click', () => inspectUseCase(uc, true));
+      ucsLayer.appendChild(g);
+      ucEls[uc.id] = g;
+    }
+
+    // 4. Render UML Stick-Figure Actors
+    const actorEls = {};
+    for (const ac of ACTORS) {
+      const g = el('g', { class: 'uc-actor', 'data-actor-node': ac.id });
+      // Invisible hit target
+      g.appendChild(el('rect', { x: ac.x - 52, y: ac.y - 46, width: 104, height: 102, fill: 'transparent' }));
+      // Head
+      g.appendChild(el('circle', {
+        cx: ac.x, cy: ac.y - 28, r: 11,
+        fill: 'var(--card)', stroke: ac.color, 'stroke-width': '2.2',
+      }));
+      // Body + Arms + Legs
+      const bodyPath = `M ${ac.x} ${ac.y - 17} L ${ac.x} ${ac.y + 8} M ${ac.x - 17} ${ac.y - 7} L ${ac.x + 17} ${ac.y - 7} M ${ac.x} ${ac.y + 8} L ${ac.x - 14} ${ac.y + 27} M ${ac.x} ${ac.y + 8} L ${ac.x + 14} ${ac.y + 27}`;
+      g.appendChild(el('path', {
+        d: bodyPath, fill: 'none', stroke: ac.color, 'stroke-width': '2.2', 'stroke-linecap': 'round',
+      }));
+      const t1 = el('text', {
+        x: ac.x, y: ac.y + 44, 'text-anchor': 'middle', 'font-size': '12.5', 'font-weight': '700', fill: 'var(--foreground)',
+      });
+      t1.textContent = ac.name;
+      const t2 = el('text', {
+        x: ac.x, y: ac.y + 59, 'text-anchor': 'middle', 'font-size': '11.5', fill: 'var(--muted-foreground)',
+      });
+      t2.textContent = ac.sub;
+      g.appendChild(t1);
+      g.appendChild(t2);
+
+      g.addEventListener('click', () => {
+        const next = activeActor === ac.id ? 'all' : ac.id;
+        applyActorFilter(next);
+      });
+      actorsLayer.appendChild(g);
+      actorEls[ac.id] = g;
+    }
+
+    let activeActor = 'all';
+    let selectedUcId = 'UC6';
+
+    function inspectUseCase(uc, lock = false) {
+      selectedUcId = uc.id;
+      Object.entries(ucEls).forEach(([id, node]) => {
+        node.classList.toggle('uc-selected', id === uc.id);
+      });
+      const actorNames = uc.actors.map((a) => actorMap[a].name).join(', ');
+      document.getElementById('spec-badge').textContent = `${uc.id} • ${actorNames}`;
+      document.getElementById('spec-title').textContent = uc.label;
+      document.getElementById('spec-desc').textContent = uc.desc;
+    }
+
+    function applyActorFilter(actorId) {
+      activeActor = actorId;
+      document.querySelectorAll('.actor-btn').forEach((btn) => {
+        const isAct = btn.getAttribute('data-actor') === actorId;
+        btn.style.borderColor = isAct ? 'var(--primary)' : 'var(--card-border)';
+        btn.style.color = isAct ? 'var(--foreground)' : 'var(--muted-foreground)';
+        btn.style.fontWeight = isAct ? '600' : '400';
+      });
+
+      const activeUcIds = new Set(
+        USE_CASES.filter((u) => actorId === 'all' || u.actors.includes(actorId)).map((u) => u.id)
+      );
+
+      for (const [id, node] of Object.entries(ucEls)) {
+        node.classList.toggle('dimmed', !activeUcIds.has(id));
+      }
+      for (const [aid, node] of Object.entries(actorEls)) {
+        node.classList.toggle('dimmed', actorId !== 'all' && aid !== actorId);
+      }
+      for (const item of assocEls) {
+        const show = actorId === 'all' || item.actor === actorId;
+        item.el.classList.toggle('dimmed', !show);
+        item.el.setAttribute('stroke-width', show && actorId !== 'all' ? '2' : '1.25');
+        item.el.setAttribute('stroke-opacity', show && actorId !== 'all' ? '0.9' : '0.55');
+      }
+      for (const r of relEls) {
+        const show = actorId === 'all' || (activeUcIds.has(r.from) && activeUcIds.has(r.to));
+        r.el.classList.toggle('dimmed', !show);
+      }
+
+      const firstMatching = USE_CASES.find((u) => activeUcIds.has(u.id));
+      if (firstMatching && !activeUcIds.has(selectedUcId)) {
+        inspectUseCase(firstMatching);
+      }
+    }
+
+    document.querySelectorAll('.actor-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyActorFilter(btn.getAttribute('data-actor')));
+    });
+
+    inspectUseCase(ucMap.UC6);
+  </script>
+</body>
+</html>
