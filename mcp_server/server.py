@@ -27,6 +27,7 @@ from backend.allomorphs import (  # noqa: E402
     get_canonical_morpheme_info,
     resolve_allomorph_query,
 )
+from mcp_server import __version__ as SERVER_VERSION  # noqa: E402
 from mcp_server.media_fetcher import (  # noqa: E402
     ABSTRACT_MORPHEME_TYPES,
     fetch_node_media,
@@ -36,7 +37,6 @@ from mcp_server.media_fetcher import (  # noqa: E402
 )
 
 SERVER_NAME = "etymology-graph"
-SERVER_VERSION = "1.0.0"
 DEFAULT_PROTOCOL_VERSION = "2024-11-05"
 
 VALID_NODE_TYPES = [

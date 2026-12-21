@@ -37,6 +37,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from backend import get_app_version
 from backend.graph_db import VaultGraphManager
 from backend.tts_service import synthesize_and_cache_tts
 from backend.watcher import VaultFileWatcher
@@ -424,7 +425,13 @@ class EtymologyRequestHandler(BaseHTTPRequestHandler):
 
         try:
             if path == "/api/health":
-                self._send_json({"status": "ok", "stats": manager.get_stats()})
+                self._send_json(
+                    {
+                        "status": "ok",
+                        "version": get_app_version(),
+                        "stats": manager.get_stats(),
+                    }
+                )
                 return
 
             if path == "/api/graph":
@@ -880,7 +887,7 @@ def main(argv: list[str] | None = None) -> None:
     url = f"http://{actual_host}:{actual_port}"
     stats = server.manager.get_stats()
     print(
-        f"[Etymology Graph Server] Listening on {url} | "
+        f"[Etymology Graph Server v{get_app_version()}] Listening on {url} | "
         f"Vault: {server.vault_dir} ({stats['total_nodes']} nodes, {stats['total_edges']} edges)",
         flush=True,
     )

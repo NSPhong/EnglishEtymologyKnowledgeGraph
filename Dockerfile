@@ -34,6 +34,7 @@ COPY mcp_server ./mcp_server
 COPY frontend ./frontend
 COPY scripts ./scripts
 COPY vault ./vault
+COPY VERSION ./VERSION
 COPY README.md ./README.md
 
 RUN mkdir -p /app/.cache /app/vault

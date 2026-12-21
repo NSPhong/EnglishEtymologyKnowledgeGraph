@@ -1866,8 +1866,14 @@ function setupPaneResizer() {
 async function refreshStatsOnly() {
   try {
     const health = await api.getHealth();
-    if (health && health.stats) {
-      updateStatsBar(health.stats);
+    if (health) {
+      if (health.version) {
+        const verEl = document.getElementById('app-version-badge');
+        if (verEl) verEl.textContent = `v${health.version}`;
+      }
+      if (health.stats) {
+        updateStatsBar(health.stats);
+      }
     }
   } catch {
     // Ignore transient health check failure

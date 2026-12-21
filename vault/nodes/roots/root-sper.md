@@ -7,7 +7,7 @@ origin: "Latin spes (hy vọng) / sperare (mong đợi)"
 ipa_uk: ""
 ipa_us: ""
 audio_uk: ""
-audio_us: ""
+audio_us: "assets/audio/root-sper-us.mp3"
 pos: ["Root"]
 prefixes: []
 roots: []
@@ -18,7 +18,7 @@ related: []
 image: "assets/images/root-sper.jpg"
 image_caption: "Ánh bình minh bừng sáng nơi chân trời — hình ảnh ẩn dụ kinh điển cho niềm hy vọng của gốc từ Latin -sper-."
 tags: ["root", "latin"]
-updated_at: "2026-12-09T19:54:57+07:00"
+updated_at: "2026-12-21T12:02:09+07:00"
 ---
 
 # -sper-
