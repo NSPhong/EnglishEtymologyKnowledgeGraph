@@ -5,6 +5,8 @@ Hệ thống tra cứu và quản trị từ vựng – từ nguyên tiếng Anh
 - **Phiên bản hiện tại:** `v0.9` *(Beta Baseline — xem file [`VERSION`](VERSION) và lịch sử thay đổi tại [`document/change-log-version-0.9.md`](document/change-log-version-0.9.md))*
 - **Quy mô kho hiện tại:** `455` Nodes, `662` Edges, `0` lỗi wikilink đứt gãy.
 
+![EtymoGraph Knowledge Studio Preview](document/etymograph-studio-preview.jpg)
+
 ---
 
 ## 1. Cài đặt Môi trường & Khởi chạy Nhanh Web App (`Environment Setup & Edge-TTS Prerequisite`)
